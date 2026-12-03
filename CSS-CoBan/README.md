@@ -71,7 +71,7 @@ Sau khi hoàn thành bài tập, sinh viên có thể:
 ## 8. GitHub Pages
 
 - **Repository:** https://github.com/trrquinhh/personal-portfolio
-- **GitHub Pages:** Sẽ cập nhật sau khi hoàn tất triển khai.
+- **GitHub Pages:** https://trrquinhh.github.io/personal-portfolio/CSS-CoBan/
 
 ---
 
