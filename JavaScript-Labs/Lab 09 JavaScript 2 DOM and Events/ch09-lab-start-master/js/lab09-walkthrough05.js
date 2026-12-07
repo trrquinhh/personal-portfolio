@@ -10,3 +10,11 @@ function outputBox(num) {
 }
 
 /* your code goes here */
+//b2
+   //  var divToGet = document.getElementById("div1");
+   //  alert(divToGet.innerHTML);
+//b4
+window.addEventListener("load", function(){
+    var divToGet = document.getElementById("div1");
+    alert(divToGet.innerHTML);
+});
