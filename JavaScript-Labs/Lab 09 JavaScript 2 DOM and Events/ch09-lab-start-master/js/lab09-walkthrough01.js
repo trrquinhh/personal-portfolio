@@ -35,7 +35,7 @@ ps = document.querySelectorAll("#first p"); //lấy tất cả các thẻ p bên
 for (i = 0; i < ps.length; i++) {
     document.getElementById("msgArea").value += ps[i].innerHTML + "\n";
 }
-//b13 // ẩn thẻ có id là msgArea
+//b13 -- ẩn thẻ có id là msgArea
 document.getElementById("msgArea").setAttribute("class", "hidden");
-//b14 // thay đổi màu nền của thẻ có id là features
+//b14 -- thay đổi màu nền của thẻ có id là features
 document.getElementById("features").style.backgroundColor = "green";
