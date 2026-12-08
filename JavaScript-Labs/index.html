@@ -1,1 +1,293 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Labs | Learning Portfolio</title>
 
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #263238;
+            line-height: 1.7;
+        }
+
+        header {
+            background: linear-gradient(135deg, #173b57, #287a86);
+            color: white;
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        header h1 {
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 16px;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        h2 {
+            color: #17616d;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #dcebed;
+            padding-bottom: 8px;
+        }
+
+        .info p {
+            margin: 7px 0;
+        }
+
+        .lab-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+        }
+
+        .lab-card {
+            border: 1px solid #dce5e8;
+            border-radius: 10px;
+            padding: 20px;
+            transition: 0.3s;
+        }
+
+        .lab-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .lab-card h3 {
+            color: #17616d;
+            margin-bottom: 10px;
+        }
+
+        .lab-card a {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 9px 16px;
+            background-color: #17616d;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .lab-card a:hover {
+            background-color: #104650;
+        }
+
+        ul {
+            padding-left: 22px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .reflection {
+            text-align: justify;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            background-color: #173b57;
+            color: white;
+        }
+
+        footer a {
+            color: #b9e5e9;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 26px;
+            }
+
+            section {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>JavaScript Learning Portfolio</h1>
+        <p>My Practical Learning Journey</p>
+        <p>Phát triển ứng dụng thương mại điện tử</p>
+    </header>
+
+    <main>
+
+        <!-- Thông tin cá nhân -->
+        <section class="info">
+            <h2>Thông tin cá nhân</h2>
+
+            <p><strong>Họ và tên:</strong> Dương Ngọc Trúc Quỳnh</p>
+            <p><strong>MSSV:</strong> 87252020341</p>
+            <p><strong>Mã lớp:</strong> 26C3INF50902701</p>
+            <p><strong>Môn học:</strong> Phát triển ứng dụng thương mại điện tử</p>
+
+            <p>
+                <strong>GitHub:</strong>
+                <a href="https://github.com/trrquinhh" target="_blank">
+                    github.com/trrquinhh
+                </a>
+            </p>
+        </section>
+
+        <!-- Giới thiệu -->
+        <section>
+            <h2>Giới thiệu</h2>
+
+            <p>
+                Đây là trang tổng hợp các bài thực hành JavaScript của tôi
+                trong môn học Phát triển ứng dụng thương mại điện tử.
+                Thông qua ba bài Lab 08, Lab 09 và Lab 10, tôi có cơ hội
+                tìm hiểu và thực hành các kiến thức JavaScript, thao tác
+                với DOM, xử lý sự kiện và sử dụng thư viện jQuery.
+            </p>
+        </section>
+
+        <!-- Danh sách bài thực hành -->
+        <section>
+            <h2>Các bài thực hành</h2>
+
+            <div class="lab-list">
+
+                <div class="lab-card">
+                    <h3>Lab 08</h3>
+                    <p><strong>JavaScript 1: Language Foundations</strong></p>
+
+                    <p>
+                        Thực hành các kiến thức nền tảng của JavaScript
+                        và cách sử dụng ngôn ngữ trong trang web.
+                    </p>
+
+                    <a href="https://github.com/trrquinhh/personal-portfolio/tree/main/JavaScript-Labs/Lab%2008%20JavaScript%201%20Language%20Foundations/ch08-lab-start-master"
+                       target="_blank">
+                        Xem Lab 08
+                    </a>
+                </div>
+
+                <div class="lab-card">
+                    <h3>Lab 09</h3>
+                    <p><strong>JavaScript 2: DOM and Events</strong></p>
+
+                    <p>
+                        Tìm hiểu cách thao tác với DOM và xử lý sự kiện
+                        để tạo sự tương tác trên trang web.
+                    </p>
+
+                    <a href="https://github.com/trrquinhh/personal-portfolio/tree/main/JavaScript-Labs/Lab%2009%20JavaScript%202%20DOM%20and%20Events/ch09-lab-start-master"
+                       target="_blank">
+                        Xem Lab 09
+                    </a>
+                </div>
+
+                <div class="lab-card">
+                    <h3>Lab 10</h3>
+                    <p><strong>JavaScript 3: jQuery</strong></p>
+
+                    <p>
+                        Thực hành sử dụng jQuery để lựa chọn phần tử,
+                        xử lý sự kiện, hiệu ứng và làm việc với dữ liệu.
+                    </p>
+
+                    <a href="https://github.com/trrquinhh/personal-portfolio/tree/main/JavaScript-Labs/Lab%2010%20JavaScript%203%20jQuery/ch10-lab-start-master"
+                       target="_blank">
+                        Xem Lab 10
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Kiến thức và kỹ năng -->
+        <section>
+            <h2>Kiến thức và kỹ năng đã học được</h2>
+
+            <ul>
+                <li>
+                    Nắm được các kiến thức cơ bản về cú pháp và cách sử dụng JavaScript.
+                </li>
+
+                <li>
+                    Biết cách sử dụng biến, hàm và các cấu trúc dữ liệu trong JavaScript.
+                </li>
+
+                <li>
+                    Hiểu cách truy cập, lựa chọn và thay đổi các phần tử HTML thông qua DOM.
+                </li>
+
+                <li>
+                    Biết cách xử lý sự kiện để tăng tính tương tác cho trang web.
+                </li>
+
+                <li>
+                    Làm quen với thư viện jQuery, các phương thức thao tác DOM và tạo hiệu ứng.
+                </li>
+
+                <li>
+                    Thực hành làm việc với dữ liệu và các yêu cầu AJAX bằng jQuery.
+                </li>
+            </ul>
+        </section>
+
+        <!-- Tự đánh giá -->
+        <section class="reflection">
+            <h2>Tự đánh giá quá trình học tập</h2>
+
+            <p>
+                Qua quá trình thực hiện ba bài Lab, tôi đã hiểu rõ hơn về
+                cách JavaScript được sử dụng để xây dựng tính tương tác
+                cho website. Ban đầu, tôi còn gặp khó khăn khi đọc hiểu
+                mã nguồn, xác định vị trí cần chỉnh sửa và xử lý lỗi trong
+                quá trình thực hành. Tuy nhiên, qua từng bài tập, tôi dần
+                làm quen với cú pháp JavaScript, cách thao tác DOM, xử lý
+                sự kiện và sử dụng jQuery. Tôi cũng học được cách kiểm tra
+                kết quả trên trình duyệt và tìm nguyên nhân khi chương
+                trình chưa hoạt động như mong muốn. Nhìn chung, các bài
+                thực hành giúp tôi củng cố kiến thức và tự tin hơn khi
+                áp dụng JavaScript vào phát triển website thương mại điện tử.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>JavaScript Learning Portfolio - Dương Ngọc Trúc Quỳnh</p>
+
+        <p>
+            <a href="https://github.com/trrquinhh/personal-portfolio"
+               target="_blank">
+                View GitHub Repository
+            </a>
+        </p>
+    </footer>
+
+</body>
+</html>
