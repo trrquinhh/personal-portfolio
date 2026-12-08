@@ -69,7 +69,7 @@ Sau khi hoàn thành các bài thực hành, tôi đã củng cố được nh�
 
 Trang giới thiệu các bài thực hành JavaScript được xây dựng bằng HTML và CSS, hỗ trợ hiển thị trên cả máy tính và thiết bị di động.
 
-**GitHub Pages:** Sẽ cập nhật sau khi hoàn tất triển khai.
+**GitHub Pages:** https://trrquinhh.github.io/personal-portfolio/JavaScript-Labs/
 
 ## 8. Kết luận
 
