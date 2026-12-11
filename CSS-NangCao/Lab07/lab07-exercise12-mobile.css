@@ -56,3 +56,11 @@ footer {
    padding: 5px;
 }   
 
+nav ul {
+   display: none;
+}
+
+nav select {
+   display: inline-block;
+   width: 90%;
+}
