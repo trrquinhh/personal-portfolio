@@ -4,5 +4,16 @@ button {
    color: white;
    font-size: 1.25em;
    background-color: #146d37;
+   /* Áp dụng hiệu ứng cho màu nền */
+   transition-property: background-color;
+   /* Thời gian chuyển đổi là 1 giây */
+   transition-duration: 1s;
+   /* Chuyển đổi nhanh lúc đầu và chậm dần về cuối */
+   transition-timing-function: ease-out;
+   /* Thực hiện ngay, không có độ trễ */
+   transition-delay: 0s;
+}
 
+button:hover {
+   background-color: #60b946;
 }
