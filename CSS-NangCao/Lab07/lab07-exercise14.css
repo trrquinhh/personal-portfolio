@@ -3,5 +3,26 @@ figure {
     padding: 1em;
     background: #FFCC80;
     width: 200px;
+}
+/* b2
+figure {
+    transform: rotate(45deg);
+} */
 
+/* b3 
+figure {
+    transform: skew(-20deg);
+} */
+
+/* b4 
+figure img {
+    transform: translatex(100px) translatey(-30px);
+} */
+
+/* b5 */
+figure {
+    transform: rotate(15deg);
+}
+figure img {
+    transform: rotate(45deg) scale(0.5);
 }
