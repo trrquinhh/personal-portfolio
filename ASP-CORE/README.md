@@ -1,3 +1,4 @@
+
 # Bài tập cá nhân ASP.NET Core MVC
 
 ## 1. Thông tin sinh viên
@@ -25,6 +26,7 @@
 - [x] Mục 2 – Tạo dự án ASP MVC
 - [x] Mục 3 – Tạo CSDL trong Somee.com
 - [x] Mục 4 – Kết nối CSDL và ASP MVC
+- [x] Mục 5 – Tạo Model và Scaffold
 
 ## 4. Mã nguồn dự án
 
@@ -49,5 +51,17 @@ Thông tin kết nối thực tế và mật khẩu không được lưu trên G
 Đã chạy thử ứng dụng, đăng ký tài khoản người dùng mới và xác nhận email thành công.
 
 Đã sử dụng extension SQL Server (mssql) trong Visual Studio Code để kiểm tra danh sách bảng và xác nhận dữ liệu tài khoản được lưu thành công trong cơ sở dữ liệu trên Somee.
+
+Đã tạo Model Movie, Genre và các class Validation để kiểm tra dữ liệu đầu vào.
+
+Đã bổ sung hai DbSet Movies và Genres vào ApplicationDbContext.
+
+Đã thực hiện Scaffold thành công MoviesController và các View Create, Edit, Details, Delete, Index phục vụ chức năng quản lý phim.
+
+Đã tạo migration Movie, cập nhật cơ sở dữ liệu và kiểm tra thành công hai bảng dbo.Genres và dbo.Movies trên Somee.
+
+Đã khắc phục lỗi cơ sở dữ liệu chưa đồng bộ và kiểm tra trang danh sách phim hiển thị thành công.
+
+Đã thay đổi Route mặc định thành MoviesController để hiển thị danh sách phim khi truy cập trang chủ.
 
 Dự án đang trong quá trình phát triển.
