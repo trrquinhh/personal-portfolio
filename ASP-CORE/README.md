@@ -1,3 +1,4 @@
+
 # Bài tập cá nhân ASP.NET Core MVC
 
 ## 1. Thông tin sinh viên
@@ -12,15 +13,17 @@
 - C#
 - Entity Framework Core
 - ASP.NET Core Identity
-- SQL Server
+- SQL Server 2025 Express
 - Bootstrap
 - Visual Studio Code
 - Git và GitHub
+- Somee Hosting
 
 ## 3. Tiến độ thực hiện
 
 - [x] Mục 1 – Chuẩn bị môi trường
 - [x] Mục 2 – Tạo dự án ASP MVC
+- [x] Mục 3 – Tạo CSDL trong Somee.com
 
 ## 4. Mã nguồn dự án
 
@@ -37,5 +40,7 @@ Thông tin kết nối thực tế và mật khẩu không được lưu trên G
 ## 6. Trạng thái dự án
 
 Đã khởi tạo dự án ASP.NET Core MVC, cài đặt các công cụ và thư viện cần thiết, cấu hình Entity Framework Core sử dụng SQL Server và kiểm tra build thành công.
+
+Đã đăng ký tài khoản Somee, tạo thành công cơ sở dữ liệu SQL Server 2025 Express trên gói hosting miễn phí và sao chép chuỗi kết nối để chuẩn bị kết nối với ứng dụng.
 
 Dự án đang trong quá trình phát triển.
