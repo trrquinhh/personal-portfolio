@@ -1,0 +1,28 @@
+# Build outputs
+[Bb]in/
+[Oo]bj/
+publish/
+
+# IDE and temporary files
+.vs/
+.vscode/
+*.user
+*.suo
+*.tmp
+*.log
+
+# Local SQLite database
+*.db
+*.db-shm
+*.db-wal
+
+# Local configuration and secrets
+appsettings.json
+appsettings.Development.json
+appsettings.Production.json
+secrets.json
+.env
+
+# Operating system files
+.DS_Store
+Thumbs.db
