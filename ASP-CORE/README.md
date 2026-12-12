@@ -1,4 +1,3 @@
-
 # Bài tập cá nhân ASP.NET Core MVC
 
 ## 1. Thông tin sinh viên
@@ -16,6 +15,7 @@
 - SQL Server 2025 Express
 - Bootstrap
 - Visual Studio Code
+- SQL Server (MSSQL Extension)
 - Git và GitHub
 - Somee Hosting
 
@@ -24,6 +24,7 @@
 - [x] Mục 1 – Chuẩn bị môi trường
 - [x] Mục 2 – Tạo dự án ASP MVC
 - [x] Mục 3 – Tạo CSDL trong Somee.com
+- [x] Mục 4 – Kết nối CSDL và ASP MVC
 
 ## 4. Mã nguồn dự án
 
@@ -41,6 +42,12 @@ Thông tin kết nối thực tế và mật khẩu không được lưu trên G
 
 Đã khởi tạo dự án ASP.NET Core MVC, cài đặt các công cụ và thư viện cần thiết, cấu hình Entity Framework Core sử dụng SQL Server và kiểm tra build thành công.
 
-Đã đăng ký tài khoản Somee, tạo thành công cơ sở dữ liệu SQL Server 2025 Express trên gói hosting miễn phí và sao chép chuỗi kết nối để chuẩn bị kết nối với ứng dụng.
+Đã đăng ký tài khoản Somee, tạo thành công cơ sở dữ liệu SQL Server 2025 Express trên gói hosting miễn phí.
+
+Đã kết nối ứng dụng ASP.NET Core MVC với cơ sở dữ liệu PTUDW_87252020341 trên Somee, tạo migration mới và cập nhật thành công các bảng của ASP.NET Core Identity.
+
+Đã chạy thử ứng dụng, đăng ký tài khoản người dùng mới và xác nhận email thành công.
+
+Đã sử dụng extension SQL Server (mssql) trong Visual Studio Code để kiểm tra danh sách bảng và xác nhận dữ liệu tài khoản được lưu thành công trong cơ sở dữ liệu trên Somee.
 
 Dự án đang trong quá trình phát triển.
