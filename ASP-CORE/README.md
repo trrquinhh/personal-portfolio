@@ -27,6 +27,7 @@
 - [x] Mục 3 – Tạo CSDL trong Somee.com
 - [x] Mục 4 – Kết nối CSDL và ASP MVC
 - [x] Mục 5 – Tạo Model và Scaffold
+- [x] Mục 6 – Tạo Controller cho Genre
 
 ## 4. Mã nguồn dự án
 
@@ -63,5 +64,11 @@ Thông tin kết nối thực tế và mật khẩu không được lưu trên G
 Đã khắc phục lỗi cơ sở dữ liệu chưa đồng bộ và kiểm tra trang danh sách phim hiển thị thành công.
 
 Đã thay đổi Route mặc định thành MoviesController để hiển thị danh sách phim khi truy cập trang chủ.
+
+Đã thực hiện Scaffold thành công GenresController và các View Create, Edit, Details, Delete, Index phục vụ chức năng quản lý thể loại phim.
+
+Đã chạy thử ứng dụng, truy cập trang /Genres và tạo thành công thể loại Viễn Tưởng.
+
+Đã kiểm tra danh sách thể loại hiển thị thành công, đáp ứng yêu cầu tạo ít nhất một Genre trước khi tạo Movie.
 
 Dự án đang trong quá trình phát triển.
