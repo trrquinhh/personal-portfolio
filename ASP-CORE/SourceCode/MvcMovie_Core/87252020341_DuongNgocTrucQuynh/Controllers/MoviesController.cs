@@ -1,3 +1,4 @@
+using _87252020341_DuongNgocTrucQuynh.Extension;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -187,6 +188,77 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
 
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
+        }
+
+        public ActionResult AddToCart(int id)
+        {
+            // Kiểm tra ID phim có tồn tại hay không
+            var movie = _context.Movies
+                .Where(x => x.ID == id)
+                .FirstOrDefault();
+
+            if (movie == null)
+            {
+                return RedirectToAction("Index");
+            }
+
+            // Lấy giỏ hàng từ Session
+            var hoaDon = HttpContext.Session.Get<HoaDon>("HoaDon");
+
+            // Kiểm tra sản phẩm đã có trong giỏ hàng chưa
+            var chiTietHoaDon = hoaDon.ChiTietHoaDons
+                .Where(x => x.MaMovie == id)
+                .FirstOrDefault();
+
+            if (chiTietHoaDon == null)
+            {
+                chiTietHoaDon = new ChiTietHoaDon();
+                chiTietHoaDon.MaMovie = id;
+                chiTietHoaDon.MovieObj = movie;
+                chiTietHoaDon.SoLuong = 1;
+
+                hoaDon.ChiTietHoaDons.Add(chiTietHoaDon);
+            }
+            else
+            {
+                chiTietHoaDon.SoLuong++;
+            }
+
+            // Tính tổng tiền giỏ hàng
+            hoaDon.TongTien = hoaDon.ChiTietHoaDons
+                .Sum(x => x.SoLuong * x.MovieObj.Price);
+
+            // Lưu giỏ hàng vào Session
+            HttpContext.Session.Set<HoaDon>("HoaDon", hoaDon);
+
+            return View(hoaDon);
+        }
+
+        public ActionResult RemoveFromCart(int maMovies)
+        {
+            // Lấy giỏ hàng từ Session
+            var hoaDon = HttpContext.Session.Get<HoaDon>("HoaDon");
+
+            // Tìm sản phẩm cần xóa khỏi giỏ hàng
+            var chiTietHoaDon = hoaDon.ChiTietHoaDons
+                .Where(x => x.MaMovie == maMovies)
+                .FirstOrDefault();
+
+            // Xóa sản phẩm nếu tồn tại trong giỏ hàng
+            if (chiTietHoaDon != null)
+            {
+                hoaDon.ChiTietHoaDons.Remove(chiTietHoaDon);
+            }
+
+            // Tính lại tổng tiền sau khi xóa sản phẩm
+            hoaDon.TongTien = hoaDon.ChiTietHoaDons
+                .Sum(x => x.SoLuong * x.MovieObj.Price);
+
+            // Cập nhật giỏ hàng trong Session
+            HttpContext.Session.Set<HoaDon>("HoaDon", hoaDon);
+
+            // Hiển thị lại giao diện giỏ hàng
+            return View("AddToCart", hoaDon);
         }
 
         private bool MovieExists(int id)

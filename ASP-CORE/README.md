@@ -15,6 +15,8 @@
 - ASP.NET Core Identity
 - SQL Server 2025 Express
 - Bootstrap
+- Newtonsoft.Json
+- Session
 - Visual Studio Code
 - SQL Server (MSSQL Extension)
 - Git và GitHub
@@ -29,6 +31,7 @@
 - [x] Mục 5 – Tạo Model và Scaffold
 - [x] Mục 6 – Tạo Controller cho Genre
 - [x] Mục 7 – Tải lên và hiển thị hình ảnh phim
+- [x] Mục 8 – Chức năng giỏ hàng (Shopping Cart)
 
 ## 4. Mã nguồn dự án
 
@@ -93,5 +96,39 @@ Thông tin kết nối thực tế và mật khẩu không được lưu trên G
 Đã định dạng ngày phát hành theo dd/MM/yyyy và bổ sung nút Mua liên kết với phương thức AddToCart để chuẩn bị triển khai chức năng giỏ hàng.
 
 Đã kiểm tra thành công chức năng tạo phim, tải hình ảnh và hiển thị hình ảnh trên website.
+
+Đã tạo hai class HoaDon và ChiTietHoaDon trong thư mục Models để quản lý thông tin hóa đơn và chi tiết sản phẩm trong giỏ hàng.
+
+Đã thay đổi kiểu dữ liệu của thuộc tính TongTien từ double sang decimal để đồng nhất với thuộc tính Price trong class Movie.
+
+Đã bổ sung hai DbSet HoaDons và ChiTietHoaDons vào ApplicationDbContext.
+
+Đã tạo migration HoaDon, cập nhật cơ sở dữ liệu và kiểm tra thành công hai bảng dbo.HoaDons và dbo.ChiTietHoaDons trên Somee.
+
+Đã đăng ký sử dụng Session trong file Program.cs và thiết lập IdleTimeout là 100 phút để hỗ trợ lưu trữ tạm thời thông tin giỏ hàng.
+
+Đã tạo thư mục Extension và class SessionExtensions, sử dụng Newtonsoft.Json để hỗ trợ lưu trữ và truy xuất dữ liệu trong Session dưới dạng JSON.
+
+Đã bổ sung method AddToCart trong MoviesController để xử lý chức năng thêm phim vào giỏ hàng, cập nhật số lượng sản phẩm, tính tổng tiền và lưu thông tin vào Session.
+
+Đã tạo View AddToCart.cshtml trong thư mục Views/Movies để hiển thị số lượng, tên sản phẩm, đơn giá, thành tiền và tổng tiền của giỏ hàng.
+
+Đã bổ sung các nút Remove, Continue shopping và Checkout now trên giao diện giỏ hàng.
+
+Đã chạy thử chức năng thêm phim 28 Years Later - 28 Năm sau: Hậu tận thế (2025) vào giỏ hàng và kiểm tra tổng tiền hiển thị chính xác là 90.000 đồng với số lượng 1 sản phẩm.
+
+Đã bổ sung method RemoveFromCart trong MoviesController để xử lý chức năng xóa sản phẩm, tính lại tổng tiền và cập nhật thông tin giỏ hàng trong Session.
+
+Đã kiểm tra thành công chức năng xóa sản phẩm khỏi giỏ hàng, tổng tiền được cập nhật từ 90.000 đồng về 0 đồng.
+
+Đã tạo View Summary.cshtml để hiển thị thông tin tóm tắt giỏ hàng, bao gồm tổng số lượng sản phẩm, tổng tiền và nút Checkout.
+
+Đã chỉnh sửa file _LoginPartial.cshtml, bổ sung namespace Models, Extension và sử dụng PartialAsync để tích hợp Summary.cshtml vào thanh menu của website.
+
+Đã chạy thử ứng dụng bằng HTTPS và kiểm tra thành công chức năng hiển thị thông tin giỏ hàng trên thanh menu khi chưa đăng nhập.
+
+Đã kiểm tra số lượng sản phẩm và tổng tiền trên thanh menu đồng nhất với thông tin trong bảng giỏ hàng.
+
+Đã hoàn thành chức năng giỏ hàng (Shopping Cart), chuẩn bị triển khai chức năng thanh toán ở mục tiếp theo.
 
 Dự án đang trong quá trình phát triển.

@@ -1,4 +1,7 @@
-﻿@using Microsoft.AspNetCore.Identity
+﻿@using _87252020341_DuongNgocTrucQuynh.Models
+@using _87252020341_DuongNgocTrucQuynh.Extension
+
+@using Microsoft.AspNetCore.Identity
 @inject SignInManager<IdentityUser> SignInManager
 @inject UserManager<IdentityUser> UserManager
 
@@ -24,3 +27,4 @@ else
     </li>
 }
 </ul>
+@await Html.PartialAsync("/Views/Movies/Summary.cshtml", Context.Session.Get<HoaDon>("HoaDon"))
