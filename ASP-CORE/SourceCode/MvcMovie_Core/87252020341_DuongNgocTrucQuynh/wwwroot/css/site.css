@@ -29,3 +29,257 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+
+/* ========================================
+   CINEVERSE - NHẬN DIỆN THƯƠNG HIỆU
+   ======================================== */
+
+:root {
+    --cinema-dark: #101014;
+    --cinema-wine: #801b35;
+    --cinema-accent: #d34b66;
+    --cinema-white: #f7f4f5;
+    --cinema-muted: #b4abb1;
+}
+
+/* Bố cục chung */
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #f7f4f5;
+    color: #242127;
+}
+
+.cinema-content {
+    flex: 1;
+    padding-top: 32px;
+    padding-bottom: 40px;
+}
+
+/* Thanh điều hướng */
+
+.cinema-navbar {
+    background: linear-gradient(
+        110deg,
+        #101014 0%,
+        #29121c 65%,
+        #481426 100%
+    );
+    border-bottom: 3px solid var(--cinema-wine);
+    padding: 16px 0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Logo thương hiệu */
+
+.cinema-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-right: 36px;
+    text-decoration: none;
+    color: var(--cinema-white);
+}
+
+.cinema-brand:hover {
+    color: var(--cinema-white);
+}
+
+.brand-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--cinema-wine);
+    color: #ffffff;
+    border-radius: 12px;
+    font-size: 19px;
+    box-shadow: 0 4px 15px rgba(128, 27, 53, 0.4);
+}
+
+.brand-name {
+    display: block;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    line-height: 1.2;
+}
+
+.brand-accent {
+    color: var(--cinema-accent);
+}
+
+.brand-subtitle {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--cinema-muted);
+    margin-top: 4px;
+}
+
+/* Liên kết điều hướng */
+
+.cinema-navbar .nav-link {
+    color: var(--cinema-white) !important;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 14px !important;
+    border-radius: 6px;
+    transition: all 0.25s ease;
+}
+
+.cinema-navbar .nav-link:hover,
+.cinema-navbar .nav-link:focus-visible {
+    color: #ffffff !important;
+    background-color: rgba(211, 75, 102, 0.18);
+}
+
+.cinema-navbar .navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Nút bấm chính */
+
+.btn-primary {
+    background-color: var(--cinema-wine);
+    border-color: var(--cinema-wine);
+    color: #ffffff;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: #641329;
+    border-color: #641329;
+    color: #ffffff;
+}
+
+.btn-outline-primary {
+    color: var(--cinema-wine);
+    border-color: var(--cinema-wine);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--cinema-wine);
+    border-color: var(--cinema-wine);
+    color: #ffffff;
+}
+
+/* Footer */
+
+.cinema-footer {
+    position: static;
+    width: 100%;
+    padding: 40px 16px 28px;
+    margin-top: auto;
+    background: linear-gradient(
+        135deg,
+        #101014,
+        #211219
+    );
+    color: var(--cinema-white);
+    border-top: 3px solid var(--cinema-wine);
+    text-align: center;
+    line-height: 1.7;
+}
+
+.footer-brand {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.footer-slogan {
+    color: var(--cinema-muted);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.footer-description {
+    color: #e4dce0;
+    font-size: 15px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+.footer-divider {
+    width: 60px;
+    height: 2px;
+    margin: 20px auto;
+    background-color: var(--cinema-accent);
+}
+
+.footer-student {
+    color: var(--cinema-white);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.footer-academic {
+    color: var(--cinema-muted);
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+/* Responsive */
+
+@media (max-width: 1199px) {
+    .cinema-navbar .navbar-collapse {
+        padding-top: 15px;
+    }
+
+    .cinema-navbar .nav-link {
+        margin-bottom: 4px;
+    }
+}
+
+@media (max-width: 576px) {
+    .cinema-brand {
+        margin-right: 0;
+        gap: 8px;
+    }
+
+    .brand-name {
+        font-size: 20px;
+    }
+
+    .brand-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .brand-subtitle {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .cinema-content {
+        padding-top: 20px;
+        padding-bottom: 24px;
+    }
+
+    .cinema-footer {
+        padding: 30px 12px 24px;
+    }
+
+    .footer-brand {
+        font-size: 25px;
+    }
+
+    .footer-student {
+        font-size: 13px;
+    }
+
+    .footer-academic {
+        font-size: 11px;
+    }
+}
