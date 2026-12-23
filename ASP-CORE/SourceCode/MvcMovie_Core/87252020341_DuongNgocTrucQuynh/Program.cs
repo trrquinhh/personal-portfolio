@@ -48,6 +48,17 @@ app.UseSession();
 
 app.MapStaticAssets();
 
+// URL chi tiet phim co ten phim
+app.MapControllerRoute(
+    name: "movie-details",
+    pattern: "Movies/Details/{id:int}/{slug}",
+    defaults: new
+    {
+        controller = "Movies",
+        action = "Details"
+    })
+    .WithStaticAssets();
+    
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Movies}/{action=Index}/{id?}")

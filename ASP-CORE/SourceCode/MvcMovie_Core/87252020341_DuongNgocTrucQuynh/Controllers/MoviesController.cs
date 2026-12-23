@@ -1,4 +1,5 @@
 #nullable enable annotations
+using System.Security.Claims;
 using _87252020341_DuongNgocTrucQuynh.Extension;
 using System;
 using System.Text;
@@ -198,7 +199,11 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
         }
 
         // GET: Movies/Details/5
-        public async Task<IActionResult> Details(int? id)
+        [HttpGet]
+        public async Task<IActionResult> Details(
+            int? id,
+            string slug = null,
+            bool fromManage = false)
         {
             if (id == null)
             {
@@ -208,12 +213,46 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
             var movie = await _context.Movies
                 .Include(m => m.GenreObj)
                 .FirstOrDefaultAsync(m => m.ID == id);
+
             if (movie == null)
             {
                 return NotFound();
             }
 
+            // Tao slug tu ten phim
+            string movieSlug = GenerateMovieSlug(movie.Title);
+
+            // Chuyen URL cu sang URL co ten phim
+            if (slug != movieSlug)
+            {
+                return RedirectToRoute("movie-details", new
+                {
+                    id = movie.ID,
+                    slug = movieSlug,
+                    fromManage = fromManage ? "true" : null
+                });
+            }
+
             return View(movie);
+        }
+
+        // Chuan hoa ten phim cho URL
+        private static string GenerateMovieSlug(string title)
+        {
+            string normalized = title
+                .ToLowerInvariant()
+                .Replace("đ", "d")
+                .Normalize(System.Text.NormalizationForm.FormD);
+
+            string slug = System.Text.RegularExpressions.Regex.Replace(
+                normalized, @"\p{Mn}", "");
+
+            slug = System.Text.RegularExpressions.Regex.Replace(
+                slug, @"[^a-z0-9]+", "-");
+
+            slug = slug.Trim('-');
+
+            return string.IsNullOrEmpty(slug) ? "phim" : slug;
         }
 
         // Kiểm tra dữ liệu bổ sung của biểu mẫu phim
@@ -484,12 +523,26 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var movie = await _context.Movies.FindAsync(id);
-            if (movie != null)
+
+            if (movie == null)
             {
-                _context.Movies.Remove(movie);
+                return NotFound();
             }
 
+            // Bao ve lich su hoa don
+            bool hasOrders = await _context.ChiTietHoaDons
+                .AnyAsync(x => x.MaMovie == id);
+
+            if (hasOrders)
+            {
+                return BadRequest(
+                    "Không thể xóa phim đã phát sinh hóa đơn.");
+            }
+
+            _context.Movies.Remove(movie);
+
             await _context.SaveChangesAsync();
+
             return RedirectToAction(nameof(Manage));
         }
 
@@ -776,6 +829,8 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
                 });
             }
 
+            order.MaKhachHang = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            
             _context.HoaDons.Add(order);
 
             detail.ReleaseDate = order.NgayLap;

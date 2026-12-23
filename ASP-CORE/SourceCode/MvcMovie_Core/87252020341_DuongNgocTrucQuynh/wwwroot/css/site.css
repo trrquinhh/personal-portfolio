@@ -4737,28 +4737,126 @@ header {
     font-size: 14px;
 }
 
+
 /* 7. Bang quan ly phim */
 
 .cine-manage-movie-table {
-    min-width: 760px;
+    width: 100%;
+    min-width: 1100px;
+    table-layout: fixed;
+    margin-bottom: 0;
 }
+
+/* Phan bo do rong cac cot */
+
+.cine-manage-movie-table .cine-col-movie {
+    width: 30%;
+}
+
+.cine-manage-movie-table .cine-col-genre {
+    width: 17%;
+}
+
+.cine-manage-movie-table .cine-col-date {
+    width: 12%;
+}
+
+.cine-manage-movie-table .cine-col-rating {
+    width: 9%;
+}
+
+.cine-manage-movie-table .cine-col-price {
+    width: 12%;
+}
+
+.cine-manage-movie-table .cine-col-actions {
+    width: 20%;
+}
+
+/* Khoang cach va can le cac cot */
+
+.cine-manage-movie-table thead th,
+.cine-manage-movie-table tbody td {
+    padding: 12px 14px;
+    vertical-align: middle;
+    font-size: 14px;
+}
+
+/* Cot phim va the loai */
+
+.cine-manage-movie-table th:first-child,
+.cine-manage-movie-table td:first-child {
+    width: auto;
+    text-align: left;
+}
+
+.cine-manage-movie-table th:nth-child(2),
+.cine-manage-movie-table td:nth-child(2) {
+    text-align: left;
+}
+
+/* Cot khoi chieu va danh gia */
+
+.cine-manage-movie-table th:nth-child(3),
+.cine-manage-movie-table td:nth-child(3),
+.cine-manage-movie-table th:nth-child(4),
+.cine-manage-movie-table td:nth-child(4) {
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Cot gia */
+
+.cine-manage-movie-table th:nth-child(5),
+.cine-manage-movie-table td:nth-child(5) {
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* Cot thao tac */
+
+.cine-manage-movie-table th:last-child,
+.cine-manage-movie-table td:last-child {
+    text-align: center;
+}
+
+/* Ten phim */
 
 .cine-manage-movie-name {
     display: flex;
     align-items: center;
-    gap: 10px;
-    min-width: 150px;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    text-align: left;
 }
 
 .cine-manage-movie-name strong {
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: normal;
     overflow-wrap: anywhere;
+}
+
+/* The loai */
+
+.cine-manage-movie-table .cine-genre-tag {
+    max-width: 100%;
+    padding: 5px 8px;
+    font-size: 12px;
+    line-height: 1.4;
+    white-space: normal;
 }
 
 /* 8. Poster thu nho */
 
 .cine-manage-poster {
+    display: block;
     width: 48px;
-    height: 70px;
+    height: 72px;
     flex-shrink: 0;
     object-fit: cover;
     border-radius: 5px;
@@ -4768,13 +4866,61 @@ header {
 
 .cine-manage-movie-table .cine-table-actions {
     display: flex;
+    flex-direction: row;
     flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
     gap: 6px;
+    min-width: 0;
 }
 
 .cine-manage-movie-table .cine-table-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-height: 34px;
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
     white-space: nowrap;
 }
+
+/* Bang quan ly phim tren man hinh nho */
+
+@media (max-width: 767.98px) {
+
+    .cine-manage-movie-table {
+        min-width: 980px;
+    }
+
+    .cine-manage-movie-table thead th,
+    .cine-manage-movie-table tbody td {
+        padding: 10px 8px;
+        font-size: 13px;
+    }
+
+    .cine-manage-movie-name {
+        gap: 10px;
+    }
+
+    .cine-manage-movie-name strong {
+        font-size: 13px;
+    }
+
+    .cine-manage-poster {
+        width: 42px;
+        height: 63px;
+    }
+
+    .cine-manage-movie-table .cine-table-actions .btn {
+        min-height: 32px;
+        padding: 6px 8px;
+        font-size: 12px;
+    }
+}
+
 
 /* =========================================
    RESPONSIVE

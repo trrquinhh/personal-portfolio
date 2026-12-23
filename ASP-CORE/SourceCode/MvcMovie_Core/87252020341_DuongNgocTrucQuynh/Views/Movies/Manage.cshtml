@@ -42,8 +42,7 @@
 
         </div>
 
-        <a asp-action="Create"
-           class="btn cine-btn-primary">
+        <a asp-action="Create" class="btn cine-btn-primary">
 
             + Thêm phim
 
@@ -64,8 +63,7 @@
                     Vui lòng thử từ khóa khác hoặc thay đổi bộ lọc.
                 </p>
 
-                <a asp-action="Manage"
-                   class="btn cine-btn-secondary">
+                <a asp-action="Manage" class="btn cine-btn-secondary">
 
                     Xóa bộ lọc
 
@@ -85,6 +83,15 @@
         <div class="table-responsive">
 
             <table class="table cine-admin-table cine-manage-movie-table align-middle">
+
+                <colgroup>
+                    <col class="cine-col-movie" />
+                    <col class="cine-col-genre" />
+                    <col class="cine-col-date" />
+                    <col class="cine-col-rating" />
+                    <col class="cine-col-price" />
+                    <col class="cine-col-actions" />
+                </colgroup>
 
                 <thead>
 
@@ -130,10 +137,7 @@
 
                                     @if (!string.IsNullOrWhiteSpace(item.PicturePath))
                                     {
-                                        <img src="@item.PicturePath"
-                                             alt=""
-                                             class="cine-manage-poster"
-                                             loading="lazy" />
+                                        <img src="@item.PicturePath" alt="" class="cine-manage-poster" loading="lazy" />
                                     }
 
                                     <strong>
@@ -160,7 +164,7 @@
 
                             <td class="text-center text-nowrap">
 
-                                @item.Rated
+                                @item.Rated.ToString("0.##", culture)
 
                                 <span class="cine-rating-star">
                                     ★
@@ -178,26 +182,20 @@
 
                                 <div class="cine-table-actions">
 
-                                    <a asp-action="Details"
-                                       asp-route-id="@item.ID"
-                                       asp-route-fromManage="true"
+                                    <a asp-action="Details" asp-route-id="@item.ID" asp-route-fromManage="true"
                                        class="btn cine-btn-secondary">
 
                                         Chi tiết
 
                                     </a>
 
-                                    <a asp-action="Edit"
-                                       asp-route-id="@item.ID"
-                                       class="btn cine-btn-primary">
+                                    <a asp-action="Edit" asp-route-id="@item.ID" class="btn cine-btn-primary">
 
                                         Chỉnh sửa
 
                                     </a>
 
-                                    <a asp-action="Delete"
-                                       asp-route-id="@item.ID"
-                                       class="btn btn-outline-danger">
+                                    <a asp-action="Delete" asp-route-id="@item.ID" class="btn btn-outline-danger">
 
                                         Xóa
 

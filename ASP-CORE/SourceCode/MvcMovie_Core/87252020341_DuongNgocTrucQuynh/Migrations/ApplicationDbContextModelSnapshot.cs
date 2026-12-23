@@ -276,8 +276,8 @@ namespace _87252020341_DuongNgocTrucQuynh.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MaHoaDon"));
 
-                    b.Property<int?>("MaKhachHang")
-                        .HasColumnType("int");
+                    b.Property<string>("MaKhachHang")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("NgayLap")
                         .HasColumnType("datetime2");
@@ -299,6 +299,7 @@ namespace _87252020341_DuongNgocTrucQuynh.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
 
                     b.Property<string>("Genre")
+                        .IsRequired()
                         .HasMaxLength(10)
                         .HasColumnType("nvarchar(10)");
 

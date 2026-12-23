@@ -1,3 +1,4 @@
+#nullable enable annotations
 namespace _87252020341_DuongNgocTrucQuynh.Models;
 
 public class ErrorViewModel

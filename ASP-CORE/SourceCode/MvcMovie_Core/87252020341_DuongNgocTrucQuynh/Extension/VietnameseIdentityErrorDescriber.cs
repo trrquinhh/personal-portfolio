@@ -1,3 +1,4 @@
+#nullable enable annotations
 using Microsoft.AspNetCore.Identity;
 
 namespace _87252020341_DuongNgocTrucQuynh.Extension;

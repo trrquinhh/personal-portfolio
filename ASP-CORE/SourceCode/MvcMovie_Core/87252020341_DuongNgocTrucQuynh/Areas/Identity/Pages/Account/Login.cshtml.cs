@@ -85,7 +85,7 @@ namespace _87252020341_DuongNgocTrucQuynh.Areas.Identity.Pages.Account
                     Input.Email,
                     Input.Password,
                     Input.RememberMe,
-                    lockoutOnFailure: false);
+                    lockoutOnFailure: true);
 
                 if (result.Succeeded)
                 {

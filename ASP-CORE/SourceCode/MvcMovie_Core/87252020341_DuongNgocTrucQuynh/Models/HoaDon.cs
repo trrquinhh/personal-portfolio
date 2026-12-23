@@ -1,4 +1,3 @@
-
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -21,5 +20,5 @@ public class HoaDon
 
     public DateTime NgayLap { get; set; }
 
-    public int? MaKhachHang { get; set; }
+    public string MaKhachHang { get; set; }
 }
