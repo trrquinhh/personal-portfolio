@@ -1,52 +1,168 @@
 @model IEnumerable<_87252020341_DuongNgocTrucQuynh.Models.Movie>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Khám phá phim";
+
+    var hasFilters =
+        !string.IsNullOrWhiteSpace(ViewBag.SearchString as string)
+        || ViewBag.SelectedGenre != null
+        || ViewBag.SelectedYear != null
+        || !string.IsNullOrEmpty(ViewBag.PriceRange as string)
+        || ViewBag.MinRating != null;
+
+    var culture =
+        System.Globalization.CultureInfo.GetCultureInfo("vi-VN");
 }
 
-<h2>87252020341 - Dương Ngọc Trúc Quỳnh</h2>
+<section class="cine-page-heading">
 
-<div class="container">
-    <div class="row grid-demo">
+    <span class="cine-eyebrow">
+        THẾ GIỚI ĐIỆN ẢNH
+    </span>
+
+    <h1>Khám phá phim</h1>
+
+    <p>
+        Khám phá những câu chuyện đặc sắc và lựa chọn
+        bộ phim yêu thích của bạn tại CINEVERSE.
+    </p>
+
+</section>
+
+<partial name="_MovieFilters" />
+
+<div class="cine-catalog-heading">
+
+    <div>
+        <h2>Danh sách phim</h2>
+
+        <p>87252020341 - Dương Ngọc Trúc Quỳnh</p>
+    </div>
+
+    <span class="cine-movie-count">
+        @Model.Count() phim
+    </span>
+
+</div>
+
+@if (!Model.Any())
+{
+    <div class="cine-empty-state" role="status">
+
+        @if (hasFilters)
+        {
+            <h3>Không tìm thấy phim</h3>
+
+            <p>
+                Không có bộ phim nào phù hợp với tiêu chí tìm kiếm của bạn.
+                Vui lòng thử từ khóa khác hoặc thay đổi bộ lọc.
+            </p>
+
+            <a asp-action="Index" class="btn cine-btn-primary">
+
+                Xóa bộ lọc
+
+            </a>
+        }
+        else
+        {
+            <h3>Chưa có phim</h3>
+
+            <p>Danh sách phim hiện đang được cập nhật.</p>
+        }
+
+    </div>
+}
+else
+{
+    <div class="cine-movie-grid">
+
         @foreach (var item in Model)
         {
-            <div class="col-md-4 mb-4">
-                <img src="@item.PicturePath" style="width: 200px;" />
+            <div class="cine-movie-item">
 
-                <p>
-                    @Html.DisplayNameFor(model => model.Title):
-                    @Html.DisplayFor(modelItem => item.Title)
-                </p>
+                <article class="cine-movie-card">
 
-                <p>
-                    @Html.DisplayNameFor(model => model.Rated):
-                    @Html.DisplayFor(modelItem => item.Rated)
-                </p>
+                    <a asp-action="Details" asp-route-id="@item.ID" class="cine-poster-link">
 
-                <p>
-                    @Html.DisplayNameFor(model => model.Price):
-                    @Html.DisplayFor(modelItem => item.Price)
-                </p>
+                        @if (!string.IsNullOrWhiteSpace(item.PicturePath))
+                        {
+                            <img src="@item.PicturePath" alt="@item.Title" class="cine-movie-poster" loading="lazy" />
+                        }
+                        else
+                        {
+                            <div class="cine-poster-placeholder">
+                                CINEVERSE
+                            </div>
+                        }
 
-                <p>
-                    @Html.DisplayNameFor(model => model.Summary):
-                    @Html.DisplayFor(modelItem => item.Summary)
-                </p>
+                        <span class="cine-rating">
 
-                <p>
-                    @Html.DisplayNameFor(model => model.ReleaseDate):
-                    @item.ReleaseDate.ToString("dd/MM/yyyy")
-                </p>
+                            @item.Rated
 
-                <p>
-                    @Html.DisplayNameFor(model => model.Genre):
-                    @Html.DisplayFor(modelItem => item.GenreObj.Name)
-                </p>
+                            <span class="cine-rating-star">
+                                ★
+                            </span>
 
-                <a class="btn btn-primary"
-                   asp-action="AddToCart"
-                   asp-route-id="@item.ID">Mua</a>
+                        </span>
+
+                    </a>
+
+                    <div class="cine-movie-body">
+
+                        <span class="cine-genre-tag">
+                            @(item.GenreObj?.Name ?? "Chưa phân loại")
+                        </span>
+
+                        <h3 class="cine-movie-title">
+
+                            <a asp-action="Details" asp-route-id="@item.ID">
+
+                                @item.Title
+
+                            </a>
+
+                        </h3>
+
+                        <p class="cine-movie-date">
+
+                            Khởi chiếu:
+                            @item.ReleaseDate.ToString("dd/MM/yyyy")
+
+                        </p>
+
+                        <p class="cine-movie-summary">
+                            @item.Summary
+                        </p>
+
+                        <div class="cine-movie-price">
+
+                            @item.Price.ToString("N0", culture) ₫
+
+                        </div>
+
+                        <div class="cine-movie-actions">
+
+                            <a asp-action="Details" asp-route-id="@item.ID" class="btn cine-btn-secondary">
+
+                                Chi tiết
+
+                            </a>
+
+                            <a asp-action="Details" 
+                            asp-route-id="@item.ID" 
+                            class="btn cine-btn-primary">
+                                Mua phim
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
             </div>
         }
+
     </div>
-</div>
+}

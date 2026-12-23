@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.EntityFrameworkCore;
 using _87252020341_DuongNgocTrucQuynh.Data;
+using _87252020341_DuongNgocTrucQuynh.Extension;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,7 +13,11 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
 builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
-    .AddEntityFrameworkStores<ApplicationDbContext>();
+    .AddEntityFrameworkStores<ApplicationDbContext>()
+    .AddErrorDescriber<VietnameseIdentityErrorDescriber>();
+
+builder.Services.AddTransient<IEmailSender, IdentityEmailSender>();
+
 builder.Services.AddControllersWithViews();
 builder.Services.AddSession(options =>
 {

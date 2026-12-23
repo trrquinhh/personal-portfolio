@@ -1,0 +1,51 @@
+﻿@page
+@model ResetAuthenticatorModel
+
+@{
+    ViewData["Title"] = "Đặt lại khóa xác thực";
+    ViewData["ActivePage"] = ManageNavPages.TwoFactorAuthentication;
+}
+
+<section class="cine-authenticator cine-authenticator-reset">
+
+    <partial name="_StatusMessage" for="StatusMessage" />
+
+    <h3>@ViewData["Title"]</h3>
+
+    <div class="alert alert-warning" role="alert">
+
+        <strong>Cảnh báo</strong>
+
+        <p class="mt-2">
+            Sau khi đặt lại khóa xác thực, mã được tạo
+            từ khóa cũ trên ứng dụng sẽ không còn hợp lệ.
+        </p>
+
+        <p class="mb-0">
+            Xác thực hai yếu tố sẽ tạm thời bị vô hiệu hóa
+            cho đến khi bạn thiết lập và xác minh lại
+            ứng dụng bằng khóa mới.
+        </p>
+
+    </div>
+
+    <form id="reset-authenticator-form" method="post">
+
+        <div class="cine-authenticator-actions">
+
+            <button id="reset-authenticator-button"
+                    class="btn btn-danger"
+                    type="submit">
+                Xác nhận đặt lại khóa
+            </button>
+
+            <a asp-page="./TwoFactorAuthentication"
+               class="btn cine-btn-secondary">
+                Hủy bỏ
+            </a>
+
+        </div>
+
+    </form>
+
+</section>

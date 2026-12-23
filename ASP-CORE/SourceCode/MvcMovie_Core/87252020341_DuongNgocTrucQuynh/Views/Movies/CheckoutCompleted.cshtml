@@ -1,6 +1,54 @@
 @{
-    ViewBag.Title = "Order Submitted";
+    ViewBag.Title = "Đặt hàng thành công";
+
+    var orderDate =
+        TempData.Peek("OrderPlacedAt") as string;
 }
 
-<h2>Thanks!</h2>
-<p>Thanks for placing your order. We'll ship your goods as soon as possible.</p>
+<section class="cine-order-completed">
+
+    @if (TempData["EmailWarning"] != null)
+    {
+        <div class="alert alert-warning" role="alert">
+            @TempData["EmailWarning"]
+        </div>
+    }
+
+    <div class="cine-order-success-card">
+
+        <div class="cine-order-success-icon"
+             aria-hidden="true">
+            ✓
+        </div>
+
+        <h1>Đặt hàng thành công!</h1>
+
+        <p>
+            Cảm ơn bạn đã lựa chọn CINEVERSE.
+        </p>
+
+        <p>
+            Đơn hàng của bạn đã được tiếp nhận
+            và sẽ được xử lý trong thời gian sớm nhất.
+        </p>
+
+        @if (!string.IsNullOrWhiteSpace(orderDate))
+        {
+            <div class="cine-order-date">
+
+                <span>Ngày đặt hàng</span>
+
+                <strong>@orderDate</strong>
+
+            </div>
+        }
+
+        <a class="btn cine-btn-primary"
+           asp-controller="Movies"
+           asp-action="Index">
+            Tiếp tục khám phá phim
+        </a>
+
+    </div>
+
+</section>

@@ -1,0 +1,118 @@
+﻿@page
+@model EnableAuthenticatorModel
+
+@{
+    ViewData["Title"] = "Thiết lập ứng dụng xác thực";
+    ViewData["ActivePage"] = ManageNavPages.TwoFactorAuthentication;
+}
+
+<section class="cine-authenticator">
+
+    <partial name="_StatusMessage" for="StatusMessage" />
+
+    <h3>@ViewData["Title"]</h3>
+
+    <p>
+        Thiết lập xác thực hai yếu tố để tăng cường
+        bảo mật cho tài khoản CINEVERSE của bạn.
+    </p>
+
+    <ol class="cine-authenticator-steps">
+
+        <li>
+            <strong>Tải ứng dụng xác thực</strong>
+
+            <p>
+                Cài đặt một trong các ứng dụng sau:
+            </p>
+
+            <ul>
+                <li>
+                    Microsoft Authenticator:
+                    <a href="https://go.microsoft.com/fwlink/?Linkid=825072">Android</a>
+                    |
+                    <a href="https://go.microsoft.com/fwlink/?Linkid=825073">iOS</a>
+                </li>
+
+                <li>
+                    Google Authenticator:
+                    <a
+                    href="https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2">Android</a>
+                    |
+                    <a href="https://itunes.apple.com/us/app/google-authenticator/id388497605?mt=8">iOS</a>
+                </li>
+            </ul>
+        </li>
+
+        <li>
+            <strong>Thêm tài khoản vào ứng dụng</strong>
+
+            <p>
+                Mở ứng dụng xác thực, chọn thêm tài khoản
+                bằng khóa thiết lập và nhập khóa bên dưới.
+            </p>
+
+            <div class="cine-authenticator-key">
+                <span>Khóa thiết lập</span>
+                <code>@Model.SharedKey</code>
+            </div>
+
+            <div class="alert alert-info">
+                Sử dụng khóa trên để thiết lập xác thực
+                theo thời gian. Không chia sẻ khóa này
+                với người khác.
+            </div>
+        </li>
+
+        <li>
+            <strong>Xác minh ứng dụng</strong>
+
+            <p>
+                Nhập mã xác thực gồm 6 chữ số
+                được tạo bởi ứng dụng.
+            </p>
+
+            <form id="send-code" method="post" class="cine-authenticator-form">
+
+                <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+                <div class="mb-3">
+
+                    <div class="form-floating">
+
+                        <input asp-for="Input.Code" class="form-control" autocomplete="one-time-code"
+                               inputmode="numeric" placeholder="Nhập mã xác thực" />
+
+                        <label asp-for="Input.Code" class="form-label">
+                            Mã xác thực
+                        </label>
+
+                    </div>
+
+                    <span asp-validation-for="Input.Code" class="text-danger"></span>
+
+                </div>
+
+                <div class="cine-authenticator-actions">
+
+                    <button type="submit" class="btn cine-btn-primary">
+                        Xác minh
+                    </button>
+
+                    <a asp-page="./TwoFactorAuthentication" class="btn cine-btn-secondary">
+                        Hủy bỏ
+                    </a>
+
+                </div>
+
+            </form>
+
+        </li>
+
+    </ol>
+
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

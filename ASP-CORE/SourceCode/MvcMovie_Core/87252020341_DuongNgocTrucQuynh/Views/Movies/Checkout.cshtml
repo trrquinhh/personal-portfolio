@@ -1,42 +1,199 @@
 @model _87252020341_DuongNgocTrucQuynh.Models.ShippingDetail
 
 @{
-    ViewBag.Title = "Checkout";
+    ViewBag.Title = "Thanh toán";
+
+    bool buyNow = ViewBag.BuyNow == true;
+
+    var hoaDon = ViewBag.CheckoutOrder
+        as _87252020341_DuongNgocTrucQuynh.Models.HoaDon;
+
+    var culture =
+        System.Globalization.CultureInfo.GetCultureInfo("vi-VN");
 }
 
-<h2>Check out now</h2>
-<p>Please enter your details, and we'll ship your goods right away!</p>
+<section class="cine-checkout-page">
 
-<form asp-action="Checkout" method="post">
-    <div asp-validation-summary="All" class="text-danger"></div>
+    <section class="cine-page-heading">
 
-    <div class="mb-3">
-        <label asp-for="Name" class="form-label"></label>
-        <input asp-for="Name" class="form-control" />
-        <span asp-validation-for="Name" class="text-danger"></span>
+        <h1>Thanh toán đơn hàng</h1>
+
+        <p>
+            Vui lòng điền thông tin bên dưới
+            để hoàn tất đơn hàng của bạn.
+        </p>
+
+    </section>
+
+    @if (buyNow)
+    {
+        <div class="alert alert-success" role="alert">
+            Bạn đang thanh toán sản phẩm đã chọn
+            bằng chức năng Mua ngay.
+            Giỏ hàng hiện tại sẽ không bị thay đổi.
+        </div>
+    }
+
+    <div class="cine-checkout-grid">
+
+        <section class="cine-admin-card cine-checkout-card">
+
+            <h2 class="cine-form-heading">
+                Thông tin khách hàng
+            </h2>
+
+            <form asp-action="Checkout" asp-route-buyNow="@buyNow" method="post">
+
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="mb-3">
+
+                    <label asp-for="Name" class="form-label">
+                        Họ và tên
+                    </label>
+
+                    <input asp-for="Name" class="form-control" autocomplete="name" placeholder="Nhập họ và tên" />
+
+                    <span asp-validation-for="Name" class="text-danger"></span>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="Email" class="form-label">
+                        Email
+                    </label>
+
+                    <input asp-for="Email" class="form-control" autocomplete="email" placeholder="Nhập địa chỉ email" />
+
+                    <span asp-validation-for="Email" class="text-danger"></span>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="Address" class="form-label">
+                        Địa chỉ
+                    </label>
+
+                    <input asp-for="Address" class="form-control" autocomplete="street-address"
+                           placeholder="Nhập địa chỉ" />
+
+                    <span asp-validation-for="Address" class="text-danger"></span>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="Mobile" class="form-label">
+                        Số điện thoại
+                    </label>
+
+                    <input asp-for="Mobile" type="tel" class="form-control" autocomplete="tel"
+                           placeholder="Nhập số điện thoại" />
+
+                    <span asp-validation-for="Mobile" class="text-danger"></span>
+
+                </div>
+
+                <div class="cine-checkout-actions">
+
+                    <button type="submit" class="btn cine-btn-primary">
+                        Xác nhận đặt hàng
+                    </button>
+
+                    @if (!buyNow)
+                    {
+                        <a asp-action="Cart" class="btn cine-btn-secondary">
+                            Quay lại giỏ hàng
+                        </a>
+                    }
+                    else
+                    {
+                        <button type="submit" form="cancel-buy-now-form" class="btn cine-btn-secondary">
+                            Hủy mua ngay
+                        </button>
+                    }
+
+                </div>
+
+            </form>
+
+            @if (buyNow)
+            {
+                <form id="cancel-buy-now-form" asp-action="CancelBuyNow" method="post">
+                </form>
+            }
+
+        </section>
+
+        @if (hoaDon?.ChiTietHoaDons?.Any() == true)
+        {
+            <section class="cine-admin-card cine-checkout-card">
+
+                <h2 class="cine-form-heading">
+                    Thông tin đơn hàng
+                </h2>
+
+                <div class="table-responsive">
+
+                    <table class="table align-middle cine-checkout-table">
+
+                        <thead>
+                            <tr>
+                                <th>Sản phẩm</th>
+                                <th class="text-center">SL</th>
+                                <th class="text-end">Đơn giá</th>
+                                <th class="text-end">Thành tiền</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var item in hoaDon.ChiTietHoaDons)
+                            {
+                                <tr>
+                                    <td>@item.MovieObj.Title</td>
+
+                                    <td class="text-center">
+                                        @item.SoLuong
+                                    </td>
+
+                                    <td class="text-end text-nowrap">
+                                        @item.MovieObj.Price.ToString("N0", culture) ₫
+                                    </td>
+
+                                    <td class="text-end text-nowrap">
+                                        @((item.MovieObj.Price * item.SoLuong).ToString("N0", culture)) ₫
+                                    </td>
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="cine-checkout-total">
+
+                    <span>Tổng tiền:</span>
+
+                    <strong>
+                        @hoaDon.TongTien.ToString("N0", culture) ₫
+                    </strong>
+
+                </div>
+
+            </section>
+        }
+
     </div>
 
-    <div class="mb-3">
-        <label asp-for="Email" class="form-label"></label>
-        <input asp-for="Email" class="form-control" />
-        <span asp-validation-for="Email" class="text-danger"></span>
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="Address" class="form-label"></label>
-        <input asp-for="Address" class="form-control" />
-        <span asp-validation-for="Address" class="text-danger"></span>
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="Mobile" class="form-label"></label>
-        <input asp-for="Mobile" class="form-control" />
-        <span asp-validation-for="Mobile" class="text-danger"></span>
-    </div>
-
-    <button type="submit" class="btn btn-primary">Hoàn thành</button>
-</form>
+</section>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }

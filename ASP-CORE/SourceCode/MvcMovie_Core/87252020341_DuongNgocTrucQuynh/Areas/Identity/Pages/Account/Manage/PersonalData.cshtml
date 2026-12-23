@@ -1,0 +1,30 @@
+﻿@page
+@model PersonalDataModel
+@{
+    ViewData["Title"] = "Dữ liệu cá nhân";
+    ViewData["ActivePage"] = ManageNavPages.PersonalData;
+}
+
+<h3>@ViewData["Title"]</h3>
+
+<div class="row">
+    <div class="col-md-6">
+        <p>Tài khoản CINEVERSE của bạn chứa các dữ liệu cá nhân mà bạn đã cung cấp. Tại đây, bạn có thể tải xuống hoặc xóa những dữ liệu này.</p>
+        <p>
+            <strong class="text-danger">
+                Việc xóa dữ liệu sẽ xóa vĩnh viễn tài khoản của bạn.
+                Tài khoản đã xóa không thể khôi phục.
+            </strong>
+        </p>
+        <form id="download-data" asp-page="DownloadPersonalData" method="post">
+            <button class="btn btn-primary" type="submit">Tải xuống dữ liệu</button>
+        </form>
+        <p>
+            <a id="delete" asp-page="DeletePersonalData" class="btn btn-danger">Xóa tài khoản</a>
+        </p>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

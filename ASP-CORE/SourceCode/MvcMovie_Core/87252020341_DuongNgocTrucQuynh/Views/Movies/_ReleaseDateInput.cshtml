@@ -1,0 +1,50 @@
+@model _87252020341_DuongNgocTrucQuynh.Models.Movie
+
+@{
+    var minDate = DateTime.UtcNow.AddHours(7).Date.AddDays(1);
+
+    var currentDate = Model != null &&
+                      Model.ReleaseDate != DateTime.MinValue
+        ? Model.ReleaseDate.ToString("dd/MM/yyyy")
+        : "";
+}
+
+<div class="col-md-6">
+
+    <label for="releaseDateDisplay" class="form-label">
+        Ngày khởi chiếu
+    </label>
+
+    <input asp-for="ReleaseDate"
+           asp-format="{0:yyyy-MM-dd}"
+           type="hidden"
+           id="releaseDateValue" />
+
+    <div class="cine-date-wrapper">
+
+        <input type="text"
+               id="releaseDateDisplay"
+               class="form-control"
+               value="@currentDate"
+               placeholder="dd/mm/yyyy"
+               maxlength="10"
+               inputmode="numeric"
+               autocomplete="off"
+               required />
+
+        <input type="date"
+               id="releaseDatePicker"
+               class="cine-date-picker"
+               min="@minDate.ToString("yyyy-MM-dd")"
+               aria-label="Chọn ngày khởi chiếu" />
+
+    </div>
+
+    <span asp-validation-for="ReleaseDate"
+          class="text-danger"></span>
+
+    <small class="cine-form-hint">
+        Ngày khởi chiếu phải là ngày trong tương lai.
+    </small>
+
+</div>

@@ -1,8 +1,97 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿﻿@{
+    ViewData["Title"] = "Trang chủ";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="cine-hero">
+    <div class="cine-hero-content">
+        <span class="cine-eyebrow">CHÀO MỪNG ĐẾN VỚI CINEVERSE</span>
+
+        <h1>Điện ảnh không giới hạn.<br />
+            <span>Trải nghiệm theo cách của bạn.</span>
+        </h1>
+
+        <p>
+            Khám phá thế giới điện ảnh đa sắc màu, từ những bộ phim
+            hành động kịch tính đến những câu chuyện đầy cảm xúc.
+            Tìm kiếm và lựa chọn những bộ phim yêu thích của bạn
+            ngay tại CINEVERSE.
+        </p>
+
+        <div class="cine-hero-actions">
+            <a asp-controller="Movies" asp-action="Index"
+               class="btn cine-btn-primary">
+                Khám phá phim
+            </a>
+
+            <a asp-controller="Genres" asp-action="Index"
+               class="btn cine-btn-outline">
+                Xem thể loại
+            </a>
+        </div>
+    </div>
+
+    <div class="cine-hero-art" aria-hidden="true">
+        <div class="cine-art-ring">
+            <span class="cine-play-icon">▶</span>
+        </div>
+        <span class="cine-art-brand">CINEVERSE</span>
+        <span class="cine-art-caption">THE WORLD OF CINEMA</span>
+    </div>
+</section>
+
+<section class="cine-intro">
+    <span class="cine-section-label">VỀ CINEVERSE</span>
+    <h2>Không gian dành cho người yêu điện ảnh</h2>
+    <p>
+        CINEVERSE là website giới thiệu và đặt mua phim trực tuyến,
+        mang đến trải nghiệm tìm kiếm, lựa chọn và đặt hàng
+        thuận tiện trên nhiều thiết bị.
+    </p>
+</section>
+
+<section class="row g-4 cine-features">
+    <div class="col-md-4">
+        <article class="cine-feature-card">
+            <span class="cine-feature-number">01</span>
+            <h3>Khám phá đa dạng</h3>
+            <p>
+                Tìm kiếm những bộ phim phù hợp với sở thích
+                thông qua danh sách phim và các thể loại.
+            </p>
+        </article>
+    </div>
+
+    <div class="col-md-4">
+        <article class="cine-feature-card">
+            <span class="cine-feature-number">02</span>
+            <h3>Đặt hàng thuận tiện</h3>
+            <p>
+                Dễ dàng lựa chọn phim, quản lý giỏ hàng
+                và hoàn tất thông tin đặt hàng.
+            </p>
+        </article>
+    </div>
+
+    <div class="col-md-4">
+        <article class="cine-feature-card">
+            <span class="cine-feature-number">03</span>
+            <h3>Trải nghiệm linh hoạt</h3>
+            <p>
+                Giao diện được thiết kế phù hợp với máy tính,
+                máy tính bảng và điện thoại.
+            </p>
+        </article>
+    </div>
+</section>
+
+<section class="cine-bottom-banner">
+    <div>
+        <h2>Sẵn sàng khám phá thế giới điện ảnh?</h2>
+        <p>Lựa chọn bộ phim yêu thích của bạn ngay hôm nay.</p>
+    </div>
+
+    <a asp-controller="Movies" asp-action="Index"
+       class="btn cine-btn-primary">
+        Khám phá ngay
+    </a>
+</section>

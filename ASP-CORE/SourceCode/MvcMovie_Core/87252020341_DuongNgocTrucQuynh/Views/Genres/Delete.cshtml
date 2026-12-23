@@ -1,27 +1,61 @@
 @model _87252020341_DuongNgocTrucQuynh.Models.Genre
 
 @{
-    ViewData["Title"] = "Delete";
+    ViewData["Title"] = "Xóa thể loại";
 }
 
-<h1>Delete</h1>
+<section class="cine-page-heading">
+    <span class="cine-eyebrow">QUẢN LÝ THỂ LOẠI</span>
+    <h1>Xóa thể loại</h1>
+    <p>Kiểm tra thông tin trước khi xác nhận xóa.</p>
+</section>
 
-<h3>Are you sure you want to delete this?</h3>
-<div>
-    <h4>Genre</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Name)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Name)
-        </dd>
+<section class="cine-admin-card cine-admin-compact cine-delete-card">
+
+    <div class="alert alert-danger" role="alert">
+
+        <strong>Xác nhận xóa thể loại</strong>
+
+        <p class="mb-0">
+            Bạn có chắc chắn muốn xóa thể loại @Model.Name không?
+            Thao tác này không thể hoàn tác.
+        </p>
+
+    </div>
+
+    <h2 class="cine-form-heading">Thông tin thể loại</h2>
+
+    <dl class="row cine-info-list">
+
+        <dt class="col-sm-4">Mã thể loại</dt>
+        <dd class="col-sm-8">@Model.ID</dd>
+
+        <dt class="col-sm-4">Tên thể loại</dt>
+        <dd class="col-sm-8">@Model.Name</dd>
+
     </dl>
-    
-    <form asp-action="Delete">
+
+    <p class="cine-form-hint">
+        Lưu ý: Việc xóa thể loại có thể ảnh hưởng đến
+        các phim đang thuộc thể loại này.
+    </p>
+
+    <form asp-action="Delete" method="post">
+
         <input type="hidden" asp-for="ID" />
-        <input type="submit" value="Delete" class="btn btn-danger" /> |
-        <a asp-action="Index">Back to List</a>
+
+        <div class="cine-form-actions">
+
+            <button type="submit" class="btn btn-danger">
+                Xác nhận xóa thể loại
+            </button>
+
+            <a asp-action="Index" class="btn cine-btn-secondary">
+                Hủy bỏ
+            </a>
+
+        </div>
+
     </form>
-</div>
+
+</section>

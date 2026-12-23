@@ -1,66 +1,429 @@
 @model _87252020341_DuongNgocTrucQuynh.Models.Movie
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Chi tiết phim";
+
+    var fromManage = string.Equals(
+        Context.Request.Query["fromManage"].ToString(),
+        "true",
+        System.StringComparison.OrdinalIgnoreCase);
+
+    var backAction = fromManage ? "Manage" : "Index";
+
+    var backTitle = fromManage
+        ? "Quản lý phim"
+        : "Khám phá phim";
+
+    var culture =
+        System.Globalization.CultureInfo.GetCultureInfo("vi-VN");
 }
 
-<h1>Details</h1>
+<nav class="cine-breadcrumb" aria-label="Điều hướng">
 
-<div>
-    <h4>Movie</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Title)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Title)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Summary)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Summary)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.ReleaseDate)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.ReleaseDate)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Genre)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Genre)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.GenreObj)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.GenreObj.Name)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Price)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Price)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Rated)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Rated)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.PicturePath)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.PicturePath)
-        </dd>
-    </dl>
-</div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.ID">Edit</a> |
-    <a asp-action="Index">Back to List</a>
-</div>
+    <a asp-action="@backAction">
+        @backTitle
+    </a>
+
+    <span>/</span>
+
+    <span>@Model.Title</span>
+
+</nav>
+
+@if (!fromManage && TempData["CartSuccess"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show"
+         role="alert">
+
+        @TempData["CartSuccess"]
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Đóng">
+        </button>
+
+    </div>
+}
+
+@if (!fromManage && TempData["CartError"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show"
+         role="alert">
+
+        @TempData["CartError"]
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Đóng">
+        </button>
+
+    </div>
+}
+
+<section class="cine-detail-card">
+
+    <div class="cine-detail-poster">
+
+        @if (!string.IsNullOrWhiteSpace(Model.PicturePath))
+        {
+            <img src="@Model.PicturePath"
+                 alt="@Model.Title" />
+        }
+        else
+        {
+            <div class="cine-poster-placeholder">
+                CINEVERSE
+            </div>
+        }
+
+    </div>
+
+    <div class="cine-detail-content">
+
+        <span class="cine-section-label">
+            THÔNG TIN PHIM
+        </span>
+
+        <h1>@Model.Title</h1>
+
+        <div class="cine-detail-tags">
+
+            <span class="cine-genre-tag">
+                @(Model.GenreObj?.Name ?? "Chưa phân loại")
+            </span>
+
+            <span class="cine-detail-rating">
+
+                @(Model.Rated)/5
+
+                <span class="cine-rating-star">
+                    ★
+                </span>
+
+            </span>
+
+        </div>
+
+        <div class="cine-detail-overview">
+
+            <div class="cine-detail-meta">
+
+                <div>
+
+                    <span>Ngày khởi chiếu</span>
+
+                    <strong>
+                        @Model.ReleaseDate.ToString("dd/MM/yyyy")
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    <span>Thể loại</span>
+
+                    <strong>
+                        @(Model.GenreObj?.Name ?? "Chưa phân loại")
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    <span>Xếp hạng</span>
+
+                    <strong>
+
+                        @(Model.Rated)/5
+
+                        <span class="cine-rating-star">
+                            ★
+                        </span>
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+            @if (fromManage)
+            {
+                <div class="cine-detail-purchase cine-purchase-box">
+
+                    <div class="cine-unit-price">
+
+                        <span>Giá bán</span>
+
+                        <div class="cine-detail-price">
+
+                            @Model.Price.ToString("N0", culture) ₫
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+            else
+            {
+                <form asp-controller="Movies"
+                      asp-action="AddToCart"
+                      method="post"
+                      class="cine-detail-purchase cine-purchase-box"
+                      id="purchaseBox"
+                      data-price="@Model.Price.ToString(System.Globalization.CultureInfo.InvariantCulture)">
+
+                    <input type="hidden"
+                           name="id"
+                           value="@Model.ID" />
+
+                    <div class="cine-purchase-top">
+
+                        <div class="cine-unit-price">
+
+                            <span>Đơn giá</span>
+
+                            <div class="cine-detail-price">
+
+                                @Model.Price.ToString("N0", culture) ₫
+
+                            </div>
+
+                        </div>
+
+                        <div class="cine-quantity-row">
+
+                            <label for="movieQuantity">
+                                Số lượng
+                            </label>
+
+                            <div class="cine-quantity-control">
+
+                                <button type="button"
+                                        id="decreaseQuantity"
+                                        aria-label="Giảm số lượng"
+                                        disabled>
+                                    −
+                                </button>
+
+                                <input type="number"
+                                       id="movieQuantity"
+                                       name="quantity"
+                                       value="1"
+                                       min="1"
+                                       max="99"
+                                       step="1"
+                                       inputmode="numeric"
+                                       aria-label="Số lượng phim" />
+
+                                <button type="button"
+                                        id="increaseQuantity"
+                                        aria-label="Tăng số lượng">
+                                    +
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="cine-subtotal-row">
+
+                        <span>Tạm tính</span>
+
+                        <strong id="movieSubtotal"
+                                aria-live="polite">
+
+                            @Model.Price.ToString("N0", culture) ₫
+
+                        </strong>
+
+                    </div>
+
+                    <div class="cine-purchase-actions">
+
+                        <button type="submit"
+                                id="addToCartButton"
+                                class="btn cine-btn-secondary">
+
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 width="17"
+                                 height="17"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.8"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
+                                 aria-hidden="true">
+
+                                <circle cx="9" cy="21" r="1" />
+
+                                <circle cx="20" cy="21" r="1" />
+
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+
+                            </svg>
+
+                            Thêm vào giỏ hàng
+
+                        </button>
+
+                        <button type="submit"
+                                asp-controller="Movies"
+                                asp-action="BuyNow"
+                                id="buyNowButton"
+                                class="btn cine-btn-primary">
+
+                            Mua ngay
+
+                        </button>
+
+                    </div>
+
+                </form>
+            }
+
+        </div>
+
+        <section class="cine-detail-summary">
+
+            <h2>Nội dung phim</h2>
+
+            <p>@Model.Summary</p>
+
+        </section>
+
+        <div class="cine-detail-navigation">
+
+            <a asp-action="@backAction"
+               class="btn cine-btn-secondary">
+
+                Quay lại danh sách
+
+            </a>
+
+            @if (fromManage)
+            {
+                <a asp-action="Edit"
+                   asp-route-id="@Model.ID"
+                   class="btn cine-btn-primary">
+
+                    Chỉnh sửa phim
+
+                </a>
+
+                <a asp-action="Delete"
+                   asp-route-id="@Model.ID"
+                   class="btn cine-btn-delete">
+
+                    Xóa phim
+
+                </a>
+            }
+
+        </div>
+
+    </div>
+
+</section>
+
+@section Scripts {
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const purchaseBox =
+                document.getElementById("purchaseBox");
+
+            // Trang quản lý không có biểu mẫu mua phim.
+            if (!purchaseBox) return;
+
+            const quantityInput =
+                document.getElementById("movieQuantity");
+
+            const decreaseButton =
+                document.getElementById("decreaseQuantity");
+
+            const increaseButton =
+                document.getElementById("increaseQuantity");
+
+            const subtotal =
+                document.getElementById("movieSubtotal");
+
+            const price = Number(purchaseBox.dataset.price);
+
+            const minQuantity = 1;
+            const maxQuantity = 99;
+
+            const formatter = new Intl.NumberFormat("vi-VN", {
+                maximumFractionDigits: 0
+            });
+
+            function updateQuantity(value) {
+
+                let quantity = parseInt(value, 10);
+
+                if (!Number.isFinite(quantity)) {
+                    quantity = minQuantity;
+                }
+
+                quantity = Math.max(
+                    minQuantity,
+                    Math.min(maxQuantity, quantity)
+                );
+
+                quantityInput.value = quantity;
+
+                subtotal.textContent =
+                    formatter.format(price * quantity) + " ₫";
+
+                decreaseButton.disabled =
+                    quantity <= minQuantity;
+
+                increaseButton.disabled =
+                    quantity >= maxQuantity;
+            }
+
+            decreaseButton.addEventListener("click", function () {
+
+                updateQuantity(
+                    Number(quantityInput.value) - 1
+                );
+
+            });
+
+            increaseButton.addEventListener("click", function () {
+
+                updateQuantity(
+                    Number(quantityInput.value) + 1
+                );
+
+            });
+
+            quantityInput.addEventListener("input", function () {
+
+                if (quantityInput.value !== "") {
+
+                    updateQuantity(quantityInput.value);
+
+                }
+
+            });
+
+            quantityInput.addEventListener("blur", function () {
+
+                updateQuantity(quantityInput.value);
+
+            });
+
+            updateQuantity(1);
+
+        });
+
+    </script>
+}

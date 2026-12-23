@@ -1,33 +1,39 @@
 html {
-  font-size: 14px;
+    font-size: 14px;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+    html {
+        font-size: 16px;
+    }
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
 
 html {
-  position: relative;
-  min-height: 100%;
+    position: relative;
+    min-height: 100%;
 }
 
 body {
-  margin-bottom: 60px;
+    margin-bottom: 60px;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+.form-floating>.form-control-plaintext::placeholder,
+.form-floating>.form-control::placeholder {
+    color: var(--bs-secondary-color);
+    text-align: end;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.form-floating>.form-control-plaintext:focus::placeholder,
+.form-floating>.form-control:focus::placeholder {
+    text-align: start;
 }
 
 
@@ -68,14 +74,12 @@ body {
 /* Thanh điều hướng */
 
 .cinema-navbar {
-    background: linear-gradient(
-        110deg,
-        #101014 0%,
-        #29121c 65%,
-        #481426 100%
-    );
+    background: linear-gradient(110deg,
+            #101014 0%,
+            #29121c 65%,
+            #481426 100%);
     border-bottom: 3px solid var(--cinema-wine);
-    padding: 16px 0;
+    padding: 10px 0;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
 }
 
@@ -181,11 +185,9 @@ body {
     width: 100%;
     padding: 40px 16px 28px;
     margin-top: auto;
-    background: linear-gradient(
-        135deg,
-        #101014,
-        #211219
-    );
+    background: linear-gradient(135deg,
+            #101014,
+            #211219);
     color: var(--cinema-white);
     border-top: 3px solid var(--cinema-wine);
     text-align: center;
@@ -232,7 +234,7 @@ body {
 
 /* Responsive */
 
-@media (max-width: 1199px) {
+@media (max-width: 991.98px) {
     .cinema-navbar .navbar-collapse {
         padding-top: 15px;
     }
@@ -282,4 +284,4661 @@ body {
     .footer-academic {
         font-size: 11px;
     }
+}
+
+/* ========================================
+   CINEVERSE - HOÀN THIỆN GIAO DIỆN DÙNG CHUNG
+   ======================================== */
+
+/* Bố cục thanh điều hướng */
+
+.cinema-brand {
+    flex-shrink: 0;
+    margin-right: 20px;
+}
+
+.cinema-navbar .navbar-collapse {
+    gap: 12px;
+}
+
+.cinema-main-nav {
+    flex: 1;
+}
+
+.cinema-account-nav {
+    flex-shrink: 0;
+}
+
+.cinema-navbar .nav-link {
+    white-space: nowrap;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 9px 12px !important;
+}
+
+.cinema-navbar .form-inline {
+    margin: 0;
+}
+
+.cinema-navbar .btn-link {
+    text-decoration: none;
+}
+
+/* Thông tin giỏ hàng */
+
+.cinema-cart-summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+    font-size: 13px;
+}
+
+.cinema-cart-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.cinema-cart-summary .btn {
+    white-space: nowrap;
+}
+
+/* Đồng bộ nút bấm */
+
+.btn-primary {
+    --bs-btn-bg: #801b35;
+    --bs-btn-border-color: #801b35;
+    --bs-btn-hover-bg: #641329;
+    --bs-btn-hover-border-color: #641329;
+    --bs-btn-active-bg: #501020;
+    --bs-btn-active-border-color: #501020;
+    --bs-btn-focus-shadow-rgb: 128, 27, 53;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: #801b35;
+    --bs-btn-border-color: #801b35;
+    --bs-btn-hover-bg: #801b35;
+    --bs-btn-hover-border-color: #801b35;
+    --bs-btn-active-bg: #641329;
+    --bs-btn-active-border-color: #641329;
+    --bs-btn-focus-shadow-rgb: 128, 27, 53;
+}
+
+/* Ô nhập liệu */
+
+.form-control,
+.form-select {
+    border-radius: 8px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--cinema-accent);
+    box-shadow: 0 0 0 0.2rem rgba(128, 27, 53, 0.15);
+}
+
+.btn:focus-visible,
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.2rem rgba(128, 27, 53, 0.2);
+}
+
+.form-check-input:checked {
+    background-color: var(--cinema-wine);
+    border-color: var(--cinema-wine);
+}
+
+/* Menu thu gọn trên màn hình nhỏ */
+
+@media (max-width: 991.98px) {
+    .cinema-navbar .navbar-collapse {
+        padding-top: 16px;
+    }
+
+    .cinema-navbar .nav-link {
+        padding: 10px 12px !important;
+        margin-bottom: 4px;
+    }
+
+    .cinema-account-nav {
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        padding-top: 10px;
+        margin-top: 8px;
+    }
+
+    .cinema-cart-summary {
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        padding-top: 14px;
+        margin-top: 10px;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+}
+
+/* Điện thoại */
+
+@media (max-width: 575.98px) {
+    .cinema-brand {
+        margin-right: 0;
+    }
+
+    .cinema-cart-summary {
+        font-size: 13px;
+    }
+
+    .cinema-content {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+}
+
+/* =========================================
+   CINEVERSE - Trang chu va chinh sach
+   ========================================= */
+
+.cine-hero {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    align-items: center;
+    gap: 40px;
+    min-height: 430px;
+    padding: 60px 48px;
+    margin: 24px 0 40px;
+    border-radius: 20px;
+    background: radial-gradient(ellipse at 90% 40%,
+            #65172e 0%,
+            #241018 40%,
+            #101014 80%);
+    color: #f7f4f5;
+    overflow: hidden;
+}
+
+.cine-eyebrow {
+    display: inline-block;
+    color: #d34b66;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    margin-bottom: 18px;
+}
+
+.cine-hero h1 {
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 24px;
+}
+
+.cine-hero h1 span {
+    color: #e16a83;
+}
+
+.cine-hero p {
+    color: #d4cbd0;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 600px;
+}
+
+.cine-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.cine-btn-primary {
+    background: #801b35;
+    border: 1px solid #801b35;
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.cine-btn-primary:hover,
+.cine-btn-primary:focus {
+    background: #a52c4a;
+    border-color: #a52c4a;
+    color: #fff;
+}
+
+.cine-btn-outline {
+    border: 1px solid #b4abb1;
+    color: #f7f4f5;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.cine-btn-outline:hover,
+.cine-btn-outline:focus {
+    background: #f7f4f5;
+    color: #101014;
+}
+
+.cine-hero-art {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.cine-art-ring {
+    width: 190px;
+    height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #d34b66;
+    border-radius: 50%;
+    background: rgba(128, 27, 53, 0.25);
+    box-shadow:
+        0 0 0 18px rgba(211, 75, 102, 0.08),
+        0 0 0 36px rgba(211, 75, 102, 0.04),
+        0 0 70px rgba(211, 75, 102, 0.25);
+}
+
+.cine-play-icon {
+    color: #f7f4f5;
+    font-size: 72px;
+    margin-left: 12px;
+}
+
+.cine-art-brand {
+    margin-top: 54px;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 5px;
+}
+
+.cine-art-caption {
+    margin-top: 8px;
+    color: #b4abb1;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.cine-intro {
+    max-width: 780px;
+    margin: 48px auto 32px;
+    text-align: center;
+}
+
+.cine-section-label {
+    color: #801b35;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.cine-intro h2 {
+    font-weight: 700;
+    margin: 14px 0;
+}
+
+.cine-intro p {
+    color: #625a60;
+    line-height: 1.8;
+}
+
+.cine-feature-card {
+    height: 100%;
+    padding: 28px;
+    background: #fff;
+    border: 1px solid #e9dfe3;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(16, 16, 20, 0.04);
+}
+
+.cine-feature-number {
+    display: inline-block;
+    color: #801b35;
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 14px;
+}
+
+.cine-feature-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.cine-feature-card p {
+    color: #625a60;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+.cine-bottom-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 30px;
+    margin: 40px 0;
+    background: #efe4e8;
+    border-radius: 14px;
+}
+
+.cine-bottom-banner h2 {
+    font-size: 23px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.cine-bottom-banner p {
+    margin-bottom: 0;
+    color: #625a60;
+}
+
+.cine-bottom-banner .btn {
+    flex-shrink: 0;
+}
+
+/* Trang chinh sach bao mat */
+
+.cine-page-heading {
+    background: linear-gradient(120deg, #101014, #65172e);
+    color: #f7f4f5;
+    padding: 40px;
+    border-radius: 16px;
+    margin: 24px 0;
+}
+
+.cine-page-heading h1 {
+    font-weight: 800;
+    margin-bottom: 16px;
+}
+
+.cine-page-heading p {
+    color: #d4cbd0;
+    margin-bottom: 0;
+    line-height: 1.7;
+}
+
+.cine-policy {
+    padding: 36px;
+    margin-bottom: 40px;
+    background: #fff;
+    border: 1px solid #e9dfe3;
+    border-radius: 14px;
+    line-height: 1.8;
+}
+
+.cine-policy section {
+    margin-bottom: 28px;
+}
+
+.cine-policy h2 {
+    font-size: 21px;
+    font-weight: 700;
+    color: #801b35;
+    margin-bottom: 12px;
+}
+
+.cine-policy-note {
+    padding: 20px;
+    border-left: 4px solid #801b35;
+    border-radius: 6px;
+    background: #f5e9ed;
+    color: #45232e;
+}
+
+/* Responsive */
+
+@media (max-width: 991.98px) {
+    .cine-hero {
+        grid-template-columns: 1fr;
+        padding: 40px 30px;
+        gap: 45px;
+    }
+
+    .cine-hero-art {
+        padding: 20px 0;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .cine-hero {
+        padding: 30px 22px;
+        border-radius: 12px;
+    }
+
+    .cine-hero h1 {
+        font-size: 30px;
+    }
+
+    .cine-hero-actions .btn {
+        width: 100%;
+    }
+
+    .cine-art-ring {
+        width: 130px;
+        height: 130px;
+    }
+
+    .cine-play-icon {
+        font-size: 48px;
+    }
+
+    .cine-art-brand {
+        font-size: 22px;
+    }
+
+    .cine-bottom-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px;
+    }
+
+    .cine-bottom-banner .btn {
+        width: 100%;
+    }
+
+    .cine-page-heading,
+    .cine-policy {
+        padding: 24px;
+    }
+}
+
+/* =========================================
+   CINEVERSE - Danh sach va chi tiet phim
+   ========================================= */
+
+.cine-catalog-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin: 32px 0 24px;
+}
+
+.cine-catalog-heading h2 {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.cine-catalog-heading p {
+    color: #625a60;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.cine-movie-count {
+    flex-shrink: 0;
+    padding: 8px 16px;
+    background: #efe4e8;
+    color: #801b35;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.cine-movie-grid {
+    margin-bottom: 40px;
+}
+
+.cine-movie-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e9dfe3;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(16, 16, 20, 0.05);
+    transition: transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.cine-movie-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(128, 27, 53, 0.14);
+}
+
+.cine-poster-link {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    background: #101014;
+}
+
+.cine-movie-poster {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.cine-movie-card:hover .cine-movie-poster {
+    transform: scale(1.04);
+}
+
+.cine-poster-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    background: linear-gradient(145deg, #101014, #65172e);
+    color: #f7f4f5;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.cine-rating {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 5px 10px;
+    background: rgba(16, 16, 20, 0.85);
+    color: #fff;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.cine-movie-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 18px;
+}
+
+.cine-genre-tag {
+    align-self: flex-start;
+    display: inline-block;
+    padding: 5px 10px;
+    background: #f3e5ea;
+    color: #801b35;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.cine-movie-title {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 12px 0 8px;
+}
+
+.cine-movie-title a {
+    color: #101014;
+    text-decoration: none;
+}
+
+.cine-movie-title a:hover {
+    color: #801b35;
+}
+
+.cine-movie-date {
+    color: #625a60;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.cine-movie-summary {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+    color: #625a60;
+    font-size: 14px;
+    line-height: 1.65;
+    margin-bottom: 20px;
+}
+
+.cine-movie-price {
+    margin-top: auto;
+    margin-bottom: 16px;
+    color: #801b35;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.cine-movie-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.cine-movie-actions .btn {
+    padding: 10px 6px;
+    font-size: 14px;
+}
+
+.cine-btn-secondary {
+    background: #fff;
+    border: 1px solid #801b35;
+    color: #801b35;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.cine-btn-secondary:hover,
+.cine-btn-secondary:focus {
+    background: #f3e5ea;
+    color: #65172e;
+    border-color: #65172e;
+}
+
+.cine-empty-state {
+    padding: 48px 24px;
+    background: #fff;
+    border: 1px solid #e9dfe3;
+    border-radius: 14px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* Trang chi tiet phim */
+
+.cine-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 24px 0;
+    color: #625a60;
+    font-size: 14px;
+}
+
+.cine-breadcrumb a {
+    color: #801b35;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.cine-detail-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+    align-items: start;
+    gap: 40px;
+    padding: 36px;
+    margin-bottom: 40px;
+    background: #fff;
+    border: 1px solid #e9dfe3;
+    border-radius: 18px;
+    box-shadow: 0 6px 24px rgba(16, 16, 20, 0.05);
+}
+
+.cine-detail-poster {
+    overflow: hidden;
+    border-radius: 12px;
+    background: #101014;
+}
+
+.cine-detail-poster img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.cine-detail-content {
+    min-width: 0;
+}
+
+.cine-detail-content h1 {
+    margin: 12px 0 16px;
+    color: #101014;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.cine-detail-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.cine-detail-rating {
+    padding: 5px 10px;
+    background: #101014;
+    color: #fff;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.cine-detail-meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    padding: 20px 0;
+    border-top: 1px solid #e9dfe3;
+    border-bottom: 1px solid #e9dfe3;
+}
+
+.cine-detail-meta div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cine-detail-meta span {
+    color: #625a60;
+    font-size: 13px;
+}
+
+.cine-detail-meta strong {
+    color: #101014;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.cine-detail-summary {
+    margin: 28px 0;
+}
+
+.cine-detail-summary h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.cine-detail-summary p {
+    color: #625a60;
+    line-height: 1.9;
+    text-align: justify;
+    overflow-wrap: anywhere;
+}
+
+.cine-detail-purchase {
+    padding: 24px;
+    background: #f7f0f3;
+    border-radius: 12px;
+}
+
+.cine-detail-purchase>span {
+    color: #625a60;
+    font-size: 14px;
+}
+
+.cine-detail-price {
+    color: #801b35;
+    font-size: 32px;
+    font-weight: 800;
+    margin: 8px 0 16px;
+}
+
+.cine-detail-purchase .btn {
+    min-width: 180px;
+}
+
+.cine-detail-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+/* Responsive */
+
+@media (max-width: 991.98px) {
+    .cine-detail-card {
+        gap: 24px;
+        padding: 24px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .cine-detail-card {
+        grid-template-columns: 1fr;
+    }
+
+    .cine-detail-poster {
+        width: 100%;
+        max-width: 320px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .cine-catalog-heading h2 {
+        font-size: 21px;
+    }
+
+    .cine-catalog-heading p {
+        font-size: 12px;
+    }
+
+    .cine-detail-card {
+        padding: 18px;
+    }
+
+    .cine-detail-meta {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .cine-detail-purchase .btn,
+    .cine-detail-navigation .btn {
+        width: 100%;
+    }
+
+    .cine-movie-card:hover {
+        transform: none;
+    }
+}
+
+/* =========================================
+   CINEVERSE - Quan ly phim va the loai
+   ========================================= */
+
+/* Khung noi dung quan ly */
+
+.cine-admin-card {
+    width: 100%;
+    padding: 36px;
+    margin: 24px auto 40px;
+    background: #ffffff;
+    border: 1px solid #e9dfe3;
+    border-radius: 16px;
+    box-shadow: 0 6px 24px rgba(16, 16, 20, 0.05);
+}
+
+.cine-admin-compact {
+    max-width: 800px;
+}
+
+/* Tieu de bieu mau */
+
+.cine-form-heading {
+    color: #101014;
+    font-size: 23px;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+/* Nhan va o nhap lieu */
+
+.cine-admin-card .form-label {
+    display: block;
+    color: #30272d;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.cine-admin-card .form-control,
+.cine-admin-card .form-select {
+    min-height: 46px;
+    padding: 11px 14px;
+    color: #101014;
+    background-color: #ffffff;
+    border: 1px solid #dcd3d8;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.cine-admin-card .form-control:focus,
+.cine-admin-card .form-select:focus {
+    border-color: #801b35;
+    box-shadow: 0 0 0 3px rgba(128, 27, 53, 0.12);
+}
+
+.cine-admin-card .form-control::placeholder {
+    color: #82777e;
+}
+
+.cine-admin-card textarea.form-control {
+    min-height: 130px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.cine-admin-card input[type="file"] {
+    padding: 9px 12px;
+}
+
+/* Huong dan nhap lieu */
+
+.cine-form-hint {
+    display: block;
+    margin-top: 8px;
+    color: #625a60;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Thong bao kiem tra du lieu */
+
+.cine-admin-card .field-validation-error {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.cine-admin-card .validation-summary-errors {
+    padding: 16px;
+    margin-bottom: 24px;
+    background: #fff0f1;
+    border: 1px solid #efc2c7;
+    border-radius: 8px;
+}
+
+.cine-admin-card .validation-summary-errors ul {
+    padding-left: 20px;
+    margin-bottom: 0;
+}
+
+.cine-admin-card .validation-summary-errors li {
+    margin-bottom: 4px;
+}
+
+.cine-admin-card .input-validation-error {
+    border-color: #dc3545;
+}
+
+/* Nhom nut thao tac */
+
+.cine-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 30px;
+    padding-top: 24px;
+    border-top: 1px solid #e9dfe3;
+}
+
+.cine-form-actions .btn {
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Poster hien tai */
+
+.cine-current-poster {
+    display: block;
+    width: 180px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid #e9dfe3;
+    box-shadow: 0 4px 14px rgba(16, 16, 20, 0.10);
+}
+
+.cine-delete-poster {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid #e9dfe3;
+}
+
+/* Thong tin chi tiet */
+
+.cine-info-list {
+    margin-top: 20px;
+    margin-bottom: 0;
+}
+
+.cine-info-list dt,
+.cine-info-list dd {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    margin-bottom: 0;
+    border-bottom: 1px solid #eee7ea;
+    overflow-wrap: anywhere;
+}
+
+.cine-info-list dt {
+    color: #30272d;
+    font-weight: 600;
+}
+
+.cine-info-list dd {
+    color: #625a60;
+    line-height: 1.7;
+}
+
+/* Thanh cong cu quan ly */
+
+.cine-admin-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.cine-admin-toolbar .cine-form-heading {
+    margin-bottom: 6px;
+}
+
+.cine-admin-toolbar .cine-form-hint {
+    margin: 0;
+}
+
+/* Bang danh sach the loai */
+
+.cine-admin-table {
+    width: 100%;
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+.cine-admin-table thead th {
+    padding: 16px;
+    color: #65172e;
+    background-color: #f3e5ea;
+    font-size: 14px;
+    font-weight: 700;
+    border-bottom: 1px solid #e5d5dc;
+    white-space: nowrap;
+}
+
+.cine-admin-table tbody td {
+    padding: 16px;
+    color: #30272d;
+    font-size: 15px;
+    border-bottom: 1px solid #eee7ea;
+}
+
+.cine-admin-table tbody tr:nth-child(even) td {
+    background-color: #faf7f8;
+}
+
+.cine-admin-table tbody tr:hover td {
+    background-color: #f7eff2;
+}
+
+.cine-admin-table th:first-child,
+.cine-admin-table td:first-child {
+    width: 70px;
+    text-align: center;
+}
+
+.cine-table-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.cine-table-actions .btn {
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Canh bao xoa du lieu */
+
+.cine-admin-card .alert-danger {
+    padding: 20px;
+    margin-bottom: 28px;
+    border-radius: 10px;
+    line-height: 1.7;
+}
+
+.cine-admin-card .alert-danger strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+/* Responsive - May tinh bang */
+
+@media (max-width: 991.98px) {
+    .cine-admin-card {
+        padding: 28px;
+    }
+}
+
+/* Responsive - Dien thoai */
+
+@media (max-width: 575.98px) {
+    .cine-admin-card {
+        padding: 20px;
+        margin-top: 18px;
+        border-radius: 12px;
+    }
+
+    .cine-form-heading {
+        font-size: 20px;
+        margin-bottom: 20px;
+    }
+
+    .cine-admin-card .form-control,
+    .cine-admin-card .form-select {
+        font-size: 16px;
+    }
+
+    .cine-form-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .cine-form-actions .btn {
+        width: 100%;
+    }
+
+    .cine-admin-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    .cine-admin-toolbar>.btn {
+        width: 100%;
+    }
+
+    .cine-admin-table thead th,
+    .cine-admin-table tbody td {
+        padding: 12px 8px;
+        font-size: 13px;
+    }
+
+    .cine-table-actions {
+        flex-direction: column;
+        align-items: stretch;
+        min-width: 85px;
+    }
+
+    .cine-table-actions .btn {
+        width: 100%;
+        padding: 7px 8px;
+        font-size: 12px;
+    }
+
+    .cine-info-list dt {
+        padding-bottom: 4px;
+        border-bottom: none;
+    }
+
+    .cine-info-list dd {
+        padding-top: 4px;
+        padding-bottom: 14px;
+    }
+
+    .cine-delete-poster {
+        max-width: 200px;
+        margin: 0 auto;
+    }
+
+    .cine-current-poster {
+        width: 150px;
+    }
+}
+
+
+/* =========================================
+   CINEVERSE - FULL WIDTH VA DARK MODE
+   ========================================= */
+
+:root {
+    --cine-bg: #101014;
+    --cine-surface: #211a20;
+    --cine-surface-soft: #2c2028;
+    --cine-border: #49303b;
+    --cine-text: #f7f4f5;
+    --cine-text-muted: #c4b9c0;
+    --cine-highlight: #e16a83;
+}
+
+/* 1. Nen website va bo cuc toan man hinh */
+
+html {
+    background-color: var(--cine-bg);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(120deg,
+            #101014 0%,
+            #1c131a 65%,
+            #29121c 100%);
+    color: var(--cine-text);
+}
+
+.cinema-content {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    padding: clamp(16px, 2vw, 32px);
+}
+
+.cinema-content main {
+    min-width: 0;
+}
+
+/* 2. Thu gon banner */
+
+.cine-page-heading {
+    padding: clamp(20px, 2.5vw, 36px);
+    margin: 0 0 24px;
+    border: 1px solid var(--cine-border);
+    border-radius: 14px;
+}
+
+.cine-page-heading h1 {
+    font-size: clamp(28px, 2.5vw, 42px);
+    margin-bottom: 10px;
+}
+
+.cine-page-heading .cine-eyebrow {
+    margin-bottom: 10px;
+}
+
+.cine-hero {
+    min-height: 360px;
+    margin-top: 0;
+    padding: clamp(24px, 3vw, 48px);
+}
+
+/* 3. Danh sach phim tu co gian */
+
+.cine-catalog-heading {
+    margin: 24px 0 20px;
+}
+
+.cine-catalog-heading p {
+    color: var(--cine-text-muted);
+}
+
+.cine-movie-count {
+    background: #3d202d;
+    color: var(--cine-highlight);
+}
+
+.cine-movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,
+            minmax(min(100%, 240px), 1fr));
+    gap: clamp(16px, 1.5vw, 24px);
+    margin: 0 0 24px;
+}
+
+.cine-movie-item {
+    min-width: 0;
+}
+
+.cine-movie-card {
+    height: 100%;
+    background: var(--cine-surface);
+    border-color: var(--cine-border);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
+}
+
+.cine-movie-card:hover {
+    border-color: #801b35;
+    box-shadow: 0 8px 24px rgba(128, 27, 53, 0.25);
+}
+
+.cine-movie-title a {
+    color: var(--cine-text);
+}
+
+.cine-movie-title a:hover {
+    color: var(--cine-highlight);
+}
+
+.cine-movie-date,
+.cine-movie-summary {
+    color: var(--cine-text-muted);
+}
+
+.cine-genre-tag {
+    background: #432330;
+    color: #f0a0b3;
+}
+
+.cine-movie-price {
+    color: var(--cine-highlight);
+}
+
+.cine-btn-secondary {
+    background: transparent;
+    color: #f0a0b3;
+    border-color: #a83c59;
+}
+
+.cine-btn-secondary:hover,
+.cine-btn-secondary:focus {
+    background: #432330;
+    color: #ffffff;
+    border-color: #d34b66;
+}
+
+/* 4. Dong bo cac khung noi dung */
+
+.cine-feature-card,
+.cine-policy,
+.cine-detail-card,
+.cine-admin-card,
+.cine-empty-state {
+    background: var(--cine-surface);
+    color: var(--cine-text);
+    border-color: var(--cine-border);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+}
+
+.cine-bottom-banner,
+.cine-detail-purchase,
+.cine-policy-note {
+    background: var(--cine-surface-soft);
+    color: var(--cine-text);
+}
+
+.cine-intro p,
+.cine-feature-card p,
+.cine-bottom-banner p,
+.cine-detail-summary p,
+.cine-detail-meta span,
+.cine-detail-purchase>span,
+.cine-breadcrumb,
+.cine-form-hint,
+.cine-info-list dd {
+    color: var(--cine-text-muted);
+}
+
+.cine-detail-content h1,
+.cine-detail-meta strong,
+.cine-form-heading,
+.cine-admin-card .form-label,
+.cine-info-list dt {
+    color: var(--cine-text);
+}
+
+.cine-section-label,
+.cine-feature-number,
+.cine-policy h2,
+.cine-detail-price,
+.cine-breadcrumb a {
+    color: var(--cine-highlight);
+}
+
+.cine-detail-meta,
+.cine-form-actions,
+.cine-info-list dt,
+.cine-info-list dd {
+    border-color: var(--cine-border);
+}
+
+.cine-detail-poster {
+    max-width: 380px;
+    width: 100%;
+    margin-inline: auto;
+}
+
+/* 5. O nhap lieu */
+
+.cinema-content .form-control,
+.cinema-content .form-select {
+    background-color: #181419;
+    color: var(--cine-text);
+    border-color: #59414e;
+}
+
+.cinema-content .form-control:focus,
+.cinema-content .form-select:focus {
+    background-color: #201820;
+    color: var(--cine-text);
+    border-color: var(--cine-highlight);
+}
+
+.cinema-content .form-control::placeholder {
+    color: #a99ba4;
+}
+
+.cinema-content .form-control::file-selector-button {
+    background-color: #432330;
+    color: var(--cine-text);
+    border-color: #59414e;
+}
+
+.cinema-content .text-muted {
+    color: var(--cine-text-muted) !important;
+}
+
+.cinema-content .text-danger {
+    color: #ff8b9b !important;
+}
+
+.cine-admin-card .validation-summary-errors {
+    background: #381b24;
+    border-color: #803247;
+}
+
+/* 6. Bang du lieu */
+
+.cinema-content .table {
+    --bs-table-color: #f7f4f5;
+    --bs-table-bg: #211a20;
+    --bs-table-border-color: #49303b;
+    --bs-table-striped-color: #f7f4f5;
+    --bs-table-striped-bg: #2c2028;
+    --bs-table-hover-color: #ffffff;
+    --bs-table-hover-bg: #38232f;
+}
+
+.cine-admin-table thead th {
+    color: #f0a0b3;
+    background-color: #432330;
+    border-color: var(--cine-border);
+}
+
+.cine-admin-table tbody td {
+    color: var(--cine-text);
+    border-color: var(--cine-border);
+}
+
+.cine-admin-table tbody tr:nth-child(even) td {
+    background-color: #2c2028;
+}
+
+.cine-admin-table tbody tr:hover td {
+    background-color: #38232f;
+}
+
+/* 7. Footer ba cot */
+
+.cinema-footer {
+    width: 100%;
+    margin-top: auto;
+    padding: 12px clamp(16px, 2vw, 32px);
+    background: linear-gradient(110deg,
+            #101014 0%,
+            #29121c 65%,
+            #481426 100%);
+    border-top: 3px solid var(--cinema-wine);
+    line-height: 1.35;
+}
+
+.cinema-footer-grid {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr) minmax(20px, 0.25fr) auto minmax(20px, 0.25fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(12px, 2vw, 28px);
+    width: 100%;
+}
+
+.footer-left {
+    text-align: left;
+}
+
+.footer-right {
+    text-align: right;
+}
+
+.footer-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    text-align: center;
+}
+
+.footer-brand {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.footer-slogan {
+    font-size: 9px;
+    letter-spacing: 2px;
+    line-height: 1.3;
+    margin: 0;
+}
+
+.footer-description {
+    font-size: 12px;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.footer-student {
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.footer-academic {
+    font-size: 12px;
+    margin: 4px 0 0;
+}
+
+.footer-line {
+    width: 100%;
+    height: 1px;
+    background: var(--cinema-accent);
+}
+
+/* 8. Responsive - May tinh bang */
+
+@media (max-width: 991.98px) {
+
+    .cinema-footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+
+    .footer-center {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+
+    .footer-line {
+        display: none;
+    }
+
+    .footer-left {
+        text-align: center;
+    }
+
+    .footer-right {
+        text-align: center;
+    }
+}
+
+/* 9. Responsive - Dien thoai */
+
+@media (max-width: 575.98px) {
+
+    .cinema-content {
+        padding: 16px;
+    }
+
+    .cine-page-heading {
+        padding: 22px;
+        margin-bottom: 20px;
+    }
+
+    .cine-hero {
+        min-height: auto;
+    }
+
+    .cine-movie-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .cine-movie-card {
+        max-width: 380px;
+        margin-inline: auto;
+    }
+
+    .cinema-footer {
+        padding: 18px 12px;
+    }
+
+    .cinema-footer-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .footer-center {
+        grid-column: 1;
+    }
+
+    .footer-brand {
+        font-size: 22px;
+    }
+
+    .footer-student {
+        font-size: 12px;
+    }
+
+    .footer-academic {
+        font-size: 11px;
+    }
+}
+
+
+/* =========================================
+   CINEVERSE - COMPACT RESPONSIVE LAYOUT
+   ========================================= */
+
+/* 1. Bo cuc chung */
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+header {
+    flex-shrink: 0;
+}
+
+.cinema-content {
+    flex: 1 0 auto;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    padding: 12px clamp(12px, 1.5vw, 24px);
+}
+
+.cinema-content main {
+    padding-bottom: 0 !important;
+}
+
+.cinema-footer {
+    position: static;
+    flex-shrink: 0;
+    margin-top: auto;
+}
+
+/* 2. Thu gon header va logo */
+
+.cinema-navbar {
+    padding: 6px 0;
+}
+
+.cinema-navbar .cinema-brand {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 8px;
+    margin-right: 12px;
+}
+
+.cinema-navbar .brand-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
+}
+
+.cinema-navbar .brand-name {
+    font-size: 22px;
+    line-height: 1.1;
+    letter-spacing: 2px;
+}
+
+.cinema-navbar .brand-subtitle {
+    font-size: 7px;
+    line-height: 1.2;
+    letter-spacing: 1px;
+}
+
+.cinema-navbar .navbar-collapse {
+    gap: 8px;
+    min-width: 0;
+}
+
+.cinema-navbar .nav-link {
+    font-size: 15px;
+    font-weight: 600;
+    padding: 6px 8px !important;
+    white-space: nowrap;
+}
+
+.cinema-main-nav {
+    flex: 0 0 auto;
+    margin-right: 0 !important;
+}
+
+.cinema-account-nav {
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+.cinema-cart-summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    font-size: 12px;
+    margin-left: 0 !important;
+}
+
+.cinema-cart-info {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.cinema-cart-summary .btn {
+    font-size: 12px;
+    padding: 6px 10px;
+    white-space: nowrap;
+}
+
+/* 3. Header tren may tinh */
+
+@media (min-width: 1200px) {
+
+    .cinema-navbar .container-fluid {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    .cinema-navbar .navbar-collapse {
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .cinema-main-nav {
+        flex: 1 0 auto;
+    }
+
+    .cinema-account-nav {
+        margin-left: auto !important;
+    }
+
+    .cinema-cart-summary {
+        margin-left: 0 !important;
+        font-size: 13px;
+    }
+
+    .cinema-cart-summary .btn {
+        font-size: 14px;
+    }
+}
+
+/* 4. Banner nho gon */
+
+.cine-page-heading {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 24px;
+    row-gap: 3px;
+    padding: 10px 16px;
+    margin: 0 0 8px;
+    border-radius: 10px;
+}
+
+.cine-page-heading .cine-eyebrow {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 10px;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.cine-page-heading h1 {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 23px;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.cine-page-heading p {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
+    text-align: center;
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Tu dong xuong dong tren dien thoai */
+
+@media (max-width: 767.98px) {
+    .cine-page-heading {
+        grid-template-columns: 1fr;
+        row-gap: 4px;
+    }
+
+    .cine-page-heading p {
+        grid-column: 1;
+        grid-row: 3;
+        text-align: left;
+        font-size: 12px;
+    }
+}
+
+/* 5. Danh sach phim */
+
+.cine-catalog-heading {
+    margin: 10px 0 12px;
+}
+
+.cine-catalog-heading h2 {
+    font-size: 20px;
+    margin: 0 0 4px;
+}
+
+.cine-catalog-heading p {
+    font-size: 12px;
+    margin: 0;
+}
+
+.cine-movie-count {
+    font-size: 11px;
+    padding: 5px 12px;
+    white-space: nowrap;
+}
+
+.cine-movie-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill, minmax(min(100%, 175px), 1fr));
+    gap: 14px;
+    margin: 0 0 20px;
+}
+
+.cine-movie-item {
+    min-width: 0;
+}
+
+.cine-movie-card {
+    width: 100%;
+    max-width: 180px;
+    margin: 0;
+    border-radius: 10px;
+}
+
+/* 6. Poster va thong tin phim */
+
+.cine-poster-link {
+    display: block;
+    overflow: hidden;
+}
+
+.cine-movie-poster,
+.cine-poster-placeholder {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    background-color: #181419;
+}
+
+@media (min-width: 992px) {
+
+    .cine-movie-poster,
+    .cine-poster-placeholder {
+        height: clamp(160px, 28vh, 240px);
+        aspect-ratio: auto;
+    }
+}
+
+.cine-movie-body {
+    padding: 10px;
+    gap: 4px;
+}
+
+.cine-movie-title {
+    font-size: 14px;
+    line-height: 1.3;
+    margin: 4px 0;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.cine-genre-tag {
+    font-size: 10px;
+    padding: 3px 7px;
+}
+
+.cine-movie-date {
+    font-size: 11px;
+    margin: 2px 0;
+}
+
+/* Tom tat day du nam trong trang Chi tiet */
+
+.cine-movie-summary {
+    display: none;
+}
+
+.cine-movie-price {
+    font-size: 17px;
+    margin: 4px 0;
+}
+
+.cine-movie-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.cine-movie-actions .btn {
+    font-size: 11px;
+    padding: 7px 4px;
+    min-width: 0;
+}
+
+/* 7. Header khi thu gon */
+
+@media (max-width: 1199.98px) {
+
+    .cinema-navbar .navbar-collapse {
+        padding-top: 10px;
+    }
+
+    .cinema-main-nav,
+    .cinema-account-nav {
+        width: 100%;
+        margin-left: 0 !important;
+    }
+
+    .cinema-navbar .nav-link {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        padding: 9px 10px !important;
+    }
+
+    .cinema-account-nav {
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        padding-top: 8px;
+        margin-top: 6px;
+    }
+
+    .cinema-cart-summary {
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        padding-top: 10px;
+        margin-top: 6px;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        min-width: 0;
+    }
+
+    .cinema-cart-info {
+        flex-wrap: wrap;
+        white-space: normal;
+    }
+}
+
+/* 8. Dien thoai - Hai cot phim */
+
+@media (max-width: 575.98px) {
+
+    .cinema-content {
+        padding: 10px;
+    }
+
+    .cinema-navbar .brand-name {
+        font-size: 20px;
+    }
+
+    .cinema-navbar .brand-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .cine-page-heading {
+        padding: 10px 12px;
+        margin-bottom: 10px;
+    }
+
+    .cine-page-heading h1 {
+        font-size: 20px;
+    }
+
+    .cine-page-heading .cine-eyebrow {
+        font-size: 9px;
+    }
+
+    .cine-page-heading p {
+        font-size: 11px;
+    }
+
+    .cine-catalog-heading {
+        margin: 8px 0 10px;
+        gap: 6px;
+    }
+
+    .cine-catalog-heading h2 {
+        font-size: 17px;
+    }
+
+    .cine-catalog-heading p {
+        font-size: 10px;
+    }
+
+    .cine-movie-count {
+        font-size: 10px;
+    }
+
+    .cine-movie-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .cine-movie-card {
+        max-width: none;
+        width: 100%;
+    }
+
+    .cine-movie-body {
+        padding: 8px;
+        gap: 4px;
+    }
+
+    .cine-movie-title {
+        font-size: 12px;
+        line-height: 1.3;
+    }
+
+    .cine-movie-date {
+        display: none;
+    }
+
+    .cine-genre-tag {
+        font-size: 9px;
+    }
+
+    .cine-movie-price {
+        font-size: 15px;
+    }
+
+    .cine-rating {
+        font-size: 10px;
+        padding: 4px 7px;
+    }
+
+    .cine-movie-actions {
+        gap: 5px;
+    }
+
+    .cine-movie-actions .btn {
+        font-size: 11px;
+        padding: 6px 2px;
+        min-height: 36px;
+        border-radius: 6px;
+    }
+}
+
+/* =========================================
+   CINEVERSE - MOVIE RATING VA GENRE
+   ========================================= */
+
+.cine-rating,
+.cine-detail-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #ffffff;
+    font-weight: 600;
+    background-color: rgba(16, 16, 20, 0.85);
+}
+
+.cine-rating-star {
+    color: #f5c451;
+    font-size: 1em;
+    line-height: 1;
+}
+
+.cine-genre-tag {
+    color: #ffd0dc;
+}
+
+/* =========================================
+   CINEVERSE - THONG BAO DONG NHAT
+   ========================================= */
+
+.cinema-content .alert {
+    padding: 12px 16px;
+    font-size: 14px;
+    line-height: 1.5;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+.cinema-content .alert strong {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.cinema-content .alert p {
+    margin-top: 4px;
+    margin-bottom: 0;
+}
+
+/* =========================================
+   CINEVERSE - COMPACT DELETE CARD
+   ========================================= */
+
+.cine-delete-card {
+    max-width: 650px;
+    padding: 24px;
+    margin: 16px auto 24px;
+}
+
+.cine-delete-card .cine-form-heading {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.cine-delete-card .cine-info-list {
+    margin-bottom: 12px;
+}
+
+.cine-delete-card .cine-info-list dt,
+.cine-delete-card .cine-info-list dd {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.cine-delete-card .cine-form-hint {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 0;
+}
+
+.cine-delete-card .cine-form-actions {
+    margin-top: 16px;
+    padding-top: 16px;
+    gap: 10px;
+}
+
+.cine-delete-card .cine-form-actions .btn {
+    font-size: 14px;
+    padding: 9px 16px;
+}
+
+@media (max-width: 575.98px) {
+    .cine-delete-card {
+        padding: 16px;
+        margin: 12px auto 20px;
+    }
+
+    .cinema-content .alert {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    .cinema-content .alert strong {
+        font-size: 14px;
+    }
+}
+
+/* =========================================
+   CINEVERSE - COMPACT DELETE MOVIE
+   ========================================= */
+
+.cine-delete-movie-card {
+    max-width: 850px;
+    padding: 20px;
+}
+
+.cine-delete-movie-card .cine-delete-poster {
+    display: block;
+    width: 100%;
+    max-width: 180px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+    margin: 0 auto;
+}
+
+.cine-delete-movie-card .cine-form-heading {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.cine-delete-movie-card .cine-info-list dt,
+.cine-delete-movie-card .cine-info-list dd {
+    padding-top: 6px;
+    padding-bottom: 6px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.cine-delete-movie-card .cine-info-list dd {
+    overflow-wrap: anywhere;
+}
+
+.cine-delete-movie-card .cine-form-actions {
+    margin-top: 12px;
+    padding-top: 12px;
+}
+
+@media (max-width: 767.98px) {
+    .cine-delete-movie-card {
+        padding: 16px;
+    }
+
+    .cine-delete-movie-card .cine-delete-poster {
+        max-width: 160px;
+        margin: 0 auto 12px;
+    }
+}
+
+/* Noi dung phim trong trang xac nhan xoa */
+
+.cine-delete-movie-card .cine-delete-summary {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--cine-border);
+}
+
+.cine-delete-summary h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--cine-text);
+    margin: 0 0 8px;
+}
+
+.cine-delete-summary p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--cine-text-muted);
+    text-align: justify;
+    overflow-wrap: anywhere;
+    margin: 0;
+}
+
+/* =========================================
+   CINEVERSE - CART HEADER LINK
+   ========================================= */
+
+.cinema-navbar a.cinema-cart-link,
+.cinema-navbar a.cinema-cart-link:link,
+.cinema-navbar a.cinema-cart-link:visited {
+    color: #f7f4f5 !important;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.cinema-navbar .cinema-cart-link b {
+    color: inherit !important;
+    font-size: inherit;
+    font-weight: 600;
+}
+
+.cinema-navbar .cinema-cart-link span {
+    color: inherit !important;
+    font-size: inherit;
+    font-weight: 400;
+}
+
+.cinema-navbar a.cinema-cart-link:hover,
+.cinema-navbar a.cinema-cart-link:focus-visible {
+    color: #e16a83 !important;
+    text-decoration: none !important;
+}
+
+@media (min-width: 1200px) {
+    .cinema-navbar .navbar-collapse {
+        gap: 4px;
+    }
+
+    .cinema-navbar .nav-link {
+        padding-left: 5px !important;
+        padding-right: 5px !important;
+    }
+
+    .cinema-navbar .cinema-cart-summary {
+        gap: 6px;
+    }
+
+    .cinema-navbar .cinema-cart-info {
+        gap: 3px;
+    }
+}
+
+/* =========================================
+   CINEVERSE - UNIFIED HEADER HOVER
+   ========================================= */
+
+.cinema-navbar .nav-link {
+    transition: color 0.2s ease;
+}
+
+.cinema-navbar .nav-link:hover,
+.cinema-navbar .nav-link:focus-visible {
+    color: #e16a83 !important;
+    background-color: transparent !important;
+    text-decoration: none !important;
+    box-shadow: none !important;
+}
+
+/* Dong bo chu nut Thanh toan */
+.cinema-navbar .cinema-cart-summary .btn {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* =========================================
+   CINEVERSE - MOBILE MENU ALIGNMENT
+   ========================================= */
+
+@media (max-width: 1199.98px) {
+    .cinema-navbar .cinema-cart-summary {
+        width: 100%;
+        box-sizing: border-box;
+        padding-left: 10px;
+        padding-right: 10px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .cinema-navbar .cinema-cart-info {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .cinema-navbar .cinema-cart-summary .btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* =========================================
+   CINEVERSE - SHOPPING CART LAYOUT
+   ========================================= */
+
+.cine-cart-page {
+    width: 100%;
+    min-width: 0;
+}
+
+.cine-cart-title {
+    font-size: clamp(22px, 2vw, 30px);
+    font-weight: 700;
+    margin: 0 0 18px;
+}
+
+/* Khung bang gio hang */
+
+.cine-cart-table-wrapper {
+    width: 100%;
+    background: var(--cine-surface);
+    border: 1px solid var(--cine-border);
+    border-radius: 12px;
+    overflow-x: auto;
+}
+
+.cine-cart-page #cartTable {
+    width: 100%;
+    margin: 0;
+    font-size: 15px;
+}
+
+.cine-cart-page #cartTable th,
+.cine-cart-page #cartTable td {
+    padding: 14px 12px;
+    vertical-align: middle;
+    border-color: var(--cine-border);
+}
+
+.cine-cart-page #cartTable th {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.cine-cart-page #cartTable .cine-cart-product {
+    width: 50%;
+    overflow-wrap: anywhere;
+}
+
+/* Giu tien va ky hieu tien te cung dong */
+
+.cine-cart-money {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Tieu de cot so luong */
+
+.cine-quantity-full {
+    display: inline;
+}
+
+.cine-quantity-short {
+    display: none;
+}
+
+/* Nut xoa san pham */
+
+.cine-cart-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #a54a65;
+    border-radius: 7px;
+    color: #e16a83 !important;
+    background: transparent;
+    text-decoration: none !important;
+    transition: background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.cine-cart-remove:hover,
+.cine-cart-remove:focus-visible {
+    background-color: #861d3b;
+    color: #ffffff !important;
+}
+
+/* Tong tien */
+
+.cine-cart-page #cartTable tfoot td {
+    background-color: var(--cine-surface-soft);
+    font-weight: 600;
+}
+
+.cine-cart-page #cartTable .cine-cart-total-value {
+    color: var(--cine-highlight);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* Trang thai gio hang trong */
+
+.cine-cart-empty {
+    margin: 0;
+    padding: 36px 20px;
+}
+
+.cine-cart-empty h3 {
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.cine-cart-empty p {
+    margin-bottom: 0;
+}
+
+/* Nhom nut thao tac */
+
+.cine-cart-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.cine-cart-actions .btn {
+    padding: 10px 18px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 8px;
+}
+
+/* Thanh toan khi gio hang trong */
+
+.cine-cart-actions .btn:disabled {
+    color: #b09da6 !important;
+    background-color: #443039 !important;
+    border-color: #59414e !important;
+    opacity: 1;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   SHOPPING CART - MOBILE
+   ========================================= */
+
+@media (max-width: 575.98px) {
+
+    .cine-cart-title {
+        font-size: 22px;
+        margin-bottom: 12px;
+    }
+
+    .cine-cart-table-wrapper {
+        border-radius: 8px;
+    }
+
+    .cine-cart-page #cartTable {
+        font-size: 12px;
+        min-width: 340px;
+    }
+
+    .cine-cart-page #cartTable th,
+    .cine-cart-page #cartTable td {
+        padding: 10px 5px;
+    }
+
+    .cine-cart-page #cartTable .cine-cart-product {
+        width: 35%;
+        min-width: 95px;
+        line-height: 1.5;
+    }
+
+    .cine-quantity-full {
+        display: none;
+    }
+
+    .cine-quantity-short {
+        display: inline;
+    }
+
+    .cine-cart-remove {
+        width: 30px;
+        height: 32px;
+        border-radius: 5px;
+    }
+
+    .cine-cart-remove svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    .cine-cart-page #cartTable .cine-cart-total-value {
+        font-size: 13px;
+    }
+
+    .cine-cart-actions {
+        gap: 8px;
+        margin-top: 18px;
+    }
+
+    .cine-cart-actions .btn {
+        padding: 9px 12px;
+        font-size: 13px;
+    }
+
+    .cine-cart-empty {
+        padding: 28px 16px;
+    }
+
+    .cine-cart-empty h3 {
+        font-size: 20px;
+    }
+
+    .cine-cart-empty p {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+}
+
+/* CINEVERSE - Thanh toan tren header khi gio hang trong */
+
+.cinema-cart-summary .btn:disabled,
+.cinema-cart-summary .btn.disabled {
+    color: #b09da6 !important;
+    background-color: transparent !important;
+    border-color: #59414e !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+}
+
+
+/* =========================================
+   CINEVERSE - MOVIE DETAILS RESPONSIVE
+   ========================================= */
+
+.cine-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 8px 0 12px;
+    padding: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.cine-breadcrumb>* {
+    min-width: 0;
+}
+
+/* Bo cuc chi tiet phim */
+
+.cine-detail-card {
+    display: grid;
+    grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+    width: 100%;
+    min-width: 0;
+    padding: 20px;
+    margin: 0 0 24px;
+    box-sizing: border-box;
+}
+
+.cine-detail-poster {
+    width: 100%;
+    max-width: 280px;
+    min-width: 0;
+    margin: 0 auto;
+}
+
+.cine-detail-poster img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+}
+
+.cine-detail-content {
+    width: 100%;
+    min-width: 0;
+}
+
+.cine-detail-content h1 {
+    font-size: clamp(22px, 2vw, 28px);
+    line-height: 1.3;
+    margin: 8px 0 12px;
+    overflow-wrap: anywhere;
+}
+
+.cine-detail-tags {
+    margin-bottom: 14px;
+}
+
+/* Thong tin phim va khung mua phim */
+
+.cine-detail-overview {
+    display: grid;
+    grid-template-columns: minmax(140px, 1fr) minmax(0, 1.8fr);
+    align-items: center;
+    gap: 20px;
+    padding: 14px 0;
+    border-top: 1px solid var(--cine-border);
+    border-bottom: 1px solid var(--cine-border);
+}
+
+.cine-detail-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    min-width: 0;
+}
+
+.cine-detail-meta>div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+
+.cine-detail-meta span {
+    font-size: 12px;
+    margin: 0;
+    color: var(--cine-text-muted);
+}
+
+.cine-detail-meta strong {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--cine-text);
+    overflow-wrap: anywhere;
+}
+
+.cine-detail-meta .cine-rating-star {
+    color: #f5c451;
+    font-size: 15px;
+}
+
+/* Khung mua phim */
+
+.cine-detail-purchase.cine-purchase-box {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 14px;
+    margin: 0;
+    border: 1px solid var(--cine-border);
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+.cine-purchase-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.cine-unit-price>span,
+.cine-quantity-row label {
+    color: var(--cine-text-muted);
+    font-size: 12px;
+}
+
+.cine-purchase-box .cine-detail-price {
+    font-size: 22px;
+    line-height: 1.3;
+    margin: 4px 0 0;
+}
+
+.cine-quantity-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Bo chon so luong */
+
+.cine-quantity-control {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--cine-border);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.cine-quantity-control button {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--cine-text);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.cine-quantity-control button:hover:not(:disabled) {
+    background: #861d3b;
+}
+
+.cine-quantity-control button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.cine-quantity-control input {
+    width: 40px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    border-left: 1px solid var(--cine-border);
+    border-right: 1px solid var(--cine-border);
+    background: #181419;
+    color: var(--cine-text);
+    text-align: center;
+    font-weight: 600;
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.cine-quantity-control input::-webkit-inner-spin-button,
+.cine-quantity-control input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Tam tinh */
+
+.cine-subtotal-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--cine-border);
+}
+
+.cine-subtotal-row span {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.cine-subtotal-row strong {
+    color: var(--cine-highlight);
+    font-size: 20px;
+}
+
+/* Nut mua hang */
+
+.cine-purchase-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.cine-detail-purchase .cine-purchase-actions .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 8px 6px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: normal;
+    border-radius: 7px;
+}
+
+.cine-purchase-actions svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+.cine-purchase-actions .btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.cine-purchase-actions .cine-btn-secondary:disabled {
+    color: #e16a83;
+    border-color: #a54a65;
+    background: transparent;
+}
+
+.cine-purchase-actions .cine-btn-primary:disabled {
+    color: #ffffff;
+    background: #861d3b;
+    border-color: #861d3b;
+}
+
+/* Noi dung phim */
+
+.cine-detail-summary {
+    margin: 16px 0;
+}
+
+.cine-detail-summary h2 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.cine-detail-summary p {
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Nut dieu huong */
+
+.cine-detail-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.cine-detail-navigation .btn {
+    min-width: 0;
+    font-size: 13px;
+    padding: 9px 12px;
+}
+
+/* Man hinh trung binh */
+
+@media (max-width: 1199.98px) {
+
+    .cine-detail-card {
+        grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .cine-detail-overview {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .cine-detail-meta {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+    }
+}
+
+/* Dien thoai */
+
+@media (max-width: 767.98px) {
+
+    .cine-detail-card {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        padding: 12px;
+    }
+
+    .cine-detail-poster {
+        max-width: 200px;
+    }
+
+    .cine-detail-content h1 {
+        font-size: 21px;
+    }
+
+    .cine-detail-overview {
+        padding: 12px 0;
+    }
+
+    .cine-detail-meta {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .cine-detail-meta span {
+        font-size: 11px;
+    }
+
+    .cine-detail-meta strong {
+        font-size: 13px;
+    }
+
+    .cine-detail-purchase.cine-purchase-box {
+        padding: 12px;
+    }
+
+    .cine-purchase-box .cine-detail-price {
+        font-size: 20px;
+    }
+
+    .cine-subtotal-row strong {
+        font-size: 18px;
+    }
+
+    .cine-detail-purchase .cine-purchase-actions .btn {
+        font-size: 12px;
+        padding: 9px 5px;
+    }
+
+    .cine-detail-summary p {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .cine-detail-navigation {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cine-detail-navigation .btn {
+        width: 100%;
+        font-size: 12px;
+        padding: 9px 5px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .cine-detail-meta {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cine-purchase-actions,
+    .cine-detail-navigation {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* =========================================
+   CINEVERSE - CHECKOUT TABLE
+   ========================================= */
+
+.cine-checkout-table th,
+.cine-checkout-table td {
+    vertical-align: middle;
+    padding: 12px 8px;
+}
+
+.cine-checkout-table th:first-child,
+.cine-checkout-table td:first-child {
+    text-align: left;
+}
+
+.cine-checkout-table th:nth-child(2),
+.cine-checkout-table td:nth-child(2) {
+    text-align: center;
+}
+
+.cine-checkout-table th:nth-child(3),
+.cine-checkout-table td:nth-child(3),
+.cine-checkout-table th:nth-child(4),
+.cine-checkout-table td:nth-child(4) {
+    text-align: right;
+}
+
+@media (max-width: 767.98px) {
+
+    .cine-checkout-table th,
+    .cine-checkout-table td {
+        font-size: 12px;
+        padding: 8px 4px;
+    }
+
+    .cine-checkout-table th {
+        line-height: 1.4;
+    }
+}
+
+/* =========================================
+   CINEVERSE - MOVIE FORM DATE INPUT
+   ========================================= */
+
+.cine-date-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.cine-date-wrapper .form-control {
+    padding-right: 48px;
+}
+
+.cine-date-picker {
+    position: absolute;
+    top: 0;
+    right: 8px;
+    width: 34px;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: transparent;
+    color-scheme: dark;
+    cursor: pointer;
+}
+
+.cine-date-picker::-webkit-datetime-edit {
+    display: none;
+}
+
+.cine-date-picker::-webkit-calendar-picker-indicator {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    cursor: pointer;
+}
+
+/* =========================================
+   CINEVERSE - HOAN THIEN BIEU MAU PHIM
+   ========================================= */
+
+.cine-rating-picker {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    min-height: 46px;
+}
+
+.cine-rating-stars {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.cine-star-button {
+    --star-fill: 0%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.cine-star-symbol {
+    position: relative;
+    display: block;
+    width: 1em;
+    font-size: 32px;
+    line-height: 1;
+    color: #756570;
+}
+
+.cine-star-symbol::before {
+    content: "★";
+}
+
+.cine-star-symbol::after {
+    content: "★";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--star-fill);
+    overflow: hidden;
+    color: #ffc107;
+}
+
+.cine-star-button:hover {
+    transform: translateY(-2px);
+}
+
+.cine-star-button:focus-visible {
+    outline: 2px solid #ffc107;
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.cine-rating-number {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--cine-text-muted);
+    white-space: nowrap;
+}
+
+.cine-rating-number .form-control {
+    width: 76px;
+    text-align: center;
+    padding: 8px;
+    font-weight: 600;
+}
+
+/* Nut chon poster */
+
+.cine-poster-picker {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    background: #181419;
+    border: 1px solid #59414e;
+    border-radius: 8px;
+}
+
+.cine-poster-picker .cine-poster-button {
+    margin: 0;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.cine-poster-picker:focus-within {
+    border-color: var(--cine-highlight);
+}
+
+.cine-poster-picker:focus-within .cine-poster-button {
+    outline: 2px solid var(--cine-highlight);
+    outline-offset: 2px;
+}
+
+.cine-poster-filename {
+    min-width: 0;
+    color: var(--cine-text-muted);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+#movieFileError:not(:empty) {
+    display: block;
+    margin-top: 6px;
+}
+
+/* Responsive */
+
+@media (max-width: 575.98px) {
+
+    .cine-rating-picker {
+        gap: 8px 12px;
+    }
+
+    .cine-star-symbol {
+        font-size: 28px;
+    }
+
+    .cine-rating-stars {
+        gap: 2px;
+    }
+
+    .cine-rating-number .form-control {
+        width: 62px;
+    }
+
+    .cine-poster-picker {
+        gap: 8px;
+    }
+
+    .cine-poster-filename {
+        font-size: 13px;
+    }
+}
+
+/* =========================================
+   CINEVERSE - THEM NHANH THE LOAI
+   ========================================= */
+
+.cine-genre-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin-bottom: 8px;
+}
+
+.cine-admin-card .cine-genre-label-row .form-label {
+    margin-bottom: 0;
+}
+
+.cine-add-genre-link {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--cine-highlight);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.cine-add-genre-link:hover {
+    color: #ffffff;
+}
+
+.cine-add-genre-link:focus-visible {
+    outline: 2px solid var(--cine-highlight);
+    outline-offset: 4px;
+    border-radius: 3px;
+}
+
+/* Hop thoai them the loai */
+
+.cine-genre-modal .modal-content {
+    background: var(--cine-surface);
+    color: var(--cine-text);
+    border: 1px solid var(--cine-border);
+    border-radius: 14px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.cine-genre-modal .modal-header,
+.cine-genre-modal .modal-footer {
+    border-color: var(--cine-border);
+    padding: 16px 20px;
+}
+
+.cine-genre-modal .modal-title {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.cine-genre-modal .modal-body {
+    padding: 20px;
+}
+
+.cine-genre-message:not(:empty) {
+    display: block;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.cine-genre-modal .modal-footer .btn {
+    padding: 9px 16px;
+}
+
+@media (max-width: 575.98px) {
+
+    .cine-add-genre-link {
+        font-size: 13px;
+    }
+
+    .cine-genre-modal .modal-body {
+        padding: 16px;
+    }
+
+    .cine-genre-modal .modal-header,
+    .cine-genre-modal .modal-footer {
+        padding: 14px 16px;
+    }
+}
+
+/* Dong deu the phim khi tieu de dai */
+
+.cine-movie-card .cine-movie-title {
+    line-height: 1.35;
+    height: 2.7em;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+.cine-movie-card .cine-movie-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.cine-movie-card .cine-movie-actions {
+    margin-top: auto;
+}
+
+/* Nut xoa phim tai trang chinh sua */
+
+.cine-form-actions .cine-btn-delete {
+    margin-left: auto;
+    background: transparent;
+    border: 1px solid #dc3545;
+    color: #ff6878;
+    font-weight: 600;
+}
+
+.cine-form-actions .cine-btn-delete:hover,
+.cine-form-actions .cine-btn-delete:focus-visible {
+    background: #b91c1c;
+    border-color: #b91c1c;
+    color: #ffffff;
+}
+
+@media (max-width: 767.98px) {
+    .cine-form-actions .cine-btn-delete {
+        margin-left: 0;
+        width: 100%;
+    }
+}
+
+/* =========================================
+   CINEVERSE - GIAO DIEN TAI KHOAN
+   ========================================= */
+
+/* 1. Tieu de */
+
+.cine-identity main>h1 {
+    font-size: clamp(1.8rem, 3vw, 2.2rem);
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.cine-identity main h2,
+.cine-identity main h3 {
+    font-size: 1.3rem !important;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* 2. Bo cuc dang nhap va dang ky */
+
+.cine-auth-pair main>h1 {
+    max-width: 1080px;
+    margin-inline: auto;
+}
+
+.cine-auth-pair main>.row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px;
+    max-width: 1080px;
+    margin-inline: auto;
+}
+
+.cine-auth-pair main>.row>div {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+}
+
+/* 3. Can deu tieu de va duong ke ngang */
+
+.cine-auth-pair main>.row h2,
+.cine-auth-pair main>.row h3 {
+    min-height: 1.4em;
+    margin: 0;
+}
+
+.cine-auth-pair main>.row hr {
+    margin-top: 16px;
+    margin-bottom: 20px;
+    border-color: var(--cine-border, #59414e);
+    opacity: 1;
+}
+
+/* 4. Thong bao dich vu ben ngoai */
+
+.cine-auth-pair main>.row>div:nth-child(2) section>div:not(:has(form)) {
+    padding: 16px 18px;
+    border: 1px solid var(--cine-border, #59414e);
+    border-radius: 8px;
+    background: rgba(128, 27, 53, 0.08);
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.cine-auth-pair main>.row>div:nth-child(2) section>div>p:last-child {
+    margin-bottom: 0;
+}
+
+/* 5. Quen mat khau, dat lai va gui lai email */
+
+.cine-auth-single main>h1,
+.cine-auth-single main>h2 {
+    max-width: 540px;
+    margin-inline: auto;
+    text-align: center;
+}
+
+.cine-auth-single main>hr {
+    max-width: 540px;
+    margin-inline: auto;
+    margin-bottom: 24px;
+}
+
+.cine-auth-single main>.row {
+    max-width: 540px;
+    margin-inline: auto;
+}
+
+.cine-auth-single main>.row>div {
+    width: 100%;
+    max-width: 100%;
+    padding-inline: 0;
+}
+
+/* 6. O nhap du lieu */
+
+.cine-identity main .form-control {
+    background-color: #181419;
+    border: 1px solid #59414e;
+    color: var(--cine-text, #f7f4f5);
+    border-radius: 8px;
+}
+
+.cine-identity main .form-control:focus {
+    background-color: #181419;
+    border-color: #d34b66;
+    color: var(--cine-text, #f7f4f5);
+    box-shadow: none;
+    outline: 1px solid #d34b66;
+}
+
+/* 7. Nhan noi cua Bootstrap */
+
+.cine-identity main .form-floating>label {
+    color: var(--cine-text, #f7f4f5);
+}
+
+.cine-identity main .form-floating>label::after {
+    background-color: transparent !important;
+}
+
+.cine-identity main .form-floating>.form-control:focus~label,
+
+.cine-identity main .form-floating>.form-control:not(:placeholder-shown)~label {
+    color: #d8a0ae;
+}
+
+/* 8. Giu placeholder o goc phai */
+
+.cine-identity main .form-floating>.form-control::placeholder {
+    color: #a99ba4;
+    text-align: end;
+}
+
+.cine-identity main .form-floating>.form-control:focus::placeholder {
+    text-align: start;
+}
+
+/* 9. Mau tu dong dien cua trinh duyet */
+
+.cine-identity main input:-webkit-autofill,
+.cine-identity main input:-webkit-autofill:hover,
+.cine-identity main input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #f7f4f5;
+    -webkit-box-shadow: 0 0 0 1000px #181419 inset;
+    caret-color: #f7f4f5;
+}
+
+/* 10. Lien ket tai khoan */
+
+.cine-identity main a:not(.btn):not(.nav-link) {
+    color: #eb8ba3;
+    text-decoration: none;
+}
+
+.cine-identity main a:not(.btn):not(.nav-link):hover {
+    color: #ffc2d0;
+}
+
+.cine-identity main form p {
+    margin-bottom: 12px;
+}
+
+/* 11. Thong bao loi */
+
+.cine-identity main .text-danger {
+    color: #ff8b9b !important;
+    font-size: 13px;
+}
+
+.cine-identity main .validation-summary-errors ul {
+    margin-bottom: 12px;
+}
+
+/* 12. Menu quan ly tai khoan */
+
+.cine-auth-manage main .nav-pills .nav-link {
+    color: #e4c7d1;
+    background-color: transparent;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 4px;
+}
+
+.cine-auth-manage main .nav-pills .nav-link:hover {
+    background-color: rgba(128, 27, 53, 0.18);
+    color: #ffffff;
+}
+
+.cine-auth-manage main .nav-pills .nav-link.active {
+    background-color: #801b35;
+    color: #ffffff;
+}
+
+/* 13. Mat hien/an mat khau */
+
+.cine-password-field {
+    position: relative;
+}
+
+.cine-identity main .cine-password-input {
+    padding-right: 48px !important;
+}
+
+.cine-password-toggle {
+    position: absolute;
+    top: 0;
+    right: 7px;
+    width: 38px;
+    height: calc(3.5rem + 2px);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: #b4abb1;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.cine-password-toggle:hover {
+    color: #eb8ba3;
+}
+
+.cine-password-toggle:focus-visible {
+    outline: 2px solid #d34b66;
+}
+
+.cine-password-toggle svg {
+    width: 19px;
+    height: 19px;
+}
+
+/* 14. Yeu cau mat khau */
+
+.cine-password-rules {
+    margin: 10px 0 16px;
+    padding: 12px 14px;
+    background-color: rgba(128, 27, 53, 0.06);
+    border: 1px solid var(--cine-border, #59414e);
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.cine-password-rules-title {
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.cine-password-rule {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: #b4abb1;
+}
+
+.cine-password-rule.passed {
+    color: #75c995;
+}
+
+.cine-password-rule-icon {
+    flex-shrink: 0;
+    width: 14px;
+    font-weight: 700;
+}
+
+/* 15. Xac nhan mat khau */
+
+.cine-password-match {
+    display: block;
+    font-size: 13px;
+    margin: 6px 0 12px;
+}
+
+.cine-password-match:empty {
+    display: none;
+}
+
+.cine-password-match.passed {
+    color: #75c995;
+}
+
+/* 16. Responsive */
+
+@media (min-width: 768px) and (max-width: 1100px) {
+
+    .cine-auth-pair main>.row h2,
+    .cine-auth-pair main>.row h3 {
+        min-height: 2.8em;
+    }
+}
+
+@media (max-width: 767.98px) {
+
+    .cine-auth-pair main>.row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        max-width: 540px;
+    }
+
+    .cine-auth-pair main>h1 {
+        max-width: 540px;
+    }
+
+    .cine-identity main>h1 {
+        font-size: 1.8rem;
+    }
+
+    .cine-identity main h2,
+    .cine-identity main h3 {
+        font-size: 1.15rem !important;
+    }
+
+    .cine-auth-manage main .nav-pills {
+        margin-bottom: 20px;
+    }
+
+    .cine-password-rules {
+        font-size: 12px;
+    }
+}
+
+/* Can doi lien ket trang dang nhap */
+
+.cine-auth-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 12px;
+    margin-top: 16px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.cine-auth-links a:first-child,
+.cine-auth-links a:last-child {
+    justify-self: start;
+    text-align: left;
+}
+
+.cine-auth-links a:nth-child(2) {
+    justify-self: end;
+    text-align: right;
+}
+
+.cine-auth-links a:last-child {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 360px) {
+    .cine-auth-links {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Thu gon khoang cach tieu de tai khoan */
+
+.cine-identity-pair main>h1 {
+    margin-bottom: 12px;
+}
+
+.cine-identity-pair main>.row {
+    margin-top: 0;
+}
+
+/* =========================================
+   CINEVERSE - XOA TAI KHOAN
+   ========================================= */
+
+.cine-delete-account {
+    width: 100%;
+    max-width: 600px;
+}
+
+.cine-delete-account h3 {
+    margin-bottom: 16px;
+}
+
+.cine-delete-account .alert-warning {
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    line-height: 1.6;
+}
+
+.cine-delete-account .alert-warning strong {
+    font-size: 16px;
+}
+
+.cine-delete-account-actions {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.cine-delete-account-actions .btn {
+    padding: 12px 20px;
+    font-weight: 600;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.cine-delete-account-actions .btn-danger {
+    flex: 0 1 auto;
+}
+
+@media (max-width: 575.98px) {
+
+    .cine-delete-account {
+        width: 100%;
+        max-width: 600px;
+        margin-bottom: 24px;
+    }
+
+    .cine-delete-account-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .cine-delete-account-actions .btn {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   CINEVERSE - XAC THUC HAI YEU TO
+   ========================================= */
+
+.cine-authenticator {
+    width: 100%;
+    max-width: 800px;
+    margin-bottom: 24px;
+}
+
+.cine-authenticator h3 {
+    margin-bottom: 14px;
+}
+
+.cine-authenticator p {
+    line-height: 1.6;
+}
+
+.cine-authenticator-steps {
+    padding-left: 22px;
+    margin-bottom: 0;
+}
+
+.cine-authenticator-steps>li {
+    padding-left: 6px;
+    margin-bottom: 20px;
+}
+
+.cine-authenticator-steps>li:last-child {
+    margin-bottom: 0;
+}
+
+.cine-authenticator-steps>li>strong {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.cine-authenticator-steps ul {
+    padding-left: 20px;
+}
+
+.cine-authenticator-key {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 16px;
+    margin: 12px 0;
+    background: #18151a;
+    border: 1px solid #59404b;
+    border-radius: 8px;
+}
+
+.cine-authenticator-key span {
+    color: #c9b5be;
+    font-size: 14px;
+}
+
+.cine-authenticator-key code {
+    color: #f1b2c3;
+    font-size: 16px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.cine-authenticator .alert {
+    padding: 14px 16px;
+    border-radius: 8px;
+    line-height: 1.6;
+}
+
+.cine-authenticator .alert-info {
+    background: #263b49;
+    border-color: #405c70;
+    color: #d0e6f3;
+}
+
+.cine-authenticator-form {
+    max-width: 440px;
+}
+
+.cine-authenticator-actions {
+    display: flex;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.cine-authenticator-actions .btn {
+    padding: 12px 20px;
+    font-weight: 600;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.cine-authenticator-reset {
+    max-width: 600px;
+}
+
+@media (max-width: 575.98px) {
+
+    .cine-authenticator {
+        max-width: 100%;
+    }
+
+    .cine-authenticator-steps {
+        padding-left: 16px;
+    }
+
+    .cine-authenticator-steps>li {
+        padding-left: 2px;
+    }
+
+    .cine-authenticator-key code {
+        font-size: 14px;
+    }
+
+    .cine-authenticator-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .cine-authenticator-actions .btn {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   CINEVERSE - CAP NHAT SO LUONG GIO HANG
+   ========================================= */
+
+.cine-cart-qty {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+}
+
+.cine-cart-qty button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid #824359;
+    border-radius: 6px;
+    background: transparent;
+    color: #f0a0b6;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.cine-cart-qty button:hover:not(:disabled) {
+    background: #801b35;
+    color: #fff;
+}
+
+.cine-cart-qty button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.cine-cart-qty-value {
+    min-width: 24px;
+    text-align: center;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   CINEVERSE - THANH TOAN DON HANG
+   ========================================= */
+
+.cine-checkout-page {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    margin-bottom: 28px;
+}
+
+.cine-checkout-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: start;
+    gap: 24px;
+}
+
+.cine-checkout-card {
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+    padding: 22px;
+}
+
+.cine-checkout-card .cine-form-heading {
+    margin-bottom: 20px;
+}
+
+.cine-checkout-table {
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+.cine-checkout-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 12px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.cine-checkout-total strong {
+    color: var(--cine-highlight, #e67791);
+    font-size: 22px;
+    white-space: nowrap;
+}
+
+.cine-checkout-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.cine-checkout-actions .btn {
+    padding: 11px 16px;
+}
+
+
+/* =========================================
+   CINEVERSE - DAT HANG THANH CONG
+   ========================================= */
+
+.cine-order-completed {
+    width: 100%;
+    max-width: 650px;
+    margin: 28px auto;
+}
+
+.cine-order-success-card {
+    padding: 32px 26px;
+    background: #221b20;
+    border: 1px solid #49343c;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.cine-order-success-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: #193d2c;
+    color: #6cd69a;
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.cine-order-success-card h1 {
+    font-size: 28px;
+    margin-bottom: 14px;
+}
+
+.cine-order-success-card p {
+    line-height: 1.6;
+}
+
+.cine-order-date {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 14px;
+    margin: 20px 0;
+    background: #181419;
+    border-radius: 8px;
+}
+
+.cine-order-date span {
+    color: #c9b5be;
+    font-size: 14px;
+}
+
+.cine-order-date strong {
+    font-size: 18px;
+}
+
+.cine-order-success-card .btn {
+    margin-top: 8px;
+    padding: 12px 22px;
+}
+
+
+/* =========================================
+   RESPONSIVE GIO HANG VA THANH TOAN
+   ========================================= */
+
+@media (max-width: 991.98px) {
+
+    .cine-checkout-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .cine-checkout-grid .cine-checkout-card:last-child {
+        grid-row: 1;
+    }
+}
+
+@media (max-width: 575.98px) {
+
+    .cine-cart-qty {
+        gap: 3px;
+    }
+
+    .cine-cart-qty button {
+        width: 26px;
+        height: 28px;
+        font-size: 16px;
+    }
+
+    .cine-cart-qty-value {
+        min-width: 18px;
+        font-size: 13px;
+    }
+
+    .cine-checkout-card {
+        padding: 16px;
+    }
+
+    .cine-checkout-actions {
+        flex-direction: column;
+    }
+
+    .cine-checkout-actions .btn {
+        width: 100%;
+    }
+
+    .cine-order-success-card {
+        padding: 24px 16px;
+    }
+
+    .cine-order-success-card h1 {
+        font-size: 23px;
+    }
+
+    .cine-order-success-card .btn {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   CINEVERSE - HOAN THIEN GIO HANG VA THANH TOAN
+   ========================================= */
+
+/* Ô nhập số lượng giỏ hàng */
+
+.cine-cart-qty-input {
+    width: 42px;
+    height: 32px;
+    padding: 0 2px;
+    text-align: center;
+    border: 1px solid #59404b;
+    border-radius: 6px;
+    background: #18151a;
+    color: #f5edf1;
+    font-weight: 600;
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.cine-cart-qty-input::-webkit-inner-spin-button,
+.cine-cart-qty-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.cine-cart-qty-input:focus {
+    outline: none;
+    border-color: #cf6487;
+}
+
+.cine-cart-update-status {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 1050;
+    max-width: min(360px, calc(100vw - 48px));
+    padding: 12px 18px;
+    margin: 0;
+    border: 1px solid #943c54;
+    border-radius: 10px;
+    background: #291a22;
+    color: #f5a5b7;
+    font-size: 14px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.cine-cart-update-status:empty {
+    display: none;
+}
+
+/* Thu gọn trang thanh toán */
+
+.cine-checkout-page {
+    max-width: 1100px;
+    margin-bottom: 20px;
+}
+
+.cine-checkout-grid {
+    gap: 20px;
+}
+
+.cine-checkout-card {
+    padding: 18px;
+}
+
+.cine-checkout-card .cine-form-heading {
+    font-size: 22px;
+    margin-bottom: 14px;
+}
+
+.cine-checkout-card .form-label {
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.cine-checkout-card .form-control {
+    min-height: 40px;
+    padding: 9px 12px;
+    font-size: 14px;
+}
+
+.cine-checkout-card form .mb-3 {
+    margin-bottom: 12px !important;
+}
+
+.cine-checkout-actions {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.cine-checkout-actions .btn {
+    padding: 10px 14px;
+    font-size: 14px;
+}
+
+.cine-checkout-table {
+    margin-bottom: 12px;
+}
+
+.cine-checkout-total {
+    padding-top: 10px;
+}
+
+
+/* Thu gọn trang đặt hàng thành công */
+
+.cine-order-completed {
+    max-width: 560px;
+    margin: 20px auto;
+}
+
+.cine-order-success-card {
+    padding: 22px 24px;
+}
+
+.cine-order-success-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.cine-order-success-card h1 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.cine-order-success-card p {
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.cine-order-date {
+    margin: 14px 0;
+    padding: 10px 12px;
+    gap: 4px;
+}
+
+.cine-order-date strong {
+    font-size: 16px;
+}
+
+.cine-order-success-card .btn {
+    margin-top: 4px;
+    padding: 10px 18px;
+}
+
+
+/* Responsive */
+
+@media (max-width: 575.98px) {
+
+    .cine-cart-qty-input {
+        width: 32px;
+        height: 28px;
+        font-size: 13px;
+    }
+
+    .cine-checkout-card {
+        padding: 14px;
+    }
+
+    .cine-checkout-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .cine-checkout-actions .btn {
+        width: auto;
+        flex: 1 1 auto;
+        font-size: 13px;
+    }
+
+    .cine-order-success-card {
+        padding: 20px 14px;
+    }
+
+    .cine-order-success-card h1 {
+        font-size: 21px;
+    }
+}
+/* =========================================
+   CINEVERSE - 12.2.5
+   SEARCH, FILTERS AND MOVIE MANAGEMENT
+   ========================================= */
+
+/* 1. Khung tim kiem va bo loc */
+
+.cine-filter-panel {
+    background: #21191e;
+    border: 1px solid #40343b;
+    border-radius: 14px;
+    padding: 16px;
+    margin: 0 0 20px;
+}
+
+/* 2. Bo cuc cac tieu chi loc phim */
+
+.cine-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: end;
+    gap: 12px;
+}
+
+.cine-filter-grid > div {
+    min-width: 0;
+}
+
+/* 3. Bo cuc bo loc the loai */
+
+.cine-genre-filter-grid {
+    grid-template-columns: 2fr 1fr 1fr;
+}
+
+/* 4. Nhan cua cac o tim kiem va bo loc */
+
+.cine-filter-panel label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #f5edf1;
+}
+
+/* 5. O nhap lieu va danh sach lua chon */
+
+.cine-filter-panel .form-control,
+.cine-filter-panel .form-select {
+    min-height: 40px;
+    width: 100%;
+    font-size: 14px;
+    color: #f5edf1;
+    background-color: #18151a;
+    border: 1px solid #59404b;
+    border-radius: 8px;
+    color-scheme: dark;
+}
+
+.cine-filter-panel .form-control::placeholder {
+    color: #b8a5af;
+}
+
+.cine-filter-panel .form-select {
+    padding-right: 2rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23d6bfc9' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+.cine-filter-panel .form-select option {
+    background-color: #18151a;
+    color: #f5edf1;
+}
+
+.cine-filter-panel .form-control:focus,
+.cine-filter-panel .form-select:focus {
+    border-color: #c65b7b;
+    box-shadow: 0 0 0 2px rgba(198, 91, 123, 0.18);
+}
+
+/* 6. Nut ap dung va xoa bo loc */
+
+.cine-filter-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.cine-filter-actions .btn {
+    font-size: 14px;
+}
+
+/* 7. Bang quan ly phim */
+
+.cine-manage-movie-table {
+    min-width: 760px;
+}
+
+.cine-manage-movie-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 150px;
+}
+
+.cine-manage-movie-name strong {
+    overflow-wrap: anywhere;
+}
+
+/* 8. Poster thu nho */
+
+.cine-manage-poster {
+    width: 48px;
+    height: 70px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+/* 9. Cac nut thao tac quan ly phim */
+
+.cine-manage-movie-table .cine-table-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.cine-manage-movie-table .cine-table-actions .btn {
+    white-space: nowrap;
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+/* 10. Thanh dieu huong tren may tinh */
+
+@media (min-width: 1200px) {
+
+    .cinema-navbar {
+        padding: 4px 0;
+    }
+
+    .cinema-navbar .container-fluid {
+        align-items: center;
+    }
+
+    .cinema-navbar .cinema-brand {
+        flex-shrink: 0;
+        align-self: center;
+    }
+
+    .cinema-navbar .navbar-collapse {
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+        padding: 0;
+    }
+
+    /* Menu chinh - can giua theo chieu doc */
+
+    .cinema-navbar .cinema-main-nav {
+        flex: 0 0 auto;
+        flex-wrap: nowrap;
+        align-items: center;
+        align-self: center;
+        margin: 0 !important;
+    }
+
+    .cinema-navbar .nav-link {
+    font-size: clamp(15px, 1.28vw, 17px);
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+    line-height: 1.25;
+    }
+
+    /* Co dinh hai hang ben phai */
+
+    .cinema-navbar .cinema-user-area {
+        display: flex !important;
+        flex-direction: column !important;
+        flex-wrap: nowrap !important;
+        flex: 1 1 0;
+        min-width: 0;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 2px;
+    }
+
+    /* Hang 1: Tai khoan va dang xuat */
+
+    .cinema-user-area > .cinema-account-nav {
+        flex: 0 0 auto;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: flex-end;
+        align-items: center;
+        width: max-content;
+        max-width: 100%;
+        margin: 0 !important;
+    }
+
+    .cinema-account-nav a.nav-link[title] {
+        max-width: none;
+        overflow: visible;
+        text-overflow: clip;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    /* Hang 2: Gio hang va thanh toan */
+
+    .cinema-user-area > .cinema-cart-summary {
+        display: flex;
+        flex: 0 0 auto;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: flex-end;
+        align-items: center;
+        width: max-content;
+        max-width: 100%;
+        min-width: 0;
+        gap: 8px;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .cinema-navbar .cinema-cart-info {
+        min-width: 0;
+        flex-wrap: wrap;
+        white-space: normal;
+        line-height: 1.25;
+    }
+
+    .cinema-navbar .cinema-cart-summary .btn {
+        flex-shrink: 0;
+        padding: 4px 10px;
+        line-height: 1.25;
+        white-space: nowrap;
+    }
+}
+
+/* 11. May tinh bang va man hinh nho */
+
+@media (max-width: 1199.98px) {
+
+    .cine-filter-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .cine-genre-filter-grid {
+        grid-template-columns: 2fr 1fr 1fr;
+    }
+
+}
+
+/* 12. Dien thoai */
+
+@media (max-width: 767.98px) {
+
+    .cine-filter-grid,
+    .cine-genre-filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .cine-filter-search {
+        grid-column: 1 / -1;
+    }
+
+    .cine-filter-panel {
+        padding: 12px;
+        margin-bottom: 14px;
+    }
+
+    .cine-filter-actions {
+        justify-content: stretch;
+    }
+
+    .cine-filter-actions .btn {
+        flex: 1 1 auto;
+        text-align: center;
+    }
+
+}
+
+/* 13. Dien thoai man hinh rat nho */
+
+@media (max-width: 359.98px) {
+
+    .cine-filter-grid,
+    .cine-genre-filter-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
 }

@@ -1,33 +1,59 @@
 @model _87252020341_DuongNgocTrucQuynh.Models.Genre
 
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Thêm thể loại";
 }
 
-<h1>Create</h1>
+<section class="cine-page-heading">
+    <span class="cine-eyebrow">QUẢN LÝ THỂ LOẠI</span>
+    <h1>Thêm thể loại mới</h1>
+    <p>Bổ sung danh mục thể loại phim cho CINEVERSE.</p>
+</section>
 
-<h4>Genre</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Create">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group">
-                <label asp-for="Name" class="control-label"></label>
-                <input asp-for="Name" class="form-control" />
-                <span asp-validation-for="Name" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
-            </div>
-        </form>
-    </div>
-</div>
+<section class="cine-admin-card cine-admin-compact">
 
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
+    <form asp-action="Create">
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger"></div>
+
+        <h2 class="cine-form-heading">Thông tin thể loại</h2>
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label">
+                Tên thể loại
+            </label>
+
+            <input asp-for="Name"
+                   class="form-control"
+                   placeholder="Nhập tên thể loại" />
+
+            <span asp-validation-for="Name"
+                  class="text-danger"></span>
+
+            <small class="cine-form-hint">
+                Ví dụ: Hành động, Viễn tưởng, Kinh dị.
+            </small>
+        </div>
+
+        <div class="cine-form-actions">
+
+            <button type="submit" class="btn cine-btn-primary">
+                Thêm thể loại
+            </button>
+
+            <a asp-action="Index" class="btn cine-btn-secondary">
+                Quay lại danh sách
+            </a>
+
+        </div>
+
+    </form>
+
+</section>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }

@@ -1,10 +1,37 @@
 @model _87252020341_DuongNgocTrucQuynh.Models.HoaDon
 
-<div class="navbar-text ms-3">
-    <b>Giỏ hàng của bạn:</b>
-    @Model.ChiTietHoaDons.Sum(x => x.SoLuong) sản phẩm,
-    @Model.TongTien.ToString("N0")
-    <a class="btn btn-outline-primary btn-sm ms-2"
+@{
+    var quantity = Model?.ChiTietHoaDons?.Sum(x => x.SoLuong) ?? 0;
+    var total = Model?.TongTien ?? 0;
+    var hasItems = quantity > 0;
+}
+
+<div class="navbar-text cinema-cart-summary">
+    <a class="cinema-cart-info cinema-cart-link"
        asp-controller="Movies"
-       asp-action="Checkout">Checkout</a>
+       asp-action="Cart">
+        <b>Giỏ hàng của bạn:</b>
+
+        <span>
+            @quantity sản phẩm,
+            @total.ToString("N0") ₫
+        </span>
+    </a>
+
+    @if (hasItems)
+    {
+        <a class="btn btn-outline-primary btn-sm"
+           asp-controller="Movies"
+           asp-action="Checkout">
+            Thanh toán
+        </a>
+    }
+    else
+    {
+        <button type="button"
+                class="btn btn-outline-primary btn-sm"
+                disabled>
+            Thanh toán
+        </button>
+    }
 </div>

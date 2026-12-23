@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 64 64">
+
+    <defs>
+        <linearGradient id="cineGradient"
+                        x1="0%"
+                        y1="0%"
+                        x2="100%"
+                        y2="100%">
+
+            <stop offset="0%"
+                  stop-color="#ac2d50"/>
+
+            <stop offset="100%"
+                  stop-color="#64132c"/>
+
+        </linearGradient>
+    </defs>
+
+    <rect x="1"
+          y="1"
+          width="62"
+          height="62"
+          rx="17"
+          fill="url(#cineGradient)"/>
+
+    <path d="M24 16 L47 32 L24 48 Z"
+          fill="#fff5f7"/>
+
+</svg>

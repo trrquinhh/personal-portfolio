@@ -1,0 +1,205 @@
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    var action = ViewContext.RouteData.Values["action"]?.ToString() == "Manage"
+        ? "Manage" : "Index";
+
+    var priceRange = ViewBag.PriceRange as string ?? "";
+    var sortOrder = ViewBag.SortOrder as string ?? "";
+
+    double? minRating = ViewBag.MinRating;
+}
+
+<form asp-controller="Movies"
+      asp-action="@action"
+      method="get"
+      class="cine-filter-panel">
+
+    <div class="cine-filter-grid">
+
+        <div class="cine-filter-search">
+
+            <label for="searchString">
+                Tìm kiếm phim
+            </label>
+
+            <input id="searchString"
+                   name="searchString"
+                   type="search"
+                   class="form-control"
+                   value="@ViewBag.SearchString"
+                   placeholder="Nhập tên phim..." />
+
+        </div>
+
+        <div>
+
+            <label for="genreId">
+                Thể loại
+            </label>
+
+            <select id="genreId"
+                    name="genreId"
+                    class="form-select"
+                    asp-items="@(ViewBag.Genres as IEnumerable<SelectListItem>)">
+
+                <option value="">
+                    Tất cả thể loại
+                </option>
+
+            </select>
+
+        </div>
+
+        <div>
+
+            <label for="year">
+                Năm khởi chiếu
+            </label>
+
+            <select id="year"
+                    name="year"
+                    class="form-select"
+                    asp-items="@(ViewBag.Years as IEnumerable<SelectListItem>)">
+
+                <option value="">
+                    Tất cả các năm
+                </option>
+
+            </select>
+
+        </div>
+
+        <div>
+
+            <label for="priceRange">
+                Khoảng giá
+            </label>
+
+            <select id="priceRange"
+                    name="priceRange"
+                    class="form-select">
+
+                <option value="">
+                    Tất cả mức giá
+                </option>
+
+                <option value="under100"
+                        selected="@(priceRange == "under100")">
+                    Dưới 100.000 ₫
+                </option>
+
+                <option value="100to150"
+                        selected="@(priceRange == "100to150")">
+                    100.000 – 150.000 ₫
+                </option>
+
+                <option value="over150"
+                        selected="@(priceRange == "over150")">
+                    Trên 150.000 ₫
+                </option>
+
+            </select>
+
+        </div>
+
+        <div>
+
+            <label for="minRating">
+                Đánh giá
+            </label>
+
+            <select id="minRating"
+                    name="minRating"
+                    class="form-select">
+
+                <option value="">
+                    Tất cả đánh giá
+                </option>
+
+                <option value="3"
+                        selected="@(minRating == 3)">
+                    Từ 3 sao
+                </option>
+
+                <option value="4"
+                        selected="@(minRating == 4)">
+                    Từ 4 sao
+                </option>
+
+                <option value="5"
+                        selected="@(minRating == 5)">
+                    5 sao
+                </option>
+
+            </select>
+
+        </div>
+
+        <div>
+
+            <label for="sortOrder">
+                Sắp xếp
+            </label>
+
+            <select id="sortOrder"
+                    name="sortOrder"
+                    class="form-select">
+
+                <option value=""
+                        selected="@(string.IsNullOrEmpty(sortOrder))">
+                    Ngày khởi chiếu: mới nhất
+                </option>
+
+                <option value="oldest"
+                        selected="@(sortOrder == "oldest")">
+                    Ngày khởi chiếu: cũ nhất
+                </option>
+
+                <option value="priceAsc"
+                        selected="@(sortOrder == "priceAsc")">
+                    Giá tăng dần
+                </option>
+
+                <option value="priceDesc"
+                        selected="@(sortOrder == "priceDesc")">
+                    Giá giảm dần
+                </option>
+
+                <option value="ratingDesc"
+                        selected="@(sortOrder == "ratingDesc")">
+                    Đánh giá cao nhất
+                </option>
+
+                <option value="titleAsc"
+                        selected="@(sortOrder == "titleAsc")">
+                    Tên A–Z
+                </option>
+
+                <option value="titleDesc"
+                        selected="@(sortOrder == "titleDesc")">
+                    Tên Z–A
+                </option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+    <div class="cine-filter-actions">
+
+        <button type="submit"
+                class="btn cine-btn-primary">
+            Áp dụng bộ lọc
+        </button>
+
+        <a asp-controller="Movies"
+           asp-action="@action"
+           class="btn cine-btn-secondary">
+            Xóa bộ lọc
+        </a>
+
+    </div>
+
+</form>

@@ -1,35 +1,293 @@
 @model IEnumerable<_87252020341_DuongNgocTrucQuynh.Models.Genre>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Quản lý thể loại";
+
+    var movieStatus = ViewBag.MovieStatus as string ?? "";
+
+    var sortOrder = ViewBag.SortOrder as string ?? "";
+
+    var counts = ViewBag.MovieCounts as IDictionary<int, int>
+        ?? new Dictionary<int, int>();
+
+    var hasFilters =
+        !string.IsNullOrWhiteSpace(ViewBag.SearchString as string)
+        || !string.IsNullOrEmpty(movieStatus);
 }
 
-<h1>Index</h1>
+<section class="cine-page-heading">
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Name)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Name)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.ID">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.ID">Delete</a>
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+    <span class="cine-eyebrow">
+        QUẢN LÝ THỂ LOẠI
+    </span>
+
+    <h1>Thể loại phim</h1>
+
+    <p>
+        Quản lý danh mục thể loại trong hệ thống CINEVERSE.
+    </p>
+
+</section>
+
+<form asp-action="Index"
+      method="get"
+      class="cine-filter-panel">
+
+    <div class="cine-filter-grid cine-genre-filter-grid">
+
+        <div class="cine-filter-search">
+
+            <label for="searchString">
+                Tìm kiếm thể loại
+            </label>
+
+            <input id="searchString"
+                   name="searchString"
+                   type="search"
+                   class="form-control"
+                   value="@ViewBag.SearchString"
+                   placeholder="Nhập tên thể loại..." />
+
+        </div>
+
+        <div>
+
+            <label for="movieStatus">
+                Trạng thái
+            </label>
+
+            <select id="movieStatus"
+                    name="movieStatus"
+                    class="form-select">
+
+                <option value="">
+                    Tất cả thể loại
+                </option>
+
+                <option value="hasMovies"
+                        selected="@(movieStatus == "hasMovies")">
+
+                    Đã có phim
+
+                </option>
+
+                <option value="noMovies"
+                        selected="@(movieStatus == "noMovies")">
+
+                    Chưa có phim
+
+                </option>
+
+            </select>
+
+        </div>
+
+        <div>
+
+            <label for="sortOrder">
+                Sắp xếp
+            </label>
+
+            <select id="sortOrder"
+                    name="sortOrder"
+                    class="form-select">
+
+                <option value=""
+                        selected="@(sortOrder != "titleDesc")">
+
+                    Tên A–Z
+
+                </option>
+
+                <option value="titleDesc"
+                        selected="@(sortOrder == "titleDesc")">
+
+                    Tên Z–A
+
+                </option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+    <div class="cine-filter-actions">
+
+        <button type="submit"
+                class="btn cine-btn-primary">
+
+            Áp dụng bộ lọc
+
+        </button>
+
+        <a asp-action="Index"
+           class="btn cine-btn-secondary">
+
+            Xóa bộ lọc
+
+        </a>
+
+    </div>
+
+</form>
+
+<section class="cine-admin-card">
+
+    <div class="cine-admin-toolbar">
+
+        <div>
+
+            <h2 class="cine-form-heading">
+                Danh sách thể loại
+            </h2>
+
+            <p class="cine-form-hint">
+
+                Kết quả: @Model.Count() thể loại
+
+            </p>
+
+        </div>
+
+        <a asp-action="Create"
+           class="btn cine-btn-primary">
+
+            + Thêm thể loại
+
+        </a>
+
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="cine-empty-state" role="status">
+
+            @if (hasFilters)
+            {
+                <h3>Không tìm thấy thể loại</h3>
+
+                <p>
+                    Không có thể loại nào phù hợp với tiêu chí tìm kiếm.
+                    Vui lòng thử từ khóa khác hoặc thay đổi bộ lọc.
+                </p>
+
+                <a asp-action="Index"
+                   class="btn cine-btn-secondary">
+
+                    Xóa bộ lọc
+
+                </a>
+            }
+            else
+            {
+                <h3>Chưa có thể loại</h3>
+
+                <p>Hãy thêm thể loại mới để bắt đầu.</p>
+            }
+
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+
+            <table class="table cine-admin-table align-middle">
+
+                <thead>
+
+                    <tr>
+
+                        <th scope="col">
+                            STT
+                        </th>
+
+                        <th scope="col">
+                            Tên thể loại
+                        </th>
+
+                        <th scope="col" class="text-center">
+                            Số phim
+                        </th>
+
+                        <th scope="col">
+                            Thao tác
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @{
+                        var stt = 1;
+                    }
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <td>
+                                @(stt++)
+                            </td>
+
+                            <td>
+
+                                <span class="cine-genre-tag">
+                                    @item.Name
+                                </span>
+
+                            </td>
+
+                            <td class="text-center">
+
+                                @(counts.TryGetValue(item.ID, out var count)
+                                    ? count
+                                    : 0)
+
+                            </td>
+
+                            <td>
+
+                                <div class="cine-table-actions">
+
+                                    <a asp-action="Details"
+                                       asp-route-id="@item.ID"
+                                       class="btn cine-btn-secondary">
+
+                                        Chi tiết
+
+                                    </a>
+
+                                    <a asp-action="Edit"
+                                       asp-route-id="@item.ID"
+                                       class="btn cine-btn-primary">
+
+                                        Chỉnh sửa
+
+                                    </a>
+
+                                    <a asp-action="Delete"
+                                       asp-route-id="@item.ID"
+                                       class="btn btn-outline-danger">
+
+                                        Xóa
+
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+
+</section>

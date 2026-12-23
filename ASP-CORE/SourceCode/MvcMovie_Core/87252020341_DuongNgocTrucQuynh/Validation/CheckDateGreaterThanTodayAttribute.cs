@@ -4,15 +4,19 @@ namespace _87252020341_DuongNgocTrucQuynh.Validation;
 
 public class CheckDateGreaterThanTodayAttribute : ValidationAttribute
 {
-    protected override ValidationResult IsValid(object value, ValidationContext validationContext)
+    protected override ValidationResult IsValid(
+        object value,
+        ValidationContext validationContext)
     {
-        DateTime dt = (DateTime)value;
+        var today = DateTime.UtcNow.AddHours(7).Date;
 
-        if (dt >= DateTime.UtcNow)
+        if (value is DateTime dt && dt.Date > today)
         {
             return ValidationResult.Success;
         }
 
-        return new ValidationResult(ErrorMessage ?? "Dữ liệu ngày phải lớn hơn ngày hôm nay");
+        return new ValidationResult(
+            ErrorMessage ??
+            "Ngày khởi chiếu phải là ngày trong tương lai.");
     }
 }

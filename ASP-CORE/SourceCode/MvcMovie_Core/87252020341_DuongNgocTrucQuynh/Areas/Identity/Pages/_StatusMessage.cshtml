@@ -1,0 +1,15 @@
+@model string
+
+@if (!string.IsNullOrEmpty(Model))
+{
+    var isError = Model.StartsWith("Error:");
+    var statusMessageClass = isError ? "danger" : "success";
+    var message = isError
+        ? Model.Substring("Error:".Length).TrimStart()
+        : Model;
+
+    <div class="alert alert-@statusMessageClass alert-dismissible fade show" role="alert">
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+        @message
+    </div>
+}

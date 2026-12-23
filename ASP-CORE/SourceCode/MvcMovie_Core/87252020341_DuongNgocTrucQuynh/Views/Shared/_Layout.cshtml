@@ -1,31 +1,85 @@
-﻿<!DOCTYPE html>
+﻿@inject Microsoft.Extensions.Options.IOptions<Microsoft.AspNetCore.Identity.IdentityOptions> CineIdentityOptions
+
+@{
+    var cineArea = ViewContext.RouteData.Values["area"]?.ToString();
+    var cinePage = ViewContext.RouteData.Values["page"]?.ToString() ?? "";
+
+    var cineIsIdentity = string.Equals(
+        cineArea,
+        "Identity",
+        System.StringComparison.OrdinalIgnoreCase);
+
+    var cineAccountClass = "";
+
+    if (cineIsIdentity)
+    {
+        cineAccountClass = "cine-identity";
+
+        if (cinePage == "/Account/Login" ||
+            cinePage == "/Account/Register")
+        {
+            cineAccountClass += " cine-auth-pair";
+        }
+        else if (cinePage.StartsWith("/Account/Manage"))
+        {
+            cineAccountClass += " cine-auth-manage";
+        }
+        else if (cinePage == "/Account/ForgotPassword" ||
+                 cinePage == "/Account/ResetPassword" ||
+                 cinePage == "/Account/ResendEmailConfirmation")
+        {
+            cineAccountClass += " cine-auth-single";
+        }
+    }
+
+    var cinePassword = CineIdentityOptions.Value.Password;
+}
+
+<!DOCTYPE html>
+
 <html lang="vi">
+
 <head>
+
     <meta charset="utf-8" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>@ViewData["Title"] - CINEVERSE</title>
+    <link rel="icon"
+      type="image/svg+xml"
+      href="~/favicon.svg"
+      asp-append-version="true" />
 
     <script type="importmap"></script>
 
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
     <link rel="stylesheet" href="~/_87252020341_DuongNgocTrucQuynh.styles.css" asp-append-version="true" />
+
 </head>
 
-<body>
+<body class="@cineAccountClass" data-cine-page="@cinePage" data-password-length="@cinePassword.RequiredLength"
+      data-password-uppercase="@cinePassword.RequireUppercase.ToString().ToLowerInvariant()"
+      data-password-lowercase="@cinePassword.RequireLowercase.ToString().ToLowerInvariant()"
+      data-password-digit="@cinePassword.RequireDigit.ToString().ToLowerInvariant()"
+      data-password-special="@cinePassword.RequireNonAlphanumeric.ToString().ToLowerInvariant()"
+      data-password-unique="@cinePassword.RequiredUniqueChars">
+
     <header>
+
         <nav class="navbar navbar-expand-xl navbar-dark cinema-navbar">
+
             <div class="container-fluid px-lg-4">
 
-                <a class="cinema-brand"
-                   asp-area=""
-                   asp-controller="Home"
-                   asp-action="Index">
+                <a class="cinema-brand" asp-area="" asp-controller="Home" asp-action="Index">
 
                     <span class="brand-icon">▶</span>
 
                     <span>
+
                         <span class="brand-name">
                             CINE<span class="brand-accent">VERSE</span>
                         </span>
@@ -33,17 +87,13 @@
                         <span class="brand-subtitle">
                             THE UNIVERSE OF MOVIES
                         </span>
+
                     </span>
 
                 </a>
 
-                <button class="navbar-toggler"
-                        type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#cinemaNavbar"
-                        aria-controls="cinemaNavbar"
-                        aria-expanded="false"
-                        aria-label="Mở thanh điều hướng">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#cinemaNavbar"
+                        aria-controls="cinemaNavbar" aria-expanded="false" aria-label="Mở thanh điều hướng">
 
                     <span class="navbar-toggler-icon"></span>
 
@@ -51,84 +101,130 @@
 
                 <div class="collapse navbar-collapse" id="cinemaNavbar">
 
-                    <ul class="navbar-nav flex-grow-1">
+                    <ul class="navbar-nav cinema-main-nav">
 
                         <li class="nav-item">
-                            <a class="nav-link"
-                               asp-area=""
-                               asp-controller="Home"
-                               asp-action="Index">
+
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">
+
                                 Trang chủ
+
                             </a>
+
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link"
-                               asp-area=""
-                               asp-controller="Movies"
-                               asp-action="Index">
+
+                            <a class="nav-link" asp-area="" asp-controller="Movies" asp-action="Index">
+
                                 Khám phá phim
+
                             </a>
+
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link"
-                               asp-area=""
-                               asp-controller="Genres"
-                               asp-action="Index">
+
+                            <a class="nav-link" asp-area="" asp-controller="Movies" asp-action="Manage">
+
+                                Quản lý phim
+
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link" asp-area="" asp-controller="Genres" asp-action="Index">
+
                                 Thể loại
+
                             </a>
+
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link"
-                               asp-area=""
-                               asp-controller="Home"
-                               asp-action="Privacy">
+
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">
+
                                 Chính sách
+
                             </a>
+
                         </li>
 
                     </ul>
 
-                    <partial name="_LoginPartial" />
+                    <div class="cinema-user-area">
+
+                        <partial name="_LoginPartial" />
+
+                    </div>
 
                 </div>
+
             </div>
+
         </nav>
+
     </header>
 
-    <div class="container cinema-content">
+    <div class="container-fluid cinema-content">
+
         <main role="main" class="pb-3">
+
             @RenderBody()
+
         </main>
+
     </div>
 
     <footer class="cinema-footer">
 
-        <div class="container">
+        <div class="cinema-footer-grid">
 
-            <div class="footer-brand">
-                CINE<span class="brand-accent">VERSE</span>
+            <div class="footer-left">
+
+                <div class="footer-student">
+                    &copy; @DateTime.Now.Year – 87252020341
+                </div>
+
+                <div class="footer-academic">
+                    Dương Ngọc Trúc Quỳnh
+                </div>
+
             </div>
 
-            <div class="footer-slogan">
-                THE UNIVERSE OF MOVIES
+            <div class="footer-line" aria-hidden="true"></div>
+
+            <div class="footer-center">
+
+                <div class="footer-brand">
+                    CINE<span class="brand-accent">VERSE</span>
+                </div>
+
+                <div class="footer-slogan">
+                    THE UNIVERSE OF MOVIES
+                </div>
+
+                <p class="footer-description">
+                    Mỗi bộ phim, một thế giới mới.
+                </p>
+
             </div>
 
-            <p class="footer-description">
-                Mỗi bộ phim, một thế giới mới.
-            </p>
+            <div class="footer-line" aria-hidden="true"></div>
 
-            <div class="footer-divider"></div>
+            <div class="footer-right">
 
-            <div class="footer-student">
-                &copy; @DateTime.Now.Year – 87252020341 – Dương Ngọc Trúc Quỳnh
-            </div>
+                <div class="footer-student">
+                    Bài tập cá nhân ASP.NET Core MVC
+                </div>
 
-            <div class="footer-academic">
-                Bài tập cá nhân ASP.NET Core MVC
-                | LHP: 26C3INF50902701
+                <div class="footer-academic">
+                    LHP: 26C3INF50902701
+                </div>
+
             </div>
 
         </div>
@@ -136,10 +232,20 @@
     </footer>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script src="~/js/site.js" asp-append-version="true">
+    </script>
+
+    @if (cineIsIdentity)
+    {
+        <script src="~/js/account-ui.js" asp-append-version="true">
+        </script>
+    }
 
     @await RenderSectionAsync("Scripts", required: false)
 
 </body>
+
 </html>

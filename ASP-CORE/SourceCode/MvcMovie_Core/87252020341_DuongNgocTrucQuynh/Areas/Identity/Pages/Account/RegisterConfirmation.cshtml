@@ -1,0 +1,39 @@
+﻿
+@page
+@model RegisterConfirmationModel
+@{
+    ViewData["Title"] = "Xác nhận đăng ký";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+@{
+    if (Model.DisplayConfirmAccountLink)
+    {
+        <p>
+            Cảm ơn bạn đã đăng ký tài khoản tại CINEVERSE!
+        </p>
+
+        <p>
+            Website đang sử dụng chế độ xác nhận tài khoản thử nghiệm.
+            Vui lòng nhấn vào liên kết bên dưới để hoàn tất quá trình đăng ký.
+        </p>
+
+        <p>
+            <a id="confirm-link" href="@Model.EmailConfirmationUrl">
+                Xác nhận tài khoản
+            </a>
+        </p>
+    }
+    else
+    {
+        <p>
+            Cảm ơn bạn đã đăng ký tài khoản tại CINEVERSE!
+        </p>
+
+        <p>
+            Vui lòng kiểm tra hộp thư email để xác nhận tài khoản
+            và hoàn tất quá trình đăng ký.
+        </p>
+    }
+}

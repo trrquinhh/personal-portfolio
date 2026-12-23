@@ -5,26 +5,73 @@
 @inject SignInManager<IdentityUser> SignInManager
 @inject UserManager<IdentityUser> UserManager
 
-<ul class="navbar-nav">
-@if (SignInManager.IsSignedIn(User))
-{
-    <li class="nav-item">
-        <a  class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">Hello @User.Identity?.Name!</a>
-    </li>
-    <li class="nav-item">
-        <form  class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
-            <button  type="submit" class="nav-link btn btn-link text-dark">Logout</button>
-        </form>
-    </li>
+@{
+    var returnUrl = Context.Request.PathBase.ToString()
+        + Context.Request.Path.ToString()
+        + Context.Request.QueryString.ToString();
+
+    var area = ViewContext.RouteData.Values["area"]?.ToString();
+    var page = ViewContext.RouteData.Values["page"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+
+    if (area == "Identity" &&
+        page != null &&
+        page.StartsWith("/Account/") &&
+        !page.StartsWith("/Account/Manage/"))
+    {
+        var previousUrl = Context.Request.Query["returnUrl"].ToString();
+
+        if (!string.IsNullOrWhiteSpace(previousUrl) &&
+            Url.IsLocalUrl(previousUrl) &&
+            !previousUrl.Contains("/Identity/Account/",
+                StringComparison.OrdinalIgnoreCase))
+        {
+            returnUrl = previousUrl;
+        }
+        else
+        {
+            returnUrl = null;
+        }
+    }
+
+    if (action == "AddToCart" || action == "RemoveFromCart")
+    {
+        returnUrl = Url.Action("Cart", "Movies");
+    }
 }
-else
-{
-    <li class="nav-item">
-        <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Register">Register</a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Login">Login</a>
-    </li>
-}
+
+<ul class="navbar-nav cinema-account-nav">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <li class="nav-item">
+            <a class="nav-link" asp-area="Identity" asp-page="/Account/Manage/Index" title="@User.Identity?.Name">
+                Xin chào, @(User.Identity?.Name?.Split('@')[0])!
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout"
+                  asp-route-returnUrl="@Url.Content("~/")" method="post">
+                <button type="submit" class="nav-link btn btn-link">
+                    Đăng xuất
+                </button>
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link" asp-area="Identity" asp-page="/Account/Register">
+                Đăng ký
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" asp-area="Identity" asp-page="/Account/Login" asp-route-returnUrl="@returnUrl">
+                Đăng nhập
+            </a>
+        </li>
+    }
 </ul>
+
 @await Html.PartialAsync("/Views/Movies/Summary.cshtml", Context.Session.Get<HoaDon>("HoaDon"))

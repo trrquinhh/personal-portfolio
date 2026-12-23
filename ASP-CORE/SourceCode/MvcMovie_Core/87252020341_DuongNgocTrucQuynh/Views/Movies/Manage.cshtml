@@ -1,0 +1,220 @@
+@model IEnumerable<_87252020341_DuongNgocTrucQuynh.Models.Movie>
+
+@{
+    ViewData["Title"] = "Quản lý phim";
+
+    var culture =
+        System.Globalization.CultureInfo.GetCultureInfo("vi-VN");
+
+    var hasFilters =
+        !string.IsNullOrWhiteSpace(ViewBag.SearchString as string)
+        || ViewBag.SelectedGenre != null
+        || ViewBag.SelectedYear != null
+        || !string.IsNullOrEmpty(ViewBag.PriceRange as string)
+        || ViewBag.MinRating != null;
+}
+
+<section class="cine-page-heading">
+
+    <h1>Quản lý phim</h1>
+
+    <p>
+        Quản lý danh sách phim trong hệ thống CINEVERSE.
+    </p>
+
+</section>
+
+<partial name="_MovieFilters" />
+
+<section class="cine-admin-card">
+
+    <div class="cine-admin-toolbar">
+
+        <div>
+
+            <h2 class="cine-form-heading">
+                Danh sách phim
+            </h2>
+
+            <p class="cine-form-hint">
+                Kết quả: @Model.Count() phim
+            </p>
+
+        </div>
+
+        <a asp-action="Create"
+           class="btn cine-btn-primary">
+
+            + Thêm phim
+
+        </a>
+
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="cine-empty-state" role="status">
+
+            @if (hasFilters)
+            {
+                <h3>Không tìm thấy phim</h3>
+
+                <p>
+                    Không có bộ phim nào phù hợp với tiêu chí tìm kiếm.
+                    Vui lòng thử từ khóa khác hoặc thay đổi bộ lọc.
+                </p>
+
+                <a asp-action="Manage"
+                   class="btn cine-btn-secondary">
+
+                    Xóa bộ lọc
+
+                </a>
+            }
+            else
+            {
+                <h3>Chưa có phim</h3>
+
+                <p>Hãy thêm phim mới để bắt đầu.</p>
+            }
+
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+
+            <table class="table cine-admin-table cine-manage-movie-table align-middle">
+
+                <thead>
+
+                    <tr>
+
+                        <th scope="col">
+                            Phim
+                        </th>
+
+                        <th scope="col">
+                            Thể loại
+                        </th>
+
+                        <th scope="col">
+                            Khởi chiếu
+                        </th>
+
+                        <th scope="col" class="text-center">
+                            Đánh giá
+                        </th>
+
+                        <th scope="col" class="text-end">
+                            Giá
+                        </th>
+
+                        <th scope="col">
+                            Thao tác
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <td>
+
+                                <div class="cine-manage-movie-name">
+
+                                    @if (!string.IsNullOrWhiteSpace(item.PicturePath))
+                                    {
+                                        <img src="@item.PicturePath"
+                                             alt=""
+                                             class="cine-manage-poster"
+                                             loading="lazy" />
+                                    }
+
+                                    <strong>
+                                        @item.Title
+                                    </strong>
+
+                                </div>
+
+                            </td>
+
+                            <td>
+
+                                <span class="cine-genre-tag">
+                                    @(item.GenreObj?.Name ?? "Chưa phân loại")
+                                </span>
+
+                            </td>
+
+                            <td class="text-nowrap">
+
+                                @item.ReleaseDate.ToString("dd/MM/yyyy")
+
+                            </td>
+
+                            <td class="text-center text-nowrap">
+
+                                @item.Rated
+
+                                <span class="cine-rating-star">
+                                    ★
+                                </span>
+
+                            </td>
+
+                            <td class="text-end text-nowrap">
+
+                                @item.Price.ToString("N0", culture) ₫
+
+                            </td>
+
+                            <td>
+
+                                <div class="cine-table-actions">
+
+                                    <a asp-action="Details"
+                                       asp-route-id="@item.ID"
+                                       asp-route-fromManage="true"
+                                       class="btn cine-btn-secondary">
+
+                                        Chi tiết
+
+                                    </a>
+
+                                    <a asp-action="Edit"
+                                       asp-route-id="@item.ID"
+                                       class="btn cine-btn-primary">
+
+                                        Chỉnh sửa
+
+                                    </a>
+
+                                    <a asp-action="Delete"
+                                       asp-route-id="@item.ID"
+                                       class="btn btn-outline-danger">
+
+                                        Xóa
+
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+
+</section>

@@ -1,0 +1,209 @@
+@using System.Globalization
+@model _87252020341_DuongNgocTrucQuynh.Models.Movie
+
+@{
+    var isEdit = Model != null && Model.ID > 0;
+}
+
+<h2 class="cine-form-heading">Thông tin phim</h2>
+
+<div class="row g-4 cine-movie-fields" data-separator="@CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator"
+     data-edit="@(isEdit ? "true" : "false")">
+
+    <div class="col-12">
+        <label asp-for="Title" class="form-label">Tên phim</label>
+        <input asp-for="Title" class="form-control" placeholder="Nhập tên phim" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div class="col-12">
+        <label asp-for="Summary" class="form-label">Nội dung phim</label>
+        <textarea asp-for="Summary" class="form-control" rows="4"
+                  placeholder="Nhập nội dung giới thiệu phim"></textarea>
+        <span asp-validation-for="Summary" class="text-danger"></span>
+    </div>
+
+    <partial name="_ReleaseDateInput" model="Model" />
+
+    <div class="col-md-6">
+
+        <label asp-for="Rated" class="form-label">
+            Đánh giá phim
+        </label>
+
+        <div class="cine-rating-picker">
+
+            <div class="cine-rating-stars" role="group" aria-label="Chọn số sao đánh giá">
+
+                @for (int i = 1; i <= 5; i++)
+                {
+                    <button type="button" class="cine-star-button" data-star="@i" aria-label="Chọn @i sao">
+
+                        <span class="cine-star-symbol" aria-hidden="true"></span>
+
+                    </button>
+                }
+
+            </div>
+
+            <div class="cine-rating-number">
+                <input asp-for="Rated" asp-format="{0:0.##########}" type="text" inputmode="decimal"
+                       class="form-control" placeholder="0" autocomplete="off" data-val="false" />
+
+                <span>/ 5</span>
+            </div>
+
+        </div>
+
+        <span asp-validation-for="Rated" class="text-danger"></span>
+
+        <small class="cine-form-hint">
+            Chọn từ 1 đến 5 sao.
+            Có thể chọn nửa sao hoặc nhập điểm trực tiếp.
+        </small>
+
+    </div>
+
+    <div class="col-md-6">
+        <div class="cine-genre-label-row">
+
+            <label asp-for="Genre" class="form-label">
+                Thể loại phim
+            </label>
+
+            <button type="button" class="cine-add-genre-link" data-bs-toggle="modal" data-bs-target="#quickGenreModal">
+                + Thêm thể loại
+            </button>
+
+        </div>
+
+        <select asp-for="Genre" class="form-select" asp-items="ViewBag.GenreID">
+
+            <option value="">-- Chọn thể loại phim --</option>
+
+        </select>
+
+        <span asp-validation-for="Genre" class="text-danger"></span>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <label asp-for="Price" class="form-label">
+            Giá bán (VNĐ)
+        </label>
+
+        <input asp-for="Price" asp-format="{0:0.##}" type="text" inputmode="decimal" class="form-control"
+               placeholder="Nhập giá bán" autocomplete="off" data-val="false" />
+
+        <span asp-validation-for="Price" class="text-danger"></span>
+
+        <small class="cine-form-hint">
+            Giá bán tối thiểu: 5.000 VNĐ.
+        </small>
+
+    </div>
+
+    <div class="col-12">
+
+        <label asp-for="PictureUpload" class="form-label">
+            @(isEdit ? "Thay đổi poster" : "Poster phim")
+        </label>
+
+        <div class="cine-poster-picker">
+
+            <input asp-for="PictureUpload" type="file" class="visually-hidden cine-poster-input"
+                   accept=".jpg,.jpeg,.png,.gif,.webp" />
+
+            <label for="PictureUpload" class="btn cine-btn-secondary cine-poster-button">
+                Chọn ảnh
+            </label>
+
+            <span class="cine-poster-filename">
+                <span id="movieFileName" aria-live="polite"
+                      data-saved="@(isEdit && !string.IsNullOrWhiteSpace(Model.PicturePath) && Model.PicturePath != "/images/no-image.jpg" ? "true" : "false")">
+                    Chưa chọn ảnh
+                </span>
+
+                <span id="movieFileCheck" class="text-success fw-bold ms-1" hidden>✓</span>
+            </span>
+
+        </div>
+
+        <span asp-validation-for="PictureUpload" class="text-danger"></span>
+
+        <span id="movieFileError" class="text-danger" role="alert"></span>
+
+        <small class="cine-form-hint">
+            Định dạng hỗ trợ: JPG, JPEG, PNG, GIF và WEBP.
+        </small>
+
+        @if (isEdit)
+        {
+            <small class="cine-form-hint">
+                Không chọn ảnh mới nếu muốn giữ nguyên poster hiện tại.
+            </small>
+        }
+
+    </div>
+
+    @if (isEdit && !string.IsNullOrWhiteSpace(Model.PicturePath))
+    {
+        <div class="col-12">
+
+            <label class="form-label">Poster hiện tại</label>
+
+            <img src="@Model.PicturePath" alt="@Model.Title" class="cine-current-poster" />
+
+        </div>
+    }
+
+</div>
+<div class="modal fade cine-genre-modal" id="quickGenreModal" tabindex="-1" aria-labelledby="quickGenreModalTitle"
+     aria-hidden="true" data-url="@Url.Action("CreateGenreQuick", "Movies")">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title" id="quickGenreModalTitle">
+                    Thêm thể loại mới
+                </h5>
+
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Đóng">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <label for="quickGenreName" class="form-label">
+                    Tên thể loại
+                </label>
+
+                <input type="text" id="quickGenreName" class="form-control" placeholder="Nhập tên thể loại"
+                       autocomplete="off" />
+
+                <span id="quickGenreMessage" class="cine-genre-message" role="status" aria-live="polite"></span>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button" class="btn cine-btn-secondary" data-bs-dismiss="modal">
+                    Hủy bỏ
+                </button>
+
+                <button type="button" id="quickGenreSave" class="btn cine-btn-primary">
+                    Thêm thể loại
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

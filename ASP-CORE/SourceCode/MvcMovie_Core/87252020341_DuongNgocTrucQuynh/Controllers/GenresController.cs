@@ -1,3 +1,4 @@
+#nullable enable annotations
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -20,9 +21,65 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
         }
 
         // GET: Genres
-        public async Task<IActionResult> Index()
+        [HttpGet]
+        public async Task<IActionResult> Index(
+            string? searchString,
+            string? movieStatus,
+            string? sortOrder)
         {
-            return View(await _context.Genres.ToListAsync());
+            var genres = _context.Genres
+                .AsNoTracking()
+                .AsQueryable();
+
+            // Tim kiem theo ten the loai
+            if (!string.IsNullOrWhiteSpace(searchString))
+            {
+                searchString = searchString.Trim();
+
+                genres = genres.Where(g =>
+                    g.Name.Contains(searchString));
+            }
+
+            // Loc the loai da co phim
+            if (movieStatus == "hasMovies")
+            {
+                genres = genres.Where(g =>
+                    _context.Movies.Any(m =>
+                        m.GenreID == g.ID));
+            }
+
+            // Loc the loai chua co phim
+            else if (movieStatus == "noMovies")
+            {
+                genres = genres.Where(g =>
+                    !_context.Movies.Any(m =>
+                        m.GenreID == g.ID));
+            }
+
+            // Sap xep theo ten the loai
+            genres = sortOrder == "titleDesc"
+                ? genres.OrderByDescending(g => g.Name)
+                : genres.OrderBy(g => g.Name);
+
+            // Thong ke so luong phim theo the loai
+            ViewBag.MovieCounts = await _context.Movies
+                .Where(m => m.GenreID.HasValue)
+                .GroupBy(m => m.GenreID.Value)
+                .Select(g => new
+                {
+                    GenreId = g.Key,
+                    Count = g.Count()
+                })
+                .ToDictionaryAsync(
+                    g => g.GenreId,
+                    g => g.Count);
+
+            // Giu lai cac tieu chi da chon
+            ViewBag.SearchString = searchString;
+            ViewBag.MovieStatus = movieStatus;
+            ViewBag.SortOrder = sortOrder;
+
+            return View(await genres.ToListAsync());
         }
 
         // GET: Genres/Details/5
@@ -35,6 +92,7 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
 
             var genre = await _context.Genres
                 .FirstOrDefaultAsync(m => m.ID == id);
+
             if (genre == null)
             {
                 return NotFound();
@@ -50,18 +108,20 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
         }
 
         // POST: Genres/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("ID,Name")] Genre genre)
+        public async Task<IActionResult> Create(
+            [Bind("ID,Name")] Genre genre)
         {
             if (ModelState.IsValid)
             {
                 _context.Add(genre);
+
                 await _context.SaveChangesAsync();
+
                 return RedirectToAction(nameof(Index));
             }
+
             return View(genre);
         }
 
@@ -74,19 +134,21 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
             }
 
             var genre = await _context.Genres.FindAsync(id);
+
             if (genre == null)
             {
                 return NotFound();
             }
+
             return View(genre);
         }
 
         // POST: Genres/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("ID,Name")] Genre genre)
+        public async Task<IActionResult> Edit(
+            int id,
+            [Bind("ID,Name")] Genre genre)
         {
             if (id != genre.ID)
             {
@@ -98,6 +160,7 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
                 try
                 {
                     _context.Update(genre);
+
                     await _context.SaveChangesAsync();
                 }
                 catch (DbUpdateConcurrencyException)
@@ -111,8 +174,10 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
                         throw;
                     }
                 }
+
                 return RedirectToAction(nameof(Index));
             }
+
             return View(genre);
         }
 
@@ -126,6 +191,7 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
 
             var genre = await _context.Genres
                 .FirstOrDefaultAsync(m => m.ID == id);
+
             if (genre == null)
             {
                 return NotFound();
@@ -140,12 +206,14 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var genre = await _context.Genres.FindAsync(id);
+
             if (genre != null)
             {
                 _context.Genres.Remove(genre);
             }
 
             await _context.SaveChangesAsync();
+
             return RedirectToAction(nameof(Index));
         }
 

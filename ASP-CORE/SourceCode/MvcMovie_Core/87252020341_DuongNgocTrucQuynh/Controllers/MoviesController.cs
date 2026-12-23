@@ -1,3 +1,4 @@
+#nullable enable annotations
 using _87252020341_DuongNgocTrucQuynh.Extension;
 using System;
 using System.Text;
@@ -46,10 +47,154 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
         }
 
         // GET: Movies
-        public async Task<IActionResult> Index()
+        [HttpGet]
+        public async Task<IActionResult> Index(
+            string? searchString,
+            int? genreId,
+            int? year,
+            string? priceRange,
+            double? minRating,
+            string? sortOrder)
         {
-            var applicationDbContext = _context.Movies.Include(m => m.GenreObj);
-            return View(await applicationDbContext.ToListAsync());
+            var movies = await GetFilteredMoviesAsync(
+                searchString,
+                genreId,
+                year,
+                priceRange,
+                minRating,
+                sortOrder);
+
+            return View(movies);
+        }
+
+        // GET: Movies/Manage
+        [HttpGet]
+        public async Task<IActionResult> Manage(
+            string? searchString,
+            int? genreId,
+            int? year,
+            string? priceRange,
+            double? minRating,
+            string? sortOrder)
+        {
+            var movies = await GetFilteredMoviesAsync(
+                searchString,
+                genreId,
+                year,
+                priceRange,
+                minRating,
+                sortOrder);
+
+            return View(movies);
+        }
+
+        // Tìm kiếm, lọc và sắp xếp danh sách phim
+        private async Task<List<Movie>> GetFilteredMoviesAsync(
+            string? searchString,
+            int? genreId,
+            int? year,
+            string? priceRange,
+            double? minRating,
+            string? sortOrder)
+        {
+            var movies = _context.Movies
+                .Include(m => m.GenreObj)
+                .AsNoTracking()
+                .AsQueryable();
+
+            // Tìm kiếm theo tên phim
+            if (!string.IsNullOrWhiteSpace(searchString))
+            {
+                searchString = searchString.Trim();
+
+                movies = movies.Where(m =>
+                    m.Title.Contains(searchString));
+            }
+
+            // Lọc theo thể loại
+            if (genreId.HasValue)
+            {
+                movies = movies.Where(m =>
+                    m.GenreID == genreId.Value);
+            }
+
+            // Lọc theo năm phát hành
+            if (year.HasValue)
+            {
+                movies = movies.Where(m =>
+                    m.ReleaseDate.Year == year.Value);
+            }
+
+            // Lọc theo khoảng giá
+            movies = priceRange switch
+            {
+                "under100" => movies.Where(m =>
+                    m.Price < 100000m),
+
+                "100to150" => movies.Where(m =>
+                    m.Price >= 100000m &&
+                    m.Price <= 150000m),
+
+                "over150" => movies.Where(m =>
+                    m.Price > 150000m),
+
+                _ => movies
+            };
+
+            // Lọc theo điểm đánh giá
+            if (minRating.HasValue &&
+                minRating.Value >= 1 &&
+                minRating.Value <= 5)
+            {
+                movies = movies.Where(m =>
+                    m.Rated >= minRating.Value);
+            }
+
+            // Sắp xếp
+            movies = sortOrder switch
+            {
+                "oldest" => movies.OrderBy(m => m.ReleaseDate),
+
+                "priceAsc" => movies.OrderBy(m => m.Price),
+
+                "priceDesc" => movies.OrderByDescending(m => m.Price),
+
+                "ratingDesc" => movies.OrderByDescending(m => m.Rated),
+
+                "titleAsc" => movies.OrderBy(m => m.Title),
+
+                "titleDesc" => movies.OrderByDescending(m => m.Title),
+
+                _ => movies.OrderByDescending(m => m.ReleaseDate)
+            };
+
+            // Dữ liệu cho bộ lọc
+            ViewBag.Genres = new SelectList(
+                await _context.Genres
+                    .AsNoTracking()
+                    .OrderBy(g => g.Name)
+                    .ToListAsync(),
+                "ID",
+                "Name",
+                genreId);
+
+            ViewBag.Years = new SelectList(
+                await _context.Movies
+                    .Select(m => m.ReleaseDate.Year)
+                    .Distinct()
+                    .OrderByDescending(y => y)
+                    .ToListAsync(),
+                year);
+
+            // Giữ lại các tiêu chí đã chọn
+            ViewBag.SearchString = searchString;
+            ViewBag.SelectedGenre = genreId;
+            ViewBag.SelectedYear = year;
+            ViewBag.PriceRange = priceRange;
+            ViewBag.MinRating = minRating;
+            ViewBag.SortOrder = sortOrder;
+
+            return await movies.ToListAsync();
         }
 
         // GET: Movies/Details/5
@@ -71,36 +216,159 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
             return View(movie);
         }
 
+        // Kiểm tra dữ liệu bổ sung của biểu mẫu phim
+        private void ValidateMovieForm(Movie movie)
+        {
+            if (movie.PictureUpload != null)
+            {
+                var extension = Path.GetExtension(
+                    movie.PictureUpload.FileName).ToLowerInvariant();
+
+                var allowedExtensions = new[]
+                {
+            ".jpg", ".jpeg", ".png", ".gif", ".webp"
+        };
+
+                if (movie.PictureUpload.Length == 0 ||
+                    !allowedExtensions.Contains(extension))
+                {
+                    ModelState.AddModelError(
+                        nameof(Movie.PictureUpload),
+                        "Vui lòng chọn ảnh JPG, JPEG, PNG, GIF hoặc WEBP hợp lệ.");
+                }
+            }
+
+            if (movie.Price > 9999999999999999.99m)
+            {
+                ModelState.AddModelError(
+                    nameof(Movie.Price),
+                    "Giá bán vượt quá giới hạn lưu trữ.");
+            }
+
+            if (!double.IsFinite(movie.Rated))
+            {
+                ModelState.AddModelError(
+                    nameof(Movie.Rated),
+                    "Đánh giá phim phải từ 1 đến 5 sao.");
+            }
+
+            TranslateMovieFieldError(
+                nameof(Movie.Price),
+                "Vui lòng nhập giá bán hợp lệ, từ 5.000 VNĐ trở lên và không vượt quá giới hạn lưu trữ.");
+
+            TranslateMovieFieldError(
+                nameof(Movie.Rated),
+                "Đánh giá phim phải từ 1 đến 5 sao.");
+
+            TranslateMovieFieldError(
+                nameof(Movie.ReleaseDate),
+                "Ngày khởi chiếu phải là ngày hợp lệ trong tương lai.");
+        }
+
+        private void TranslateMovieFieldError(
+            string fieldName, string message)
+        {
+            if (ModelState.TryGetValue(fieldName, out var entry) &&
+                entry.Errors.Count > 0)
+            {
+                entry.Errors.Clear();
+                ModelState.AddModelError(fieldName, message);
+            }
+        }
+
+        // Thêm nhanh thể loại từ biểu mẫu phim
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CreateGenreQuick(string name)
+        {
+            name = name?.Trim();
+
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                return BadRequest(new
+                {
+                    message = "Vui lòng nhập tên thể loại."
+                });
+            }
+
+            var genre = new Genre
+            {
+                Name = name
+            };
+
+            if (!TryValidateModel(genre))
+            {
+                return BadRequest(new
+                {
+                    message = "Tên thể loại không hợp lệ. Vui lòng kiểm tra lại."
+                });
+            }
+
+            var normalizedName = name.ToUpper();
+
+            var exists = await _context.Genres
+                .AnyAsync(x => x.Name.ToUpper() == normalizedName);
+
+            if (exists)
+            {
+                return BadRequest(new
+                {
+                    message = "Thể loại này đã tồn tại."
+                });
+            }
+
+            _context.Genres.Add(genre);
+
+            await _context.SaveChangesAsync();
+
+            return Json(new
+            {
+                id = genre.ID,
+                name = genre.Name,
+                message = "Thêm thể loại thành công."
+            });
+        }
+
         // GET: Movies/Create
+        [HttpGet]
         public IActionResult Create()
         {
-            ViewData["GenreID"] = new SelectList(_context.Genres, "ID", "Name");
-            return View();
+            ViewData["GenreID"] =
+                new SelectList(_context.Genres, "ID", "Name");
+
+            return View(new Movie());
         }
 
         // POST: Movies/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Movie movie)
         {
+            ValidateMovieForm(movie);
+
             if (ModelState.IsValid)
             {
-                // Không upload thì dùng ảnh mặc định
-                movie.PicturePath = await SaveImageAsync(movie.PictureUpload) ?? "/images/no-image.jpg";
+                // Đồng bộ mã thể loại và khóa ngoại
+                movie.GenreID = int.Parse(movie.Genre);
+
+                movie.PicturePath =
+                    await SaveImageAsync(movie.PictureUpload)
+                    ?? "/images/no-image.jpg";
 
                 _context.Add(movie);
                 await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+
+                return RedirectToAction(nameof(Manage));
             }
 
-            ViewData["GenreID"] = new SelectList(_context.Genres, "ID", "Name", movie.GenreID);
+            ViewData["GenreID"] = new SelectList(
+                _context.Genres, "ID", "Name", movie.Genre);
+
             return View(movie);
         }
 
         // GET: Movies/Edit/5
+        [HttpGet]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -109,17 +377,22 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
             }
 
             var movie = await _context.Movies.FindAsync(id);
+
             if (movie == null)
             {
                 return NotFound();
             }
-            ViewData["GenreID"] = new SelectList(_context.Genres, "ID", "Name", movie.GenreID);
+
+            // Ưu tiên mã thể loại đang liên kết trong CSDL
+            movie.Genre = movie.GenreID?.ToString() ?? movie.Genre;
+
+            ViewData["GenreID"] = new SelectList(
+                _context.Genres, "ID", "Name", movie.Genre);
+
             return View(movie);
         }
 
         // POST: Movies/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, Movie movie)
@@ -129,36 +402,60 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
                 return NotFound();
             }
 
+            var existingMovie = await _context.Movies.FindAsync(id);
+
+            if (existingMovie == null)
+            {
+                return NotFound();
+            }
+
+            // Giữ lại đường dẫn poster đang lưu trong CSDL
+            movie.PicturePath = existingMovie.PicturePath;
+
+            ValidateMovieForm(movie);
+
             if (ModelState.IsValid)
             {
                 try
                 {
-                    var newPath = await SaveImageAsync(movie.PictureUpload);
+                    existingMovie.Title = movie.Title;
+                    existingMovie.Summary = movie.Summary;
+                    existingMovie.ReleaseDate = movie.ReleaseDate;
+                    existingMovie.Genre = movie.Genre;
+                    existingMovie.GenreID = int.Parse(movie.Genre);
+                    existingMovie.Price = movie.Price;
+                    existingMovie.Rated = movie.Rated;
+
+                    var newPath =
+                        await SaveImageAsync(movie.PictureUpload);
 
                     if (newPath != null)
-                        movie.PicturePath = newPath;
-                    else if (string.IsNullOrEmpty(movie.PicturePath))
-                        movie.PicturePath = "/images/no-image.jpg";
+                    {
+                        existingMovie.PicturePath = newPath;
+                    }
+                    else if (string.IsNullOrEmpty(existingMovie.PicturePath))
+                    {
+                        existingMovie.PicturePath = "/images/no-image.jpg";
+                    }
 
-                    _context.Update(movie);
                     await _context.SaveChangesAsync();
+
+                    return RedirectToAction(nameof(Manage));
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!MovieExists(movie.ID))
+                    if (!MovieExists(id))
                     {
                         return NotFound();
                     }
-                    else
-                    {
-                        throw;
-                    }
-                }
 
-                return RedirectToAction(nameof(Index));
+                    throw;
+                }
             }
 
-            ViewData["GenreID"] = new SelectList(_context.Genres, "ID", "Name", movie.GenreID);
+            ViewData["GenreID"] = new SelectList(
+                _context.Genres, "ID", "Name", movie.Genre);
+
             return View(movie);
         }
 
@@ -193,51 +490,171 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
             }
 
             await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction(nameof(Manage));
         }
 
-        public ActionResult AddToCart(int id)
+        [HttpGet]
+        public IActionResult Cart()
         {
-            // Kiểm tra ID phim có tồn tại hay không
-            var movie = _context.Movies
-                .Where(x => x.ID == id)
-                .FirstOrDefault();
+            var hoaDon = HttpContext.Session.Get<HoaDon>("HoaDon");
+
+            return View("AddToCart", hoaDon);
+        }
+
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> AddToCart(int id, int quantity = 1)
+        {
+            if (quantity < 1 || quantity > 99)
+            {
+                TempData["CartError"] = "Số lượng phải từ 1 đến 99.";
+                return RedirectToAction(nameof(Details), new { id });
+            }
+
+            var movie = await _context.Movies.FindAsync(id);
 
             if (movie == null)
             {
-                return RedirectToAction("Index");
+                return NotFound();
             }
 
-            // Lấy giỏ hàng từ Session
-            var hoaDon = HttpContext.Session.Get<HoaDon>("HoaDon");
+            var hoaDon = HttpContext.Session.Get<HoaDon>("HoaDon")
+                         ?? new HoaDon();
 
-            // Kiểm tra sản phẩm đã có trong giỏ hàng chưa
             var chiTietHoaDon = hoaDon.ChiTietHoaDons
-                .Where(x => x.MaMovie == id)
-                .FirstOrDefault();
+                .FirstOrDefault(x => x.MaMovie == id);
 
             if (chiTietHoaDon == null)
             {
-                chiTietHoaDon = new ChiTietHoaDon();
-                chiTietHoaDon.MaMovie = id;
-                chiTietHoaDon.MovieObj = movie;
-                chiTietHoaDon.SoLuong = 1;
-
-                hoaDon.ChiTietHoaDons.Add(chiTietHoaDon);
+                hoaDon.ChiTietHoaDons.Add(new ChiTietHoaDon
+                {
+                    MaMovie = id,
+                    MovieObj = movie,
+                    SoLuong = quantity
+                });
             }
             else
             {
-                chiTietHoaDon.SoLuong++;
+                if (chiTietHoaDon.SoLuong + quantity > 99)
+                {
+                    TempData["CartError"] =
+                        "Tổng số lượng của mỗi phim trong giỏ hàng không được vượt quá 99.";
+
+                    return RedirectToAction(nameof(Details), new { id });
+                }
+
+                chiTietHoaDon.SoLuong += quantity;
+                chiTietHoaDon.MovieObj = movie;
             }
 
-            // Tính tổng tiền giỏ hàng
             hoaDon.TongTien = hoaDon.ChiTietHoaDons
                 .Sum(x => x.SoLuong * x.MovieObj.Price);
 
-            // Lưu giỏ hàng vào Session
             HttpContext.Session.Set<HoaDon>("HoaDon", hoaDon);
 
-            return View(hoaDon);
+            TempData["CartSuccess"] =
+                $"Đã thêm {quantity} sản phẩm vào giỏ hàng.";
+
+            return RedirectToAction(nameof(Details), new { id });
+        }
+
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> BuyNow(int id, int quantity = 1)
+        {
+            if (quantity < 1 || quantity > 99)
+            {
+                TempData["CartError"] = "Số lượng phải từ 1 đến 99.";
+                return RedirectToAction(nameof(Details), new { id });
+            }
+
+            var movie = await _context.Movies.FindAsync(id);
+
+            if (movie == null)
+            {
+                return NotFound();
+            }
+
+            var hoaDon = new HoaDon();
+
+            hoaDon.ChiTietHoaDons.Add(new ChiTietHoaDon
+            {
+                MaMovie = id,
+                MovieObj = movie,
+                SoLuong = quantity
+            });
+
+            hoaDon.TongTien = movie.Price * quantity;
+
+            HttpContext.Session.Set<HoaDon>("BuyNowHoaDon", hoaDon);
+
+            return RedirectToAction(nameof(Checkout), new
+            {
+                buyNow = true
+            });
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult CancelBuyNow()
+        {
+            HttpContext.Session.Remove("BuyNowHoaDon");
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        // Cập nhật số lượng sản phẩm trong giỏ hàng
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult UpdateCartQuantity(int id, int quantity)
+        {
+            if (!ModelState.IsValid ||
+                quantity < 1 || quantity > 99)
+            {
+                return BadRequest(new
+                {
+                    message = "Số lượng phải từ 1 đến 99."
+                });
+            }
+
+            var hoaDon = HttpContext.Session.Get<HoaDon>("HoaDon");
+
+            var chiTiet = hoaDon?.ChiTietHoaDons?
+                .FirstOrDefault(x => x.MaMovie == id);
+
+            if (chiTiet == null)
+            {
+                return BadRequest(new
+                {
+                    message = "Không tìm thấy sản phẩm trong giỏ hàng."
+                });
+            }
+
+            chiTiet.SoLuong = quantity;
+
+            hoaDon.TongTien = hoaDon.ChiTietHoaDons
+                .Sum(x => x.SoLuong * x.MovieObj.Price);
+
+            HttpContext.Session.Set<HoaDon>("HoaDon", hoaDon);
+
+            var culture = System.Globalization.CultureInfo
+                .GetCultureInfo("vi-VN");
+
+            return Json(new
+            {
+                quantity = chiTiet.SoLuong,
+
+                lineTotal = (chiTiet.SoLuong * chiTiet.MovieObj.Price)
+                    .ToString("N0", culture) + " ₫",
+
+                total = hoaDon.TongTien
+                    .ToString("N0", culture) + " ₫",
+
+                totalQuantity = hoaDon.ChiTietHoaDons
+                    .Sum(x => x.SoLuong)
+            });
         }
 
         public ActionResult RemoveFromCart(int maMovies)
@@ -263,89 +680,240 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
             // Cập nhật giỏ hàng trong Session
             HttpContext.Session.Set<HoaDon>("HoaDon", hoaDon);
 
-            // Hiển thị lại giao diện giỏ hàng
-            return View("AddToCart", hoaDon);
+            // Chuyển về trang giỏ hàng
+            return RedirectToAction(nameof(Cart));
         }
 
-        public ActionResult Checkout()
+        [HttpGet]
+        public ActionResult Checkout(bool buyNow = false)
         {
+            var sessionKey = buyNow ? "BuyNowHoaDon" : "HoaDon";
+
+            var hoaDon = HttpContext.Session.Get<HoaDon>(sessionKey);
+
+            if (hoaDon?.ChiTietHoaDons?.Any() != true)
+            {
+                return buyNow
+                    ? RedirectToAction(nameof(Index))
+                    : RedirectToAction(nameof(Cart));
+            }
+
+            ViewBag.BuyNow = buyNow;
+            ViewBag.CheckoutOrder = hoaDon;
+
             return View(new ShippingDetail());
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<ActionResult> Checkout(ShippingDetail detail)
+        public async Task<ActionResult> Checkout(
+            ShippingDetail detail,
+            bool buyNow = false)
         {
-            var hoaDon = HttpContext.Session.Get<HoaDon>("HoaDon");
+            var sessionKey = buyNow ? "BuyNowHoaDon" : "HoaDon";
 
-            if (hoaDon.ChiTietHoaDons.Count == 0)
+            var hoaDon = HttpContext.Session.Get<HoaDon>(sessionKey);
+
+            if (hoaDon?.ChiTietHoaDons?.Any() != true)
             {
-                ModelState.AddModelError("", "Sorry, your cart is empty!");
+                return buyNow
+                    ? RedirectToAction(nameof(Index))
+                    : RedirectToAction(nameof(Cart));
             }
 
-            if (ModelState.IsValid)
+            ViewBag.BuyNow = buyNow;
+            ViewBag.CheckoutOrder = hoaDon;
+
+            if (!ModelState.IsValid)
             {
-                // Lưu đơn hàng vào CSDL trên Somee
-                var order = new HoaDon
-                {
-                    NgayLap = DateTime.Now,
-                    TongTien = hoaDon.TongTien
-                };
-
-                foreach (var ct in hoaDon.ChiTietHoaDons)
-                {
-                    order.ChiTietHoaDons.Add(new ChiTietHoaDon
-                    {
-                        MaMovie = ct.MaMovie,
-                        SoLuong = ct.SoLuong
-                    });
-                }
-
-                _context.HoaDons.Add(order);
-                detail.ReleaseDate = order.NgayLap;
-                _context.ShippingDetails.Add(detail);
-                await _context.SaveChangesAsync();
-
-                // Soạn nội dung email
-                Func<string, string> enc = System.Net.WebUtility.HtmlEncode;
-
-                StringBuilder body = new StringBuilder()
-                    .AppendLine("<p>A new order has been submitted</p><hr />")
-                    .AppendLine("<p>Items:</p><ul>");
-
-                foreach (var ct in hoaDon.ChiTietHoaDons)
-                {
-                    var subtotal = ct.MovieObj.Price * ct.SoLuong;
-
-                    body.AppendLine(
-                        $"<li>{ct.SoLuong} x {enc(ct.MovieObj.Title)} (subtotal: {subtotal:N0})</li>");
-                }
-
-                body.AppendLine("</ul>")
-                    .AppendLine($"<p>Total order value: {hoaDon.TongTien:N0}</p><hr />")
-                    .AppendLine($"<p>Ship to:<br/>{enc(detail.Name)}<br/>{enc(detail.Address)}<br/>{enc(detail.Mobile)}</p>");
-
-                // Đọc cấu hình Gmail
-                var gmail = _config["Email:Address"];
-                var appPassword = _config["Email:AppPassword"];
-
-                    await EmailServiceNew.SendMailGoogleSmtp(
-                        gmail,
-                        detail.Email,
-                        "New order submitted!",
-                        body.ToString(),
-                        gmail,
-                        appPassword);
-
-                // Xóa giỏ hàng sau khi đặt hàng
-                HttpContext.Session.Remove("HoaDon");
-
-                return View("CheckoutCompleted");
+                return View(detail);
             }
 
-            return View(detail);
+            // Kiem tra lai san pham va gia tu CSDL
+
+            foreach (var ct in hoaDon.ChiTietHoaDons)
+            {
+                var movie = await _context.Movies.FindAsync(ct.MaMovie);
+
+                if (movie == null)
+                {
+                    ModelState.AddModelError(
+                        string.Empty,
+                        "Một sản phẩm trong đơn hàng không còn tồn tại.");
+
+                    return View(detail);
+                }
+
+                if (ct.SoLuong < 1 || ct.SoLuong > 99)
+                {
+                    ModelState.AddModelError(
+                        string.Empty,
+                        "Số lượng sản phẩm không hợp lệ.");
+
+                    return View(detail);
+                }
+
+                ct.MovieObj = movie;
+            }
+
+            hoaDon.TongTien = hoaDon.ChiTietHoaDons
+                .Sum(x => x.SoLuong * x.MovieObj.Price);
+
+            // Luu don hang vao CSDL Somee
+
+            var order = new HoaDon
+            {
+                NgayLap = DateTime.UtcNow.AddHours(7),
+                TongTien = hoaDon.TongTien
+            };
+
+            foreach (var ct in hoaDon.ChiTietHoaDons)
+            {
+                order.ChiTietHoaDons.Add(new ChiTietHoaDon
+                {
+                    MaMovie = ct.MaMovie,
+                    SoLuong = ct.SoLuong
+                });
+            }
+
+            _context.HoaDons.Add(order);
+
+            detail.ReleaseDate = order.NgayLap;
+
+            _context.ShippingDetails.Add(detail);
+
+            await _context.SaveChangesAsync();
+
+            // Chi xoa Session cua don hang vua thanh toan
+
+            HttpContext.Session.Remove(sessionKey);
+
+            // Soạn email xác nhận đơn hàng
+
+            var culture =
+                System.Globalization.CultureInfo.GetCultureInfo("vi-VN");
+
+            var orderDate = order.NgayLap.ToString(
+                "dd/MM/yyyy - HH:mm", culture);
+
+            Func<string, string> enc =
+                System.Net.WebUtility.HtmlEncode;
+
+            StringBuilder body = new StringBuilder()
+
+                .AppendLine(
+                    "<div style='font-family: Times New Roman, serif; " +
+                    "font-size: 18px; line-height: 1.6; color: #222222;'>")
+
+                .AppendLine(
+                    "<h2 style='color: #801b35; font-size: 26px;'>" +
+                    "CINEVERSE</h2>")
+
+                .AppendLine("<h3>Xác nhận đơn hàng</h3>")
+
+                .AppendLine($"<p>Xin chào {enc(detail.Name)},</p>")
+
+                .AppendLine(
+                    "<p>Cảm ơn bạn đã lựa chọn CINEVERSE. " +
+                    "Đơn hàng của bạn đã được tiếp nhận thành công.</p>")
+
+                .AppendLine(
+                    $"<p><strong>Ngày đặt hàng:</strong> {orderDate}</p>")
+
+                .AppendLine("<hr />")
+
+                .AppendLine("<h3>Chi tiết đơn hàng</h3>")
+
+                .AppendLine("<ul>");
+
+            foreach (var ct in hoaDon.ChiTietHoaDons)
+            {
+                var subtotal = ct.MovieObj.Price * ct.SoLuong;
+
+                body.AppendLine(
+                    $"<li><strong>{enc(ct.MovieObj.Title)}</strong><br/>" +
+                    $"Số lượng: {ct.SoLuong}<br/>" +
+                    $"Đơn giá: {ct.MovieObj.Price.ToString("N0", culture)} ₫<br/>" +
+                    $"Thành tiền: {subtotal.ToString("N0", culture)} ₫</li>");
+            }
+
+            body.AppendLine("</ul>")
+
+                .AppendLine(
+                    $"<p style='color: #801b35; font-size: 20px;'>" +
+                    $"<strong>Tổng tiền: {hoaDon.TongTien.ToString("N0", culture)} ₫</strong></p>")
+
+                .AppendLine("<hr />")
+
+                .AppendLine("<h3>Thông tin khách hàng</h3>")
+
+                .AppendLine($"<p>Họ và tên: {enc(detail.Name)}<br/>")
+
+                .AppendLine($"Email: {enc(detail.Email)}<br/>")
+
+                .AppendLine($"Địa chỉ: {enc(detail.Address)}<br/>")
+
+                .AppendLine($"Số điện thoại: {enc(detail.Mobile)}</p>")
+
+                .AppendLine("<hr />")
+
+                .AppendLine("<p>Cảm ơn bạn đã đồng hành cùng CINEVERSE!</p>")
+
+                .AppendLine("<p>Trân trọng,<br/><strong>CINEVERSE</strong></p>")
+
+                .AppendLine(
+                    "<p style='font-size: 15px; color: #777777;'>" +
+                    "Đây là email tự động. Vui lòng không trả lời email này.</p>")
+
+                .AppendLine("</div>");
+
+            var gmail = _config["Email:Address"];
+            var appPassword = _config["Email:AppPassword"];
+
+            try
+            {
+                var emailSent = await EmailServiceNew.SendMailGoogleSmtp(
+                    gmail,
+                    detail.Email,
+                    "CINEVERSE - Xác nhận đơn hàng",
+                    body.ToString(),
+                    gmail,
+                    appPassword);
+
+                if (!emailSent)
+                {
+                    TempData["EmailWarning"] =
+                        "Đơn hàng đã được lưu nhưng chưa thể gửi email xác nhận.";
+                }
+            }
+            catch (Exception)
+            {
+                TempData["EmailWarning"] =
+                    "Đơn hàng đã được lưu nhưng chưa thể gửi email xác nhận.";
+            }
+
+            TempData["OrderPlacedAt"] = orderDate;
+
+            TempData["OrderCompleted"] = true;
+
+            return RedirectToAction(nameof(CheckoutCompleted));
         }
 
+        [HttpGet]
+        [ResponseCache(
+            Duration = 0,
+            Location = ResponseCacheLocation.None,
+            NoStore = true)]
+        public IActionResult CheckoutCompleted()
+        {
+            // Chi hien thi sau khi dat hang thanh cong
+            if (TempData["OrderCompleted"] is not true)
+            {
+                return RedirectToAction(nameof(Index));
+            }
+
+            return View();
+        }
         private bool MovieExists(int id)
         {
             return _context.Movies.Any(e => e.ID == id);
