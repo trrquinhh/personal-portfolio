@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -31,7 +32,7 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
                 .AsNoTracking()
                 .AsQueryable();
 
-            // Tim kiem theo ten the loai
+            // Tìm kiếm theo tên thể loại
             if (!string.IsNullOrWhiteSpace(searchString))
             {
                 searchString = searchString.Trim();
@@ -40,7 +41,7 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
                     g.Name.Contains(searchString));
             }
 
-            // Loc the loai da co phim
+            // Lọc thể loại đã có phim
             if (movieStatus == "hasMovies")
             {
                 genres = genres.Where(g =>
@@ -48,7 +49,7 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
                         m.GenreID == g.ID));
             }
 
-            // Loc the loai chua co phim
+            // Lọc thể loại chưa có phim
             else if (movieStatus == "noMovies")
             {
                 genres = genres.Where(g =>
@@ -56,12 +57,12 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
                         m.GenreID == g.ID));
             }
 
-            // Sap xep theo ten the loai
+            // Sắp xếp theo tên thể loại
             genres = sortOrder == "titleDesc"
                 ? genres.OrderByDescending(g => g.Name)
                 : genres.OrderBy(g => g.Name);
 
-            // Thong ke so luong phim theo the loai
+            // Thống kê số lượng phim theo thể loại
             ViewBag.MovieCounts = await _context.Movies
                 .Where(m => m.GenreID.HasValue)
                 .GroupBy(m => m.GenreID.Value)
@@ -74,7 +75,7 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
                     g => g.GenreId,
                     g => g.Count);
 
-            // Giu lai cac tieu chi da chon
+            // Giữ lại các tiêu chí đã chọn
             ViewBag.SearchString = searchString;
             ViewBag.MovieStatus = movieStatus;
             ViewBag.SortOrder = sortOrder;
@@ -83,6 +84,7 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
         }
 
         // GET: Genres/Details/5
+        [HttpGet]
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -102,12 +104,15 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
         }
 
         // GET: Genres/Create
+        [Authorize(Roles = "Admin")]
+        [HttpGet]
         public IActionResult Create()
         {
             return View();
         }
 
         // POST: Genres/Create
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(
@@ -126,6 +131,8 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
         }
 
         // GET: Genres/Edit/5
+        [Authorize(Roles = "Admin")]
+        [HttpGet]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -144,6 +151,7 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
         }
 
         // POST: Genres/Edit/5
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(
@@ -182,6 +190,8 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
         }
 
         // GET: Genres/Delete/5
+        [Authorize(Roles = "Admin")]
+        [HttpGet]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -201,6 +211,7 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
         }
 
         // POST: Genres/Delete/5
+        [Authorize(Roles = "Admin")]
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)

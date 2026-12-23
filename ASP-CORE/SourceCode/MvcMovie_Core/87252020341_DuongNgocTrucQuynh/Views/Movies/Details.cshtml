@@ -3,7 +3,7 @@
 @{
     ViewData["Title"] = "Chi tiết phim";
 
-    var fromManage = string.Equals(
+    var fromManage = User.IsInRole("Admin") && string.Equals(
         Context.Request.Query["fromManage"].ToString(),
         "true",
         System.StringComparison.OrdinalIgnoreCase);

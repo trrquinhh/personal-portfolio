@@ -2,12 +2,24 @@
 
 @{
     ViewData["Title"] = "Chi tiết thể loại";
+
+    var isAdmin = User.IsInRole("Admin");
 }
 
 <section class="cine-page-heading">
-    <span class="cine-eyebrow">QUẢN LÝ THỂ LOẠI</span>
+
+    <span class="cine-eyebrow">
+        @(isAdmin ? "QUẢN LÝ THỂ LOẠI" : "KHÁM PHÁ THỂ LOẠI")
+    </span>
+
     <h1>Chi tiết thể loại</h1>
-    <p>Xem thông tin danh mục thể loại trong hệ thống.</p>
+
+    <p>
+        @(isAdmin
+            ? "Xem thông tin danh mục thể loại trong hệ thống."
+            : "Khám phá thông tin thể loại phim tại CINEVERSE.")
+    </p>
+
 </section>
 
 <section class="cine-admin-card cine-admin-compact">
@@ -30,11 +42,14 @@
 
     <div class="cine-form-actions">
 
-        <a asp-action="Edit"
-           asp-route-id="@Model.ID"
-           class="btn cine-btn-primary">
-            Chỉnh sửa thể loại
-        </a>
+        @if (isAdmin)
+        {
+            <a asp-action="Edit"
+               asp-route-id="@Model.ID"
+               class="btn cine-btn-primary">
+                Chỉnh sửa thể loại
+            </a>
+        }
 
         <a asp-action="Index"
            class="btn cine-btn-secondary">

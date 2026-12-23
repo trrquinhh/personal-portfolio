@@ -6,6 +6,7 @@ using System.Text;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -30,20 +31,26 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
             _config = config;
         }
 
-        // Lưu file ảnh vào wwwroot/images, trả về đường dẫn để lưu trong CSDL
+        // Lưu file ảnh vào wwwroot/images
         private async Task<string> SaveImageAsync(IFormFile file)
         {
             if (file == null || file.Length == 0) return null;
 
             var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
-            if (!new[] { ".jpg", ".jpeg", ".png", ".gif", ".webp" }.Contains(ext)) return null;
+
+            if (!new[] { ".jpg", ".jpeg", ".png", ".gif", ".webp" }.Contains(ext))
+                return null;
 
             var folder = Path.Combine(_env.WebRootPath, "images");
             Directory.CreateDirectory(folder);
 
             var fileName = Guid.NewGuid().ToString("N") + ext;
-            using var stream = System.IO.File.Create(Path.Combine(folder, fileName));
+
+            using var stream = System.IO.File.Create(
+                Path.Combine(folder, fileName));
+
             await file.CopyToAsync(stream);
+
             return "/images/" + fileName;
         }
 
@@ -69,6 +76,7 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
         }
 
         // GET: Movies/Manage
+        [Authorize(Roles = "Admin")]
         [HttpGet]
         public async Task<IActionResult> Manage(
             string? searchString,
@@ -219,10 +227,10 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
                 return NotFound();
             }
 
-            // Tao slug tu ten phim
+            // Tạo slug từ tên phim
             string movieSlug = GenerateMovieSlug(movie.Title);
 
-            // Chuyen URL cu sang URL co ten phim
+            // Chuyển URL cũ sang URL có tên phim
             if (slug != movieSlug)
             {
                 return RedirectToRoute("movie-details", new
@@ -236,7 +244,7 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
             return View(movie);
         }
 
-        // Chuan hoa ten phim cho URL
+        // Chuẩn hóa tên phim cho URL
         private static string GenerateMovieSlug(string title)
         {
             string normalized = title
@@ -265,8 +273,8 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
 
                 var allowedExtensions = new[]
                 {
-            ".jpg", ".jpeg", ".png", ".gif", ".webp"
-        };
+                    ".jpg", ".jpeg", ".png", ".gif", ".webp"
+                };
 
                 if (movie.PictureUpload.Length == 0 ||
                     !allowedExtensions.Contains(extension))
@@ -316,6 +324,7 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
         }
 
         // Thêm nhanh thể loại từ biểu mẫu phim
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> CreateGenreQuick(string name)
@@ -369,6 +378,7 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
         }
 
         // GET: Movies/Create
+        [Authorize(Roles = "Admin")]
         [HttpGet]
         public IActionResult Create()
         {
@@ -379,6 +389,7 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
         }
 
         // POST: Movies/Create
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Movie movie)
@@ -395,6 +406,7 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
                     ?? "/images/no-image.jpg";
 
                 _context.Add(movie);
+
                 await _context.SaveChangesAsync();
 
                 return RedirectToAction(nameof(Manage));
@@ -407,6 +419,7 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
         }
 
         // GET: Movies/Edit/5
+        [Authorize(Roles = "Admin")]
         [HttpGet]
         public async Task<IActionResult> Edit(int? id)
         {
@@ -432,6 +445,7 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
         }
 
         // POST: Movies/Edit/5
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, Movie movie)
@@ -499,6 +513,8 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
         }
 
         // GET: Movies/Delete/5
+        [Authorize(Roles = "Admin")]
+        [HttpGet]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -509,6 +525,7 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
             var movie = await _context.Movies
                 .Include(m => m.GenreObj)
                 .FirstOrDefaultAsync(m => m.ID == id);
+
             if (movie == null)
             {
                 return NotFound();
@@ -518,6 +535,7 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
         }
 
         // POST: Movies/Delete/5
+        [Authorize(Roles = "Admin")]
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
@@ -529,7 +547,7 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
                 return NotFound();
             }
 
-            // Bao ve lich su hoa don
+            // Bảo vệ lịch sử hóa đơn
             bool hasOrders = await _context.ChiTietHoaDons
                 .AnyAsync(x => x.MaMovie == id);
 
@@ -546,6 +564,7 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
             return RedirectToAction(nameof(Manage));
         }
 
+        // Hiển thị giỏ hàng
         [HttpGet]
         public IActionResult Cart()
         {
@@ -554,7 +573,7 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
             return View("AddToCart", hoaDon);
         }
 
-
+        // Thêm sản phẩm vào giỏ hàng
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> AddToCart(int id, int quantity = 1)
@@ -562,6 +581,7 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
             if (quantity < 1 || quantity > 99)
             {
                 TempData["CartError"] = "Số lượng phải từ 1 đến 99.";
+
                 return RedirectToAction(nameof(Details), new { id });
             }
 
@@ -612,7 +632,7 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
             return RedirectToAction(nameof(Details), new { id });
         }
 
-
+        // Mua ngay
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> BuyNow(int id, int quantity = 1)
@@ -620,6 +640,7 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
             if (quantity < 1 || quantity > 99)
             {
                 TempData["CartError"] = "Số lượng phải từ 1 đến 99.";
+
                 return RedirectToAction(nameof(Details), new { id });
             }
 
@@ -649,6 +670,7 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
             });
         }
 
+        // Hủy mua ngay
         [HttpPost]
         [ValidateAntiForgeryToken]
         public IActionResult CancelBuyNow()
@@ -710,33 +732,41 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
             });
         }
 
+        // Xóa sản phẩm khỏi giỏ hàng
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult RemoveFromCart(int maMovies)
         {
             // Lấy giỏ hàng từ Session
             var hoaDon = HttpContext.Session.Get<HoaDon>("HoaDon");
 
-            // Tìm sản phẩm cần xóa khỏi giỏ hàng
-            var chiTietHoaDon = hoaDon.ChiTietHoaDons
-                .Where(x => x.MaMovie == maMovies)
-                .FirstOrDefault();
+            // Kiểm tra giỏ hàng có tồn tại hay không
+            if (hoaDon?.ChiTietHoaDons == null)
+            {
+                return RedirectToAction(nameof(Cart));
+            }
 
-            // Xóa sản phẩm nếu tồn tại trong giỏ hàng
+            // Tìm sản phẩm cần xóa
+            var chiTietHoaDon = hoaDon.ChiTietHoaDons
+                .FirstOrDefault(x => x.MaMovie == maMovies);
+
+            // Xóa sản phẩm nếu tồn tại
             if (chiTietHoaDon != null)
             {
                 hoaDon.ChiTietHoaDons.Remove(chiTietHoaDon);
             }
 
-            // Tính lại tổng tiền sau khi xóa sản phẩm
+            // Tính lại tổng tiền
             hoaDon.TongTien = hoaDon.ChiTietHoaDons
                 .Sum(x => x.SoLuong * x.MovieObj.Price);
 
             // Cập nhật giỏ hàng trong Session
             HttpContext.Session.Set<HoaDon>("HoaDon", hoaDon);
 
-            // Chuyển về trang giỏ hàng
             return RedirectToAction(nameof(Cart));
         }
 
+        // Hiển thị trang thanh toán
         [HttpGet]
         public ActionResult Checkout(bool buyNow = false)
         {
@@ -757,6 +787,7 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
             return View(new ShippingDetail());
         }
 
+        // Xử lý thanh toán
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<ActionResult> Checkout(
@@ -782,8 +813,7 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
                 return View(detail);
             }
 
-            // Kiem tra lai san pham va gia tu CSDL
-
+            // Kiểm tra lại sản phẩm và giá từ CSDL
             foreach (var ct in hoaDon.ChiTietHoaDons)
             {
                 var movie = await _context.Movies.FindAsync(ct.MaMovie);
@@ -812,8 +842,7 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
             hoaDon.TongTien = hoaDon.ChiTietHoaDons
                 .Sum(x => x.SoLuong * x.MovieObj.Price);
 
-            // Luu don hang vao CSDL Somee
-
+            // Lưu đơn hàng vào CSDL Somee
             var order = new HoaDon
             {
                 NgayLap = DateTime.UtcNow.AddHours(7),
@@ -829,8 +858,9 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
                 });
             }
 
-            order.MaKhachHang = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            
+            order.MaKhachHang =
+                User.FindFirstValue(ClaimTypes.NameIdentifier);
+
             _context.HoaDons.Add(order);
 
             detail.ReleaseDate = order.NgayLap;
@@ -839,12 +869,10 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
 
             await _context.SaveChangesAsync();
 
-            // Chi xoa Session cua don hang vua thanh toan
-
+            // Chỉ xóa Session của đơn hàng vừa thanh toán
             HttpContext.Session.Remove(sessionKey);
 
             // Soạn email xác nhận đơn hàng
-
             var culture =
                 System.Globalization.CultureInfo.GetCultureInfo("vi-VN");
 
@@ -954,6 +982,7 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
             return RedirectToAction(nameof(CheckoutCompleted));
         }
 
+        // Hiển thị trang thanh toán thành công
         [HttpGet]
         [ResponseCache(
             Duration = 0,
@@ -961,7 +990,7 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
             NoStore = true)]
         public IActionResult CheckoutCompleted()
         {
-            // Chi hien thi sau khi dat hang thanh cong
+            // Chỉ hiển thị sau khi đặt hàng thành công
             if (TempData["OrderCompleted"] is not true)
             {
                 return RedirectToAction(nameof(Index));
@@ -969,6 +998,7 @@ namespace _87252020341_DuongNgocTrucQuynh.Controllers
 
             return View();
         }
+
         private bool MovieExists(int id)
         {
             return _context.Movies.Any(e => e.ID == id);

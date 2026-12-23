@@ -1,7 +1,11 @@
 @model IEnumerable<_87252020341_DuongNgocTrucQuynh.Models.Genre>
 
 @{
-    ViewData["Title"] = "Quản lý thể loại";
+    var isAdmin = User.IsInRole("Admin");
+
+    ViewData["Title"] = isAdmin
+        ? "Quản lý thể loại"
+        : "Thể loại phim";
 
     var movieStatus = ViewBag.MovieStatus as string ?? "";
 
@@ -18,13 +22,15 @@
 <section class="cine-page-heading">
 
     <span class="cine-eyebrow">
-        QUẢN LÝ THỂ LOẠI
+        @(isAdmin ? "QUẢN LÝ THỂ LOẠI" : "KHÁM PHÁ THỂ LOẠI")
     </span>
 
     <h1>Thể loại phim</h1>
 
     <p>
-        Quản lý danh mục thể loại trong hệ thống CINEVERSE.
+        @(isAdmin
+            ? "Quản lý danh mục thể loại trong hệ thống CINEVERSE."
+            : "Khám phá các thể loại phim đa dạng tại CINEVERSE.")
     </p>
 
 </section>
@@ -150,12 +156,15 @@
 
         </div>
 
-        <a asp-action="Create"
-           class="btn cine-btn-primary">
+        @if (isAdmin)
+        {
+            <a asp-action="Create"
+               class="btn cine-btn-primary">
 
-            + Thêm thể loại
+                + Thêm thể loại
 
-        </a>
+            </a>
+        }
 
     </div>
 
@@ -183,7 +192,14 @@
             {
                 <h3>Chưa có thể loại</h3>
 
-                <p>Hãy thêm thể loại mới để bắt đầu.</p>
+                @if (isAdmin)
+                {
+                    <p>Hãy thêm thể loại mới để bắt đầu.</p>
+                }
+                else
+                {
+                    <p>Danh mục thể loại đang được cập nhật.</p>
+                }
             }
 
         </div>
@@ -211,7 +227,7 @@
                         </th>
 
                         <th scope="col">
-                            Thao tác
+                            @(isAdmin ? "Thao tác" : "Thông tin")
                         </th>
 
                     </tr>
@@ -260,21 +276,24 @@
 
                                     </a>
 
-                                    <a asp-action="Edit"
-                                       asp-route-id="@item.ID"
-                                       class="btn cine-btn-primary">
+                                    @if (isAdmin)
+                                    {
+                                        <a asp-action="Edit"
+                                           asp-route-id="@item.ID"
+                                           class="btn cine-btn-primary">
 
-                                        Chỉnh sửa
+                                            Chỉnh sửa
 
-                                    </a>
+                                        </a>
 
-                                    <a asp-action="Delete"
-                                       asp-route-id="@item.ID"
-                                       class="btn btn-outline-danger">
+                                        <a asp-action="Delete"
+                                           asp-route-id="@item.ID"
+                                           class="btn btn-outline-danger">
 
-                                        Xóa
+                                            Xóa
 
-                                    </a>
+                                        </a>
+                                    }
 
                                 </div>
 

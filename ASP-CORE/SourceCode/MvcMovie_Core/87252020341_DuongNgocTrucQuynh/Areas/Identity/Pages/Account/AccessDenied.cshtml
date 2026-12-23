@@ -1,0 +1,71 @@
+@page
+@attribute [Microsoft.AspNetCore.Authorization.AllowAnonymous]
+
+@{
+    ViewData["Title"] = "Từ chối truy cập";
+}
+
+<section class="cine-page-heading text-center">
+
+    <span class="cine-eyebrow">
+        CINEVERSE
+    </span>
+
+    <h1>Từ chối truy cập</h1>
+
+    <p>Bạn không có quyền truy cập vào trang này.</p>
+
+</section>
+
+<section class="cine-admin-card cine-admin-compact mx-auto text-center">
+
+    <svg xmlns="http://www.w3.org/2000/svg"
+         width="56"
+         height="56"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="#e16a83"
+         stroke-width="1.5"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         class="mb-3"
+         aria-hidden="true">
+
+        <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z" />
+        <path d="M12 8v4" />
+        <path d="M12 16h.01" />
+
+    </svg>
+
+    <h2 class="cine-form-heading">
+        Quyền truy cập bị giới hạn
+    </h2>
+
+    <p class="cine-form-hint">
+        Chức năng này chỉ dành cho tài khoản có quyền phù hợp.
+        Bạn vẫn có thể tiếp tục khám phá và mua phim tại CINEVERSE.
+    </p>
+
+    <div class="cine-form-actions justify-content-center">
+
+        <a asp-area=""
+           asp-controller="Home"
+           asp-action="Index"
+           class="btn cine-btn-primary">
+
+            Quay về trang chủ
+
+        </a>
+
+        <a asp-area=""
+           asp-controller="Movies"
+           asp-action="Index"
+           class="btn cine-btn-secondary">
+
+            Khám phá phim
+
+        </a>
+
+    </div>
+
+</section>

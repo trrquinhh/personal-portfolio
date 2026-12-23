@@ -4851,6 +4851,15 @@ header {
     white-space: normal;
 }
 
+/* Hien thi ten the loai trong bang danh sach the loai */
+.cine-admin-table:not(.cine-manage-movie-table) .cine-genre-tag {
+    font-size: 16px;
+    background: transparent;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+}
+
 /* 8. Poster thu nho */
 
 .cine-manage-poster {
