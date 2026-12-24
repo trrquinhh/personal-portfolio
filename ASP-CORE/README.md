@@ -526,6 +526,7 @@ Trong quá trình phát triển và triển khai dự án, các biện pháp b�
 - Chưa thực hiện kiểm thử bảo mật và hiệu năng chuyên sâu.
 - Website sử dụng gói hosting miễn phí nên còn giới hạn về tài nguyên và hiển thị quảng cáo của nhà cung cấp.
 - Chứng chỉ SSL cần được gia hạn thủ công theo thời hạn của nhà cung cấp.
+- Dự án biên dịch thành công, không có lỗi (0 Error). Tuy nhiên, vẫn còn cảnh báo bảo mật mức độ thấp (NU1901) liên quan đến hai thư viện phụ thuộc NuGet.Packaging và NuGet.Protocol phiên bản 6.12.1.
 
 ### 10.2. Định hướng phát triển
 
