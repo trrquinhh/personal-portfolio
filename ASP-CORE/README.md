@@ -1,11 +1,22 @@
 
 # Bài tập cá nhân ASP.NET Core MVC
 
+## CINEVERSE – The Universe of Movies
+
+**Mỗi bộ phim, một thế giới mới.**
+
+- Website trực tuyến: [CINEVERSE](https://cineverse87252020341.somee.com/)
+- Mã nguồn: [GitHub – ASP-CORE](https://github.com/trrquinhh/personal-portfolio/tree/main/ASP-CORE)
+- Trạng thái: Đã triển khai thành công trên Somee Hosting bằng HTTPS.
+
 ## 1. Thông tin sinh viên
 
 - Họ và tên: Dương Ngọc Trúc Quỳnh
 - MSSV: 87252020341
 - Lớp học phần: 26C3INF50902701
+- Học phần: Phát triển ứng dụng Web
+- Giảng viên: TS. Nguyễn Mạnh Tuấn
+- Trường: Đại học Kinh tế Thành phố Hồ Chí Minh (UEH)
 
 ## 2. Công nghệ sử dụng
 
@@ -23,55 +34,65 @@
 - SQL Server (MSSQL Extension)
 - Git và GitHub
 - Somee Hosting
+- SSL/TLS – Let's Encrypt
 
 ## 3. Tiến độ thực hiện
 
 - [x] Mục 1 – Chuẩn bị môi trường
 - [x] Mục 2 – Tạo dự án ASP MVC
-- [x] Mục 3 – Tạo CSDL trong Somee.com
-- [x] Mục 4 – Kết nối CSDL và ASP MVC
+- [x] Mục 3 – Tạo cơ sở dữ liệu trong Somee.com
+- [x] Mục 4 – Kết nối cơ sở dữ liệu và ASP MVC
 - [x] Mục 5 – Tạo Model và Scaffold
 - [x] Mục 6 – Tạo Controller cho Genre
 - [x] Mục 7 – Tải lên và hiển thị hình ảnh phim
 - [x] Mục 8 – Chức năng giỏ hàng (Shopping Cart)
 - [x] Mục 9 – Xử lý Checkout
+- [x] Mục 10 – Publish trang Web lên Somee
+- [x] Mục 11 – Xử lý các lỗi phát sinh trong quá trình thực hiện
+- [x] Mục 12 – Hoàn thiện nội dung và giao diện website
+- [ ] Mục 13 – Hoàn thiện repository GitHub
+- [ ] Mục 14 – Hoàn thiện báo cáo
+- [ ] Mục 15 – Nộp bài trên LMS
 
 ## 4. Giới thiệu website
 
-### CINEVERSE – The Universe of Movies
+### 4.1. Tổng quan
 
-**Mỗi bộ phim, một thế giới mới.**
+CINEVERSE là website thương mại điện tử kinh doanh sản phẩm phim, được xây dựng bằng ASP.NET Core MVC trong khuôn khổ bài tập cá nhân học phần Phát triển ứng dụng Web.
 
-CINEVERSE là website thương mại điện tử kinh doanh sản phẩm phim, được xây dựng bằng ASP.NET Core MVC trong khuôn khổ bài tập cá nhân môn Phát triển ứng dụng thương mại điện tử.
+Website hỗ trợ người dùng khám phá phim, tìm kiếm và lựa chọn sản phẩm, quản lý giỏ hàng, thực hiện đặt hàng và nhận email xác nhận.
 
-Website hướng đến việc xây dựng một không gian mua sắm sản phẩm điện ảnh trực tuyến, hỗ trợ người dùng khám phá phim, lựa chọn sản phẩm, quản lý giỏ hàng và thực hiện đặt hàng.
+Hệ thống đồng thời cung cấp chức năng quản trị phim và thể loại dành riêng cho tài khoản có quyền Admin.
 
-### Mục tiêu dự án
+### 4.2. Mục tiêu dự án
 
 - Vận dụng mô hình MVC vào phát triển ứng dụng web.
 - Kết nối và quản lý dữ liệu bằng SQL Server và Entity Framework Core.
 - Xây dựng các chức năng cơ bản của website thương mại điện tử.
-- Tích hợp chức năng xác thực người dùng và gửi email xác nhận đơn hàng.
+- Tích hợp xác thực và phân quyền người dùng.
+- Tích hợp chức năng gửi email.
 - Cá nhân hóa giao diện và nội dung website.
+- Cải thiện trải nghiệm người dùng trên máy tính và thiết bị di động.
 - Thực hành quản lý mã nguồn bằng Git và GitHub.
-- Triển khai ứng dụng web lên môi trường hosting thực tế.
+- Triển khai ứng dụng lên môi trường hosting thực tế.
 
-### Phong cách thiết kế
+### 4.3. Phong cách thiết kế
 
 - Thương hiệu: CINEVERSE.
 - Chủ đề: Điện ảnh hiện đại, cao cấp.
 - Màu sắc chủ đạo: Đen và đỏ rượu vang.
+- Thông điệp: Mỗi bộ phim, một thế giới mới.
+- Ngôn ngữ chính: Tiếng Việt.
 - Định hướng giao diện: Trực quan, nhất quán và thân thiện với người dùng.
-- Ngôn ngữ hướng đến: Tiếng Việt.
 
-### Bảng màu thương hiệu
+### 4.4. Bảng màu nhận diện thương hiệu
 
-| Màu sắc | Mã màu | Vai trò |
+| Màu sắc | Mã màu tham khảo | Vai trò |
 | --- | --- | --- |
 | Đen | #101014 | Màu nền thương hiệu |
 | Đỏ rượu vang | #801B35 | Màu chủ đạo |
 | Đỏ nhấn | #D34B66 | Điểm nhấn giao diện |
-| Trắng ngà | #F7F4F5 | Nền nội dung và chữ sáng |
+| Trắng ngà | #F7F4F5 | Nội dung và chữ sáng |
 | Xám nhạt | #B4ABB1 | Nội dung phụ |
 
 ## 5. Chức năng đã thực hiện
@@ -80,78 +101,147 @@ Website hướng đến việc xây dựng một không gian mua sắm sản ph�
 
 - Đăng ký tài khoản người dùng.
 - Đăng nhập và đăng xuất.
-- Xác nhận tài khoản.
+- Xác nhận tài khoản qua email.
+- Gửi lại email xác nhận tài khoản.
+- Quên mật khẩu và đặt lại mật khẩu qua email.
+- Thay đổi mật khẩu.
+- Quản lý thông tin tài khoản.
+- Việt hóa các trang tài khoản và thông báo kiểm tra dữ liệu chính.
+- Hỗ trợ hiển thị hoặc ẩn mật khẩu trong biểu mẫu.
 - Sử dụng ASP.NET Core Identity để quản lý thông tin xác thực.
 
-### 5.2. Quản lý phim
+### 5.2. Phân quyền người dùng
 
-- Hiển thị danh sách phim.
+| Chức năng | Khách chưa đăng nhập | Khách hàng | Admin |
+| --- | --- | --- | --- |
+| Xem danh sách phim | Có | Có | Có |
+| Tìm kiếm, lọc và sắp xếp phim | Có | Có | Có |
+| Xem chi tiết phim | Có | Có | Có |
+| Xem danh sách và chi tiết thể loại | Có | Có | Có |
+| Sử dụng giỏ hàng | Có | Có | Có |
+| Đặt hàng | Có | Có | Có |
+| Quản lý tài khoản cá nhân | Không | Có | Có |
+| Truy cập trang quản lý phim | Không | Không | Có |
+| Thêm, sửa và xóa phim | Không | Không | Có |
+| Thêm, sửa và xóa thể loại | Không | Không | Có |
+
+Hệ thống sử dụng ASP.NET Core Identity Roles và thuộc tính Authorize để kiểm soát quyền truy cập các chức năng quản trị.
+
+Các nút quản trị được hiển thị phù hợp với quyền của người dùng. Khi truy cập chức năng không được cấp quyền, hệ thống chuyển hướng đến trang đăng nhập hoặc trang từ chối truy cập.
+
+### 5.3. Quản lý phim
+
+- Hiển thị danh sách phim dưới dạng lưới.
+- Hiển thị trang quản lý phim dưới dạng bảng.
 - Thêm phim mới.
 - Chỉnh sửa thông tin phim.
 - Xem chi tiết phim.
-- Xóa phim.
+- Xóa phim chưa phát sinh chi tiết hóa đơn.
 - Kiểm tra tính hợp lệ của dữ liệu.
-- Hiển thị thông tin thể loại, giá bán, ngày phát hành và xếp hạng.
+- Hiển thị poster, thể loại, giá bán, ngày khởi chiếu và xếp hạng.
+- Hỗ trợ xếp hạng bằng giá trị thập phân.
+- Sử dụng URL thân thiện cho trang chi tiết phim.
+- Hỗ trợ thêm nhanh thể loại khi tạo phim.
 
-### 5.3. Quản lý thể loại
+### 5.4. Tìm kiếm, lọc và sắp xếp phim
+
+- Tìm kiếm phim theo tên.
+- Lọc phim theo thể loại.
+- Lọc phim theo năm khởi chiếu.
+- Lọc phim theo khoảng giá.
+- Lọc phim theo mức đánh giá.
+- Sắp xếp danh sách phim.
+- Áp dụng và xóa bộ lọc.
+- Hiển thị số lượng phim tương ứng với kết quả.
+
+### 5.5. Quản lý thể loại
 
 - Hiển thị danh sách thể loại phim.
+- Xem chi tiết thể loại.
 - Thêm thể loại mới.
 - Chỉnh sửa thể loại.
-- Xem chi tiết thể loại.
-- Xóa thể loại.
+- Xóa thể loại theo điều kiện dữ liệu.
 - Liên kết phim với thể loại tương ứng.
+- Giới hạn chức năng thêm, sửa và xóa cho tài khoản Admin.
 
-### 5.4. Quản lý hình ảnh
+### 5.6. Quản lý hình ảnh
 
 - Tải hình ảnh phim từ máy tính.
 - Tạo tên file hình ảnh tự động.
+- Kiểm tra định dạng hình ảnh tải lên.
 - Lưu hình ảnh trong thư mục wwwroot/images.
 - Lưu đường dẫn hình ảnh vào cơ sở dữ liệu.
 - Sử dụng hình ảnh mặc định khi chưa có poster.
 - Giữ nguyên hình ảnh hiện tại khi chỉnh sửa phim mà không chọn ảnh mới.
 - Hiển thị poster phim trực tiếp trên website.
 
-### 5.5. Giỏ hàng
+### 5.7. Giỏ hàng
 
 - Thêm phim vào giỏ hàng.
-- Cập nhật số lượng sản phẩm khi thêm phim.
+- Lựa chọn và cập nhật số lượng sản phẩm.
 - Hiển thị đơn giá và thành tiền.
 - Tính tổng giá trị giỏ hàng.
 - Xóa sản phẩm khỏi giỏ hàng.
 - Lưu thông tin giỏ hàng bằng Session.
 - Hiển thị thông tin tóm tắt giỏ hàng trên thanh điều hướng.
+- Đồng bộ số lượng và tổng tiền giữa giỏ hàng và thanh điều hướng.
+- Vô hiệu hóa nút thanh toán khi giỏ hàng trống.
+- Kiểm soát truy cập trực tiếp vào trang thanh toán khi không có đơn hàng hợp lệ.
 - Tiếp tục mua sắm hoặc chuyển đến trang đặt hàng.
 
-### 5.6. Đặt hàng (Checkout)
+### 5.8. Mua ngay và đặt hàng (Checkout)
 
+- Hỗ trợ chức năng Mua ngay độc lập với giỏ hàng thông thường.
 - Hiển thị biểu mẫu nhập thông tin giao hàng.
 - Kiểm tra tính hợp lệ của dữ liệu khách hàng.
+- Hiển thị thông tin sản phẩm và tổng giá trị đơn hàng.
 - Tiếp nhận và xử lý thông tin đặt hàng.
 - Lưu thông tin giao hàng vào cơ sở dữ liệu.
 - Lưu hóa đơn và chi tiết hóa đơn.
+- Ghi nhận mã tài khoản đối với khách hàng đã đăng nhập.
+- Hỗ trợ đặt hàng khi chưa đăng nhập.
+- Ghi nhận thời điểm lập đơn hàng.
 - Hiển thị thông báo đặt hàng thành công.
-- Xóa dữ liệu giỏ hàng sau khi hoàn thành đặt hàng.
+- Xóa dữ liệu giỏ hàng tương ứng sau khi hoàn thành đặt hàng.
 
-### 5.7. Gửi email xác nhận đơn hàng
+### 5.9. Gửi email
 
 - Tích hợp Gmail SMTP.
 - Sử dụng Gmail App Password để xác thực.
+- Gửi email xác nhận tài khoản.
+- Gửi email hỗ trợ đặt lại mật khẩu.
 - Gửi email xác nhận đơn hàng tự động.
 - Hiển thị thông tin sản phẩm và tổng giá trị đơn hàng trong email.
-- Cung cấp thông tin giao hàng trong nội dung email.
+- Cung cấp thông tin giao hàng trong nội dung email xác nhận đơn hàng.
 - Hỗ trợ nội dung HTML và mã hóa UTF-8.
 - Xử lý ngoại lệ trong quá trình gửi email.
 
-### 5.8. Giao diện và nhận diện thương hiệu
+### 5.10. Giao diện và trải nghiệm người dùng
 
 - Xây dựng nhận diện thương hiệu CINEVERSE.
 - Thiết kế lại Header và Footer.
 - Sử dụng màu đen và đỏ rượu vang làm chủ đạo.
-- Việt hóa các nội dung chính trên thanh điều hướng.
-- Hiển thị danh sách phim theo dạng lưới Bootstrap.
+- Việt hóa các nội dung chính trên website.
+- Đồng bộ giao diện trang phim, thể loại, tài khoản, giỏ hàng và thanh toán.
+- Cải thiện bố cục, màu sắc, kiểu chữ và nút bấm.
+- Hỗ trợ giao diện Responsive trên máy tính và thiết bị di động.
+- Thiết kế trang từ chối truy cập bằng tiếng Việt.
 - Hiển thị MSSV, họ tên và lớp học phần tại Footer.
 - Sử dụng năm bản quyền tự động.
+
+### 5.11. Nội dung website
+
+Website đã được bổ sung 12 sản phẩm phim và 5 thể loại.
+
+Các thể loại phim:
+
+- Khoa học viễn tưởng.
+- Hành động.
+- Tâm lý – Xã hội.
+- Kinh dị.
+- Tội phạm – Trinh thám.
+
+Các sản phẩm được bổ sung poster, tên phim, nội dung mô tả, thể loại, ngày khởi chiếu, giá bán và xếp hạng phù hợp với dữ liệu minh họa của bài tập.
 
 ## 6. Cơ sở dữ liệu
 
@@ -184,6 +274,9 @@ Ngoài ra, cơ sở dữ liệu còn bao gồm các bảng hỗ trợ xác thự
 - Một thể loại có thể chứa nhiều phim.
 - Một hóa đơn có thể chứa nhiều chi tiết hóa đơn.
 - Một phim có thể xuất hiện trong nhiều chi tiết hóa đơn.
+- Một tài khoản có thể được gán nhiều vai trò.
+- Một vai trò có thể được gán cho nhiều tài khoản.
+- Hóa đơn của khách hàng đã đăng nhập được ghi nhận mã tài khoản thông qua thuộc tính MaKhachHang.
 
 ### 6.4. Quản lý dữ liệu
 
@@ -195,8 +288,11 @@ Các migration đã thực hiện:
 - Movie
 - HoaDon
 - Shipping
+- UpdateCustomerId
 
-Dữ liệu được lưu trữ tập trung trên SQL Server của Somee và được kiểm tra trực tiếp thông qua tiện ích MSSQL trong Visual Studio Code.
+Migration UpdateCustomerId được bổ sung để điều chỉnh kiểu dữ liệu của MaKhachHang, phù hợp với mã tài khoản của ASP.NET Core Identity.
+
+Dữ liệu được lưu trữ tập trung trên SQL Server của Somee. Ứng dụng trên localhost và ứng dụng đã triển khai sử dụng cơ sở dữ liệu trực tuyến được cấu hình tương ứng.
 
 ## 7. Mã nguồn và cấu trúc dự án
 
@@ -214,114 +310,184 @@ Dữ liệu được lưu trữ tập trung trên SQL Server của Somee và đ�
 
 [Truy cập thư mục bài tập ASP-CORE](https://github.com/trrquinhh/personal-portfolio/tree/main/ASP-CORE)
 
-### 7.3. Cấu trúc mã nguồn chính
+### 7.3. Cấu trúc thư mục bài tập khi hoàn thiện
 
-    ASP-CORE/
-    ├── README.md
-    └── SourceCode/
-        └── MvcMovie_Core/
-            └── 87252020341_DuongNgocTrucQuynh/
-                ├── Controllers/
-                ├── Data/
-                ├── Extension/
-                ├── Migrations/
-                ├── Models/
-                ├── Properties/
-                ├── Views/
-                ├── wwwroot/
-                │   ├── css/
-                │   ├── images/
-                │   ├── js/
-                │   └── lib/
-                ├── Program.cs
-                └── appsettings.example.json
+```text
+ASP-CORE/
+├── README.md
+├── Report/
+│   ├── BaiTap_CaNhan_ASP_CORE_LMS.docx
+│   └── images/
+└── SourceCode/
+    └── MvcMovie_Core/
+        └── 87252020341_DuongNgocTrucQuynh/
+            ├── Areas/
+            │   └── Identity/
+            ├── Controllers/
+            ├── Data/
+            ├── Extension/
+            ├── Migrations/
+            ├── Models/
+            ├── Properties/
+            ├── Views/
+            ├── wwwroot/
+            │   ├── css/
+            │   ├── images/
+            │   ├── js/
+            │   └── lib/
+            ├── Program.cs
+            ├── appsettings.example.json
+            └── 87252020341_DuongNgocTrucQuynh.csproj
+```
 
 ### 7.4. Vai trò các thành phần
 
 | Thành phần | Vai trò |
 | --- | --- |
+| Report | Lưu báo cáo và hình ảnh minh chứng |
+| Areas/Identity | Quản lý giao diện và chức năng tài khoản |
 | Controllers | Tiếp nhận yêu cầu và xử lý nghiệp vụ |
 | Models | Định nghĩa cấu trúc dữ liệu |
 | Views | Xây dựng giao diện người dùng |
 | Data | Quản lý kết nối và truy xuất cơ sở dữ liệu |
-| Extension | Chứa các lớp hỗ trợ Session và gửi email |
+| Extension | Chứa các lớp hỗ trợ Session, gửi email và Việt hóa Identity |
 | Migrations | Quản lý thay đổi cấu trúc cơ sở dữ liệu |
 | Properties | Chứa cấu hình khởi chạy dự án |
 | wwwroot | Lưu trữ CSS, JavaScript, hình ảnh và thư viện |
 | Program.cs | Cấu hình dịch vụ và khởi tạo ứng dụng |
 | appsettings.example.json | Cung cấp cấu hình ứng dụng mẫu |
+| .csproj | Quản lý cấu hình dự án và các thư viện phụ thuộc |
 
 ## 8. Cấu hình và hướng dẫn chạy dự án
 
 ### 8.1. Yêu cầu môi trường
 
-- .NET SDK tương thích với .NET 10.
+- .NET 10 SDK.
 - Visual Studio Code.
 - C# Extension hoặc C# Dev Kit.
-- SQL Server.
-- Entity Framework Core CLI.
+- SQL Server hoặc cơ sở dữ liệu SQL Server trực tuyến.
+- Entity Framework Core CLI tương thích.
 - Git.
 
-### 8.2. Cấu hình cơ sở dữ liệu
+### 8.2. Tải mã nguồn
 
-File appsettings.example.json cung cấp cấu hình kết nối cơ sở dữ liệu mẫu.
+```bash
+git clone https://github.com/trrquinhh/personal-portfolio.git
+```
 
-Sao chép file này thành appsettings.json và cập nhật thông tin kết nối SQL Server phù hợp trước khi chạy ứng dụng.
+Di chuyển đến thư mục dự án:
 
-### 8.3. Cấu hình gửi email
+```bash
+cd personal-portfolio/ASP-CORE/SourceCode/MvcMovie_Core/87252020341_DuongNgocTrucQuynh
+```
 
-Bổ sung thông tin tài khoản Gmail và App Password trong phần Email của file appsettings.json để sử dụng chức năng gửi email xác nhận đơn hàng.
+### 8.3. Cấu hình cơ sở dữ liệu
 
-Cấu trúc cấu hình mẫu:
+Sao chép file appsettings.example.json thành appsettings.json.
 
-    "Email": {
-        "Address": "your-email@example.com",
-        "AppPassword": "YOUR_APP_PASSWORD"
-    }
+Cập nhật chuỗi kết nối SQL Server phù hợp trong phần ConnectionStrings.
 
-Thông tin tài khoản và mật khẩu ứng dụng thực tế không được đưa lên GitHub.
+Cấu trúc cấu hình tham khảo:
 
-### 8.4. Khôi phục thư viện
+```json
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "YOUR_SQL_SERVER_CONNECTION_STRING"
+  }
+}
+```
 
-Mở Terminal tại thư mục dự án và thực hiện:
+Không sử dụng thông tin kết nối mẫu để truy cập cơ sở dữ liệu thực tế.
 
-    dotnet restore
+### 8.4. Cấu hình gửi email
 
-### 8.5. Cập nhật cơ sở dữ liệu
+Bổ sung thông tin tài khoản Gmail và App Password trong phần Email của file appsettings.json.
+
+```json
+{
+  "Email": {
+    "Address": "your-email@example.com",
+    "AppPassword": "YOUR_APP_PASSWORD"
+  }
+}
+```
+
+Thông tin tài khoản, mật khẩu và chuỗi kết nối thực tế không được đưa lên GitHub.
+
+### 8.5. Khôi phục thư viện
+
+```bash
+dotnet restore
+```
+
+### 8.6. Cập nhật cơ sở dữ liệu
 
 Sau khi cấu hình chuỗi kết nối phù hợp, thực hiện lệnh sau nếu cơ sở dữ liệu chưa được cập nhật migration:
 
-    dotnet ef database update
+```bash
+dotnet ef database update
+```
 
-### 8.6. Biên dịch dự án
+Chỉ thực hiện trên cơ sở dữ liệu mà người chạy dự án có quyền quản lý.
 
-    dotnet build
+### 8.7. Biên dịch dự án
 
-### 8.7. Chạy ứng dụng
+```bash
+dotnet build
+```
+
+### 8.8. Chạy ứng dụng
 
 Khởi chạy ứng dụng bằng HTTPS:
 
-    dotnet run --launch-profile https
+```bash
+dotnet run --launch-profile https
+```
 
 Địa chỉ truy cập trên môi trường localhost:
 
-https://localhost:7276
+- HTTPS: https://localhost:7276
+- HTTP: http://localhost:5253
 
-Nếu sử dụng cấu hình HTTP:
+Ưu tiên sử dụng HTTPS trong quá trình phát triển và kiểm thử.
 
-http://localhost:5253
+### 8.9. Publish ứng dụng
 
-Ưu tiên sử dụng HTTPS trong quá trình phát triển và kiểm thử các chức năng liên quan đến tài khoản và thông tin khách hàng.
+```bash
+dotnet publish -c Release -o ./publish
+```
 
-### 8.8. Triển khai website
+Sau khi publish thành công, nén các file và thư mục bên trong thư mục publish để chuẩn bị triển khai lên hosting.
 
-- Nền tảng triển khai dự kiến: Somee Hosting.
-- Trạng thái triển khai: Chưa hoàn thành.
-- Địa chỉ website trực tuyến: Sẽ cập nhật sau khi triển khai thành công.
+Không đưa thư mục publish hoặc file nén chứa thông tin cấu hình thực tế lên GitHub.
+
+### 8.10. Triển khai website
+
+- Nền tảng triển khai: Somee Hosting.
+- Trạng thái: Đã triển khai thành công.
+- Cơ sở dữ liệu: SQL Server trên Somee.
+- Chứng chỉ SSL: Let's Encrypt.
+- Giao thức truy cập ưu tiên: HTTPS.
+
+Website trực tuyến:
+
+**https://cineverse87252020341.somee.com/**
+
+Ứng dụng đã được publish và tải lên Somee Hosting. Các file cần thiết, thư mục wwwroot và web.config được triển khai tại thư mục gốc của website.
+
+Chứng chỉ SSL đã được cấp và cấu hình HTTPS Binding trên Somee. Trình duyệt xác nhận kết nối HTTPS an toàn tại thời điểm kiểm tra.
+
+### 8.11. Tài khoản kiểm tra dành cho giảng viên
+
+Tài khoản Admin phục vụ việc kiểm tra các chức năng quản trị được cung cấp riêng thông qua nội dung nộp bài trên LMS.
+
+Thông tin đăng nhập không được công khai trong README hoặc mã nguồn GitHub.
+
+Khi chạy dự án với cơ sở dữ liệu mới, cần thiết lập vai trò Admin và gán vai trò cho tài khoản quản trị phù hợp.
 
 ## 9. Bảo mật thông tin
 
-Trong quá trình phát triển dự án, thực hiện các nguyên tắc bảo mật sau:
+Trong quá trình phát triển và triển khai dự án, các biện pháp bảo mật sau đã được áp dụng:
 
 - Không công khai chuỗi kết nối cơ sở dữ liệu thực tế.
 - Không công khai tài khoản và mật khẩu SQL Server.
@@ -329,237 +495,118 @@ Trong quá trình phát triển dự án, thực hiện các nguyên tắc bảo
 - Không lưu trực tiếp mật khẩu trong mã nguồn xử lý nghiệp vụ.
 - Sử dụng IConfiguration để truy xuất thông tin cấu hình.
 - Sử dụng appsettings.example.json làm file cấu hình mẫu.
-- Sử dụng .gitignore để loại trừ file appsettings.json chứa thông tin xác thực thực tế.
-- Không đưa thư mục bin, obj và các file kết quả biên dịch lên GitHub.
-- Không đưa bản publish chứa thông tin xác thực lên GitHub.
+- Sử dụng .gitignore để loại trừ appsettings.json chứa thông tin xác thực thực tế.
+- Không đưa thư mục bin, obj và bản publish lên GitHub.
 - Sử dụng ASP.NET Core Identity để quản lý xác thực người dùng.
-- Sử dụng cơ chế kiểm tra tính hợp lệ của dữ liệu đầu vào.
+- Yêu cầu xác nhận tài khoản trước khi đăng nhập.
+- Bật cơ chế ghi nhận đăng nhập thất bại phục vụ khóa tài khoản.
+- Phân quyền Admin đối với các chức năng quản trị.
+- Kiểm soát quyền truy cập tại Controller.
+- Kiểm tra tính hợp lệ của dữ liệu đầu vào.
 - Sử dụng cơ chế chống giả mạo yêu cầu trong các biểu mẫu phù hợp.
-- Ưu tiên HTTPS khi chạy và kiểm thử ứng dụng.
-- Kiểm tra các file thay đổi trước khi thực hiện commit và push.
+- Sử dụng phương thức POST cho các thao tác thay đổi dữ liệu giỏ hàng.
+- Kiểm soát truy cập trang thanh toán khi không có đơn hàng hợp lệ.
+- Hạn chế xóa phim đã phát sinh chi tiết hóa đơn tại tầng ứng dụng.
+- Cấu hình HTTPS và chứng chỉ SSL cho website trực tuyến.
+- Kiểm tra các file thay đổi trước khi commit và push.
 - Che thông tin nhạy cảm trong ảnh minh chứng và báo cáo.
 - Không sử dụng thông tin cá nhân hoặc thông tin thanh toán thực tế của người khác để kiểm thử.
 
-## 10. Định hướng hoàn thiện
-
-Các nội dung dự kiến thực hiện trong giai đoạn tiếp theo:
-
-### 10.1. Hoàn thiện nội dung và giao diện
-
-- [ ] Việt hóa nội dung đăng ký, đăng nhập và đăng xuất.
-- [ ] Việt hóa các trang ASP.NET Core Identity.
-- [ ] Việt hóa nội dung quản lý phim và thể loại.
-- [ ] Việt hóa nội dung giỏ hàng và Checkout.
-- [ ] Việt hóa nội dung xác nhận đơn hàng và email.
-- [ ] Đồng bộ toàn bộ giao diện theo thương hiệu CINEVERSE.
-- [ ] Hoàn thiện màu sắc, kiểu chữ, bố cục và nút bấm.
-- [ ] Cải thiện khả năng hiển thị trên máy tính và thiết bị di động.
-
-### 10.2. Hoàn thiện dữ liệu và chức năng
-
-- [ ] Bổ sung tối thiểu 5 sản phẩm phim.
-- [ ] Bổ sung tối thiểu 3 thể loại phim.
-- [ ] Bổ sung poster và nội dung mô tả phù hợp.
-- [ ] Hoàn thiện thuộc tính ngày giao hàng ReleaseDate.
-- [ ] Kiểm tra tính nhất quán của dữ liệu.
-- [ ] Kiểm thử lại các chức năng đã xây dựng.
-
-### 10.3. Triển khai và nộp bài
-
-- [ ] Publish ứng dụng ASP.NET Core MVC.
-- [ ] Triển khai website lên Somee.
-- [ ] Kiểm tra các chức năng trên môi trường hosting.
-- [ ] Cập nhật đường dẫn website trực tuyến.
-- [ ] Hoàn thiện báo cáo Word.
-- [ ] Kiểm tra đầy đủ ảnh minh chứng.
-- [ ] Hoàn thiện repository GitHub.
-- [ ] Đối chiếu yêu cầu đề bài và tiêu chí chấm điểm.
-- [ ] Nộp bài trên LMS.
-
-## 11. Trạng thái dự án
-
-### 11.1. Mục 1 – Chuẩn bị môi trường
-
-Đã chuẩn bị môi trường phát triển ứng dụng ASP.NET Core MVC và cài đặt các công cụ cần thiết.
-
-Đã kiểm tra môi trường .NET SDK, Visual Studio Code và các tiện ích hỗ trợ phát triển dự án.
-
-### 11.2. Mục 2 – Tạo dự án ASP MVC
-
-Đã khởi tạo dự án ASP.NET Core MVC, cài đặt các công cụ và thư viện cần thiết, cấu hình Entity Framework Core sử dụng SQL Server và kiểm tra build thành công.
-
-Đã thiết lập quản lý mã nguồn bằng Git và GitHub.
-
-Đã tạo file .gitignore và appsettings.example.json để hỗ trợ quản lý mã nguồn và bảo mật thông tin cấu hình.
-
-### 11.3. Mục 3 – Tạo CSDL trong Somee.com
-
-Đã đăng ký tài khoản Somee, tạo thành công cơ sở dữ liệu SQL Server 2025 Express trên gói hosting miễn phí.
-
-Đã tạo cơ sở dữ liệu PTUDW_87252020341 phục vụ quá trình phát triển ứng dụng.
-
-### 11.4. Mục 4 – Kết nối CSDL và ASP MVC
-
-Đã kết nối ứng dụng ASP.NET Core MVC với cơ sở dữ liệu PTUDW_87252020341 trên Somee, tạo migration mới và cập nhật thành công các bảng của ASP.NET Core Identity.
-
-Đã chạy thử ứng dụng, đăng ký tài khoản người dùng mới và xác nhận email thành công.
-
-Đã sử dụng extension SQL Server (mssql) trong Visual Studio Code để kiểm tra danh sách bảng và xác nhận dữ liệu tài khoản được lưu thành công trong cơ sở dữ liệu trên Somee.
-
-### 11.5. Mục 5 – Tạo Model và Scaffold
-
-Đã tạo Model Movie, Genre và các class Validation để kiểm tra dữ liệu đầu vào.
-
-Đã bổ sung hai DbSet Movies và Genres vào ApplicationDbContext.
-
-Đã thực hiện Scaffold thành công MoviesController và các View Create, Edit, Details, Delete, Index phục vụ chức năng quản lý phim.
-
-Đã tạo migration Movie, cập nhật cơ sở dữ liệu và kiểm tra thành công hai bảng dbo.Genres và dbo.Movies trên Somee.
-
-Đã khắc phục lỗi cơ sở dữ liệu chưa đồng bộ và kiểm tra trang danh sách phim hiển thị thành công.
-
-Đã thay đổi Route mặc định thành MoviesController để hiển thị danh sách phim khi truy cập trang chủ.
-
-### 11.6. Mục 6 – Tạo Controller cho Genre
-
-Đã thực hiện Scaffold thành công GenresController và các View Create, Edit, Details, Delete, Index phục vụ chức năng quản lý thể loại phim.
-
-Đã chạy thử ứng dụng, truy cập trang /Genres và tạo thành công thể loại Viễn Tưởng.
-
-Đã kiểm tra danh sách thể loại hiển thị thành công, đáp ứng yêu cầu tạo ít nhất một Genre trước khi tạo Movie.
-
-### 11.7. Mục 7 – Tải lên và hiển thị hình ảnh phim
-
-Đã chỉnh sửa MoviesController, bổ sung IWebHostEnvironment và phương thức SaveImageAsync để hỗ trợ chức năng tải lên và lưu hình ảnh phim.
-
-Đã cấu hình danh sách thể loại trong biểu mẫu Create và Edit hiển thị tên thể loại thay vì mã ID.
-
-Đã tạo thư mục wwwroot/images và bổ sung hình ảnh mặc định no-image.jpg phù hợp với chủ đề điện ảnh.
-
-Đã chỉnh sửa các View Create.cshtml và Edit.cshtml, bổ sung thuộc tính enctype="multipart/form-data" và trường PictureUpload để hỗ trợ tải hình ảnh từ máy tính.
-
-Đã bổ sung cơ chế sử dụng hình ảnh mặc định khi tạo phim không có ảnh và giữ nguyên đường dẫn ảnh hiện tại khi chỉnh sửa phim mà không chọn ảnh mới.
-
-Đã chạy thử ứng dụng và tạo thành công phim 28 Years Later - 28 Năm sau: Hậu tận thế (2025), thuộc thể loại Viễn Tưởng, có giá 90.000 đồng và xếp hạng 5.
-
-Đã kiểm tra chức năng tải hình ảnh lên thư mục wwwroot/images, tạo tên file tự động và lưu đường dẫn hình ảnh vào cơ sở dữ liệu SQL Server trên Somee.
-
-Đã chỉnh sửa View Index.cshtml để hiển thị hình ảnh phim trực tiếp thay cho đường dẫn PicturePath.
-
-Đã chuyển giao diện danh sách phim từ dạng bảng sang dạng lưới Bootstrap, hiển thị MSSV, họ tên sinh viên, poster và đầy đủ thông tin phim.
-
-Đã định dạng ngày phát hành theo dd/MM/yyyy và bổ sung nút Mua liên kết với phương thức AddToCart để chuẩn bị triển khai chức năng giỏ hàng.
-
-Đã kiểm tra thành công chức năng tạo phim, tải hình ảnh và hiển thị hình ảnh trên website.
-
-### 11.8. Mục 8 – Chức năng giỏ hàng (Shopping Cart)
-
-Đã tạo hai class HoaDon và ChiTietHoaDon trong thư mục Models để quản lý thông tin hóa đơn và chi tiết sản phẩm trong giỏ hàng.
-
-Đã thay đổi kiểu dữ liệu của thuộc tính TongTien từ double sang decimal để đồng nhất với thuộc tính Price trong class Movie.
-
-Đã bổ sung hai DbSet HoaDons và ChiTietHoaDons vào ApplicationDbContext.
-
-Đã tạo migration HoaDon, cập nhật cơ sở dữ liệu và kiểm tra thành công hai bảng dbo.HoaDons và dbo.ChiTietHoaDons trên Somee.
-
-Đã đăng ký sử dụng Session trong file Program.cs và thiết lập IdleTimeout là 100 phút để hỗ trợ lưu trữ tạm thời thông tin giỏ hàng.
-
-Đã tạo thư mục Extension và class SessionExtensions, sử dụng Newtonsoft.Json để hỗ trợ lưu trữ và truy xuất dữ liệu trong Session dưới dạng JSON.
-
-Đã bổ sung method AddToCart trong MoviesController để xử lý chức năng thêm phim vào giỏ hàng, cập nhật số lượng sản phẩm, tính tổng tiền và lưu thông tin vào Session.
-
-Đã tạo View AddToCart.cshtml trong thư mục Views/Movies để hiển thị số lượng, tên sản phẩm, đơn giá, thành tiền và tổng tiền của giỏ hàng.
-
-Đã bổ sung các nút Remove, Continue shopping và Checkout now trên giao diện giỏ hàng.
-
-Đã chạy thử chức năng thêm phim 28 Years Later - 28 Năm sau: Hậu tận thế (2025) vào giỏ hàng và kiểm tra tổng tiền hiển thị chính xác là 90.000 đồng với số lượng 1 sản phẩm.
-
-Đã bổ sung method RemoveFromCart trong MoviesController để xử lý chức năng xóa sản phẩm, tính lại tổng tiền và cập nhật thông tin giỏ hàng trong Session.
-
-Đã kiểm tra thành công chức năng xóa sản phẩm khỏi giỏ hàng, tổng tiền được cập nhật từ 90.000 đồng về 0 đồng.
-
-Đã tạo View Summary.cshtml để hiển thị thông tin tóm tắt giỏ hàng, bao gồm tổng số lượng sản phẩm, tổng tiền và nút Checkout.
-
-Đã chỉnh sửa file _LoginPartial.cshtml, bổ sung namespace Models, Extension và sử dụng PartialAsync để tích hợp Summary.cshtml vào thanh menu của website.
-
-Đã chạy thử ứng dụng bằng HTTPS và kiểm tra thành công chức năng hiển thị thông tin giỏ hàng trên thanh menu khi chưa đăng nhập.
-
-Đã kiểm tra số lượng sản phẩm và tổng tiền trên thanh menu đồng nhất với thông tin trong bảng giỏ hàng.
-
-Đã hoàn thành chức năng giỏ hàng (Shopping Cart).
-
-### 11.9. Mục 9 – Xử lý Checkout
-
-Đã tạo Model ShippingDetail trong thư mục Models để lưu trữ thông tin giao hàng, bao gồm họ tên, địa chỉ, email, số điện thoại và ngày giao hàng.
-
-Đã sử dụng Data Annotations để hỗ trợ kiểm tra tính hợp lệ của thông tin giao hàng.
-
-Đã sử dụng kiểu dữ liệu string cho thuộc tính Mobile nhằm bảo toàn số 0 ở đầu số điện thoại.
-
-Đã bổ sung DbSet ShippingDetails vào ApplicationDbContext.
-
-Đã tạo migration Shipping, cập nhật cơ sở dữ liệu và kiểm tra thành công bảng dbo.ShippingDetails trên Somee.
-
-Đã tạo View Checkout.cshtml trong thư mục Views/Movies để xây dựng biểu mẫu tiếp nhận thông tin giao hàng của khách hàng.
-
-Đã sử dụng Tag Helpers kết hợp với cơ chế kiểm tra dữ liệu của ASP.NET Core MVC để hỗ trợ xác thực thông tin nhập vào biểu mẫu Checkout.
-
-Đã tạo class EmailServiceNew trong thư mục Extension để hỗ trợ gửi email xác nhận đơn hàng thông qua Gmail SMTP.
-
-Đã sử dụng MailMessage và SmtpClient để xây dựng chức năng gửi email bất đồng bộ, hỗ trợ nội dung HTML và mã hóa UTF-8.
-
-Đã thiết lập Gmail App Password và cấu hình thông tin gửi email trong file appsettings.json.
-
-Đã bổ sung IConfiguration vào MoviesController để truy xuất thông tin cấu hình gửi email mà không lưu trực tiếp mật khẩu trong mã nguồn xử lý nghiệp vụ.
-
-Đã bổ sung các phương thức Checkout trong MoviesController để hiển thị biểu mẫu, tiếp nhận thông tin giao hàng, xử lý đơn hàng và lưu dữ liệu vào cơ sở dữ liệu.
-
-Đã bổ sung chức năng gửi email xác nhận đơn hàng, bao gồm thông tin sản phẩm, tổng giá trị đơn hàng và thông tin giao hàng.
-
-Đã bổ sung cơ chế xóa dữ liệu giỏ hàng khỏi Session sau khi hoàn thành đặt hàng.
-
-Đã tạo View CheckoutCompleted.cshtml để hiển thị thông báo xác nhận đặt hàng thành công.
-
-Đã chạy thử chức năng Checkout với phim 28 Years Later - 28 Năm sau: Hậu tận thế (2025), số lượng 2 sản phẩm, đơn giá 90.000 đồng và tổng giá trị đơn hàng là 180.000 đồng.
-
-Đã kiểm tra thành công dữ liệu đơn hàng trong ba bảng dbo.ShippingDetails, dbo.HoaDons và dbo.ChiTietHoaDons trên Somee.
-
-Đã kiểm tra và xác nhận email thông báo đặt hàng được gửi thành công đến hộp thư Gmail của khách hàng.
-
-Đã kiểm tra thông tin giỏ hàng được đưa về 0 sau khi hoàn thành đặt hàng.
-
-Đã ghi nhận thuộc tính ReleaseDate trong bảng ShippingDetails vẫn đang nhận giá trị ngày mặc định và sẽ được tiếp tục cải tiến trong giai đoạn hoàn thiện website.
-
-Đã lựa chọn thương hiệu CINEVERSE – The Universe of Movies cho website kinh doanh sản phẩm phim, với thông điệp "Mỗi bộ phim, một thế giới mới".
-
-Đã chỉnh sửa file _Layout.cshtml để thiết kế lại Header, thanh điều hướng và Footer theo phong cách điện ảnh hiện đại, cao cấp.
-
-Đã bổ sung CSS trong file wwwroot/css/site.css để xây dựng nhận diện thương hiệu CINEVERSE với màu đen và đỏ rượu vang làm chủ đạo.
-
-Đã thay đổi nội dung thanh điều hướng sang tiếng Việt, đồng thời giữ nguyên các chức năng tài khoản và giỏ hàng đã xây dựng.
-
-Đã thiết kế Footer hiển thị thương hiệu CINEVERSE, năm bản quyền tự động, MSSV 87252020341, họ tên Dương Ngọc Trúc Quỳnh và lớp học phần 26C3INF50902701.
-
-Đã kiểm tra biên dịch thành công với 5 cảnh báo và không phát sinh lỗi biên dịch.
-
-Đã chạy thử giao diện mới trên môi trường localhost bằng HTTPS.
-
-Đã hoàn thành chức năng Checkout, gửi email xác nhận đơn hàng và trang trí Layout theo yêu cầu đề bài.
-
-### 11.10. Trạng thái hiện tại
-
-Dự án đã hoàn thành các nội dung từ mục 1 đến mục 9.
-
-Các chức năng quản lý phim, quản lý thể loại, tải hình ảnh, giỏ hàng, đặt hàng, lưu dữ liệu và gửi email xác nhận đã được triển khai.
-
-Website đã bước đầu xây dựng nhận diện thương hiệu CINEVERSE thông qua việc thiết kế lại Header, Footer và các thành phần giao diện chung.
-
-Dự án đang trong quá trình phát triển và sẽ tiếp tục được hoàn thiện về nội dung, giao diện, dữ liệu, chức năng, khả năng hiển thị trên thiết bị di động và triển khai lên Somee Hosting.
+## 10. Hạn chế và định hướng hoàn thiện
+
+### 10.1. Hạn chế hiện tại
+
+- Website được xây dựng trong phạm vi bài tập cá nhân, chưa phải hệ thống thương mại điện tử hoàn chỉnh phục vụ hoạt động kinh doanh thực tế.
+- Chưa tích hợp cổng thanh toán trực tuyến.
+- Chưa xây dựng đầy đủ chức năng quản lý lịch sử đơn hàng dành cho khách hàng.
+- Chưa xây dựng hệ thống thống kê doanh thu chuyên sâu.
+- Xếp hạng phim được quản lý dưới dạng dữ liệu sản phẩm, chưa tích hợp hệ thống đánh giá trực tiếp từ khách hàng.
+- Chưa lưu riêng đơn giá tại thời điểm mua trong từng chi tiết hóa đơn.
+- Một số trang tài khoản phụ trợ chưa được Việt hóa toàn bộ.
+- Chưa thực hiện kiểm thử bảo mật và hiệu năng chuyên sâu.
+- Website sử dụng gói hosting miễn phí nên còn giới hạn về tài nguyên và hiển thị quảng cáo của nhà cung cấp.
+- Chứng chỉ SSL cần được gia hạn thủ công theo thời hạn của nhà cung cấp.
+
+### 10.2. Định hướng phát triển
+
+- Tích hợp cổng thanh toán trực tuyến.
+- Xây dựng chức năng theo dõi lịch sử và trạng thái đơn hàng.
+- Hoàn thiện chức năng quản lý hóa đơn.
+- Lưu đơn giá tại thời điểm đặt hàng để bảo toàn dữ liệu lịch sử.
+- Bổ sung hệ thống đánh giá và nhận xét phim.
+- Xây dựng danh sách phim yêu thích.
+- Phát triển hệ thống gợi ý phim phù hợp với người dùng.
+- Bổ sung chức năng thống kê doanh thu và báo cáo quản trị.
+- Tiếp tục tối ưu hiệu năng, khả năng hiển thị và bảo mật.
+- Hoàn thiện các nội dung Việt hóa còn lại.
+- Duy trì và gia hạn chứng chỉ SSL định kỳ.
+
+## 11. Kết quả thực hiện
+
+### 11.1. Kết quả đạt được
+
+Dự án đã hoàn thành các chức năng chính của website thương mại điện tử theo phạm vi bài tập cá nhân, bao gồm quản lý phim, quản lý thể loại, tải hình ảnh, quản lý tài khoản, giỏ hàng, đặt hàng, lưu dữ liệu và gửi email xác nhận.
+
+Website đã được cá nhân hóa theo thương hiệu CINEVERSE với phong cách điện ảnh hiện đại, sử dụng màu đen và đỏ rượu vang làm chủ đạo.
+
+Các nội dung bổ sung đã thực hiện:
+
+- Hoàn thiện dữ liệu với 12 phim và 5 thể loại.
+- Việt hóa các giao diện và thông báo chính.
+- Bổ sung chức năng tìm kiếm, lọc và sắp xếp phim.
+- Cải thiện trải nghiệm sử dụng trên máy tính và thiết bị di động.
+- Hoàn thiện chức năng tài khoản và gửi email.
+- Bổ sung chức năng Mua ngay.
+- Cải thiện tính nhất quán của dữ liệu giỏ hàng và hóa đơn.
+- Bổ sung phân quyền Admin và kiểm soát truy cập.
+- Triển khai thành công website trên Somee Hosting.
+- Cấu hình chứng chỉ SSL và truy cập website bằng HTTPS.
+
+### 11.2. Kiểm thử
+
+Các nhóm chức năng đã được kiểm tra trong quá trình phát triển:
+
+- Biên dịch và khởi chạy ứng dụng.
+- Kết nối cơ sở dữ liệu SQL Server.
+- Hiển thị danh sách phim và poster.
+- Tìm kiếm, lọc và sắp xếp phim.
+- Quản lý phim và thể loại.
+- Đăng ký, đăng nhập và đăng xuất.
+- Xác nhận tài khoản và đặt lại mật khẩu.
+- Phân quyền người dùng.
+- Thêm, cập nhật và xóa sản phẩm trong giỏ hàng.
+- Đặt hàng và lưu dữ liệu hóa đơn.
+- Gửi email xác nhận.
+- Hiển thị giao diện trên máy tính và thiết bị di động.
+- Truy cập website trực tuyến bằng HTTPS.
+
+### 11.3. Khó khăn và cách xử lý
+
+| Khó khăn | Cách xử lý |
+| --- | --- |
+| Phiên bản .NET SDK ban đầu chưa phù hợp | Cài đặt và sử dụng .NET 10 SDK |
+| Model và cơ sở dữ liệu chưa đồng bộ | Tạo và cập nhật Entity Framework Core Migration |
+| Giao diện và thông báo còn sử dụng tiếng Anh | Việt hóa các View, biểu mẫu và thông báo chính |
+| Dữ liệu thời gian giao hàng nhận giá trị mặc định | Bổ sung xử lý ghi nhận thời gian khi đặt hàng |
+| Hóa đơn chưa ghi nhận mã tài khoản khách hàng | Điều chỉnh MaKhachHang và cập nhật migration |
+| Chức năng quản trị chưa giới hạn quyền truy cập | Tích hợp Identity Roles và Authorize |
+| Giỏ hàng trống vẫn có thể truy cập trang thanh toán | Bổ sung điều kiện kiểm tra giỏ hàng và đơn hàng |
+| Website ban đầu chỉ hỗ trợ HTTP | Cấp chứng chỉ Let's Encrypt và cấu hình HTTPS Binding |
+
+### 11.4. Kết luận
+
+Thông qua quá trình thực hiện bài tập, sinh viên đã vận dụng kiến thức về ASP.NET Core MVC, Entity Framework Core, SQL Server, ASP.NET Core Identity và các công nghệ phát triển giao diện để xây dựng website thương mại điện tử.
+
+Quá trình thực hiện giúp củng cố kiến thức về lập trình web, thiết kế cơ sở dữ liệu, xử lý nghiệp vụ, xác thực, phân quyền, quản lý mã nguồn và triển khai ứng dụng trên môi trường hosting thực tế.
+
+CINEVERSE đã được triển khai trực tuyến và có thể truy cập thông qua địa chỉ website public bằng HTTPS.
 
 ---
 
 **CINEVERSE – The Universe of Movies**
 
 *Mỗi bộ phim, một thế giới mới.*
+
+[Truy cập website CINEVERSE](https://cineverse87252020341.somee.com/)
 
 © 2026 – 87252020341 – Dương Ngọc Trúc Quỳnh
