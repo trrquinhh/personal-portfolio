@@ -50,7 +50,7 @@
 - [x] Mục 10 – Publish trang Web lên Somee
 - [x] Mục 11 – Xử lý các lỗi phát sinh trong quá trình thực hiện
 - [x] Mục 12 – Hoàn thiện nội dung và giao diện website
-- [ ] Mục 13 – Hoàn thiện repository GitHub
+- [x] Mục 13 – Hoàn thiện repository GitHub
 - [x] Mục 14 – Hoàn thiện báo cáo
 - [ ] Mục 15 – Nộp bài trên LMS
 
