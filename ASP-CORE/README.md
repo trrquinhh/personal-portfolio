@@ -51,7 +51,7 @@
 - [x] Mục 11 – Xử lý các lỗi phát sinh trong quá trình thực hiện
 - [x] Mục 12 – Hoàn thiện nội dung và giao diện website
 - [ ] Mục 13 – Hoàn thiện repository GitHub
-- [ ] Mục 14 – Hoàn thiện báo cáo
+- [x] Mục 14 – Hoàn thiện báo cáo
 - [ ] Mục 15 – Nộp bài trên LMS
 
 ## 4. Giới thiệu website
