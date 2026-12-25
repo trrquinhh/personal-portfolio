@@ -52,7 +52,7 @@
 - [x] Mục 12 – Hoàn thiện nội dung và giao diện website
 - [x] Mục 13 – Hoàn thiện repository GitHub
 - [x] Mục 14 – Hoàn thiện báo cáo
-- [ ] Mục 15 – Nộp bài trên LMS
+- [x] Mục 15 – Nộp bài trên LMS
 
 ## 4. Giới thiệu website
 
